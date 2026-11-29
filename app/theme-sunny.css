@@ -326,14 +326,14 @@ body:has(.delivery-home) { background: #fdc80a; }
 .delivery-home .sun-dots button { width: 11px; height: 11px; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, .8); box-shadow: 0 1px 3px rgba(150, 70, 0, .3); }
 .delivery-home .sun-dots button[aria-current="true"] { width: 24px; border-radius: 999px; background: var(--sun-orange); }
 .delivery-home .sun-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 20px); }
-.delivery-home .sun-tiles button {
+.delivery-home .sun-tiles a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 100px; padding: 14px 8px;
   border: 1px solid var(--sun-border); border-radius: 30px; background: var(--sun-glass); box-shadow: var(--sun-shadow-sm);
   font-size: clamp(14px, 1.15vw, 18px); font-weight: 700; color: var(--sun-ink); cursor: pointer;
   transition: transform .18s ease, box-shadow .18s ease;
 }
-.delivery-home .sun-tiles button svg { color: var(--sun-orange); }
-.delivery-home .sun-tiles button:hover { transform: translateY(-3px); box-shadow: var(--sun-shadow); }
+.delivery-home .sun-tiles a svg { color: var(--sun-orange); }
+.delivery-home .sun-tiles a:hover { transform: translateY(-3px); box-shadow: var(--sun-shadow); }
 @keyframes sun-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* ==========================================================================
@@ -376,10 +376,8 @@ body:has(.delivery-home) { background: #fdc80a; }
 /* Pets row: photo cards */
 .delivery-home #pets-discovery .discovery-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .delivery-home .discovery-grid .pet-photo-card { align-items: stretch; justify-content: flex-start; gap: 0; min-height: 0; padding: 0; overflow: hidden; }
-.delivery-home .pet-photo { display: block; aspect-ratio: 177 / 150; overflow: hidden; border-radius: 0; background: linear-gradient(180deg, #ffe9a0, #ffd14a); }
-.delivery-home .pet-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
-.delivery-home .pet-photo-card:hover .pet-photo img { transform: scale(1.06); }
-.delivery-home .pet-photo.is-cutout img { object-fit: contain; object-position: center bottom; padding-top: 8px; }
+.delivery-home .pet-photo { position: relative; display: block; aspect-ratio: 177 / 150; overflow: hidden; background: linear-gradient(180deg, #ffe9a0, #ffd14a); }
+.delivery-home .pet-photo img { display: block; object-fit: contain; object-position: center; padding: 6px; }
 .delivery-home .discovery-grid .pet-photo-card .pet-photo-label {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: clamp(10px, 1vw, 14px) clamp(10px, 1vw, 14px) clamp(10px, 1vw, 14px) clamp(14px, 1.3vw, 20px);
   font-size: clamp(15px, 1.35vw, 21px); font-weight: 700; color: var(--sun-ink);
@@ -483,7 +481,7 @@ body:has(.delivery-home) { background: #fdc80a; }
   .delivery-home .sun-sale { width: max-content; margin-bottom: 8px; }
   .delivery-home .sun-banner-row { grid-template-columns: 1fr; }
   .delivery-home .sun-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .delivery-home .sun-tiles button { min-height: 96px; }
+  .delivery-home .sun-tiles a { min-height: 96px; }
   .delivery-home #pets-discovery .discovery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .delivery-home .discovery-grid:not(#pets-discovery .discovery-grid) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .delivery-home .bomb-deals { grid-template-columns: minmax(0, 1fr) auto; }
@@ -525,7 +523,7 @@ body:has(.delivery-home) { background: #fdc80a; }
 }
 @media (prefers-reduced-motion: reduce) {
   .delivery-home .sun-banner h2, .delivery-home .sun-banner p { animation: none; }
-  .delivery-home .sun-btn, .delivery-home .sun-sale, .delivery-home .sun-tiles button, .delivery-home .discovery-category { transition: none; }
+  .delivery-home .sun-btn, .delivery-home .sun-sale, .delivery-home .sun-tiles a, .delivery-home .discovery-category { transition: none; }
 }
 
 /* anchors land below the floating header */
@@ -537,3 +535,8 @@ body:has(.delivery-home) { background: #fdc80a; }
 .delivery-home .home-discovery .discovery-section{margin-block:clamp(30px,5vw,75px)}
 .delivery-home .discovery-heading{margin-bottom:clamp(20px,2.8vw,36px)}
 .delivery-home .shop-logo .petmeta-logo{object-fit:contain}
+
+.delivery-home .shop-home-main { gap: clamp(12px, 2vw, 24px); padding-block: clamp(12px, 2vw, 24px); }
+.delivery-home .shop-home-main .home-discovery .discovery-section { margin-block: 0; }
+.delivery-home .shop-home-main .home-discovery .discovery-section + .discovery-section { margin-top: clamp(16px, 2.6vw, 32px); }
+.delivery-home .shop-home-main .bomb-deals { padding-block: 0; }
