@@ -1,65 +1,82 @@
-'use client';
 import Link from 'next/link';
-import {ArrowRight, BriefcaseMedical, CalendarCheck, HeartHandshake, MapPin, PawPrint, Scissors, Search, ShieldCheck, ShoppingBag, UtensilsCrossed} from 'lucide-react';
+import {ArrowRight, BriefcaseMedical, HeartHandshake, MapPin, PawPrint, Scissors, ShieldCheck, UtensilsCrossed} from 'lucide-react';
 import SitePage from './SitePage';
 
-const WHAT=[
-  {icon:PawPrint,title:'Pets and breeds',text:'Explore dogs, cats and small pets, learn about each breed and find a companion that suits your home.',href:'/pets',cta:'Explore pets'},
-  {icon:UtensilsCrossed,title:'Food and essentials',text:'Everyday food, accessories and toys for every stage of your pet’s life, all in one place.',href:'/food',cta:'Shop essentials'},
-  {icon:Scissors,title:'Grooming',text:'Find grooming studios near you and book a session when it suits you.',href:'/grooming',cta:'Find grooming'},
-  {icon:BriefcaseMedical,title:'Veterinary and wellness',text:'Discover local vets and health and wellness care, with appointments you can keep track of.',href:'/vet',cta:'Find a vet'},
-];
-const STEPS=[
-  {icon:Search,title:'Discover',text:'Browse pets, products and local care providers in one marketplace.'},
-  {icon:ShoppingBag,title:'Choose',text:'Compare options, check the seller or provider details and pick what fits.'},
-  {icon:CalendarCheck,title:'Buy or book',text:'Pay securely online for products and manage your appointments from your account.'},
-];
-const VALUES=[
-  {icon:ShieldCheck,title:'Transparent by design',text:'Seller and provider details are shown so you can check them before you buy or book.'},
-  {icon:MapPin,title:'Local first',text:'We help neighbourhood shops, clinics and groomers reach pet owners near them.'},
-  {icon:HeartHandshake,title:'Pets at the centre',text:'Every feature starts with one question: does this make life better for pets and their people?'},
+const services = [
+  {icon: PawPrint, title: 'Pets and breeds', text: 'Explore the pet collection and learn what different species and breeds need at home.', href: '/pets', label: 'Browse pets'},
+  {icon: UtensilsCrossed, title: 'Food and essentials', text: 'Find meals, treats and everyday supplies for your pet.', href: '/food', label: 'Explore pet food'},
+  {icon: Scissors, title: 'Grooming', text: 'Browse grooming services and check what each session includes.', href: '/grooming', label: 'Explore grooming'},
+  {icon: BriefcaseMedical, title: 'Veterinary care', text: 'Explore veterinary care options and review provider details before booking.', href: '/vet', label: 'Find veterinary care'},
 ];
 
-export default function AboutPage(){
+const values = [
+  {icon: ShieldCheck, title: 'Know who you’re choosing', text: 'Review seller and provider details before you buy or book.'},
+  {icon: MapPin, title: 'Find care close to home', text: 'Discover neighbourhood pet shops, groomers and clinics alongside everyday essentials.'},
+  {icon: HeartHandshake, title: 'Put your pet’s needs first', text: 'Compare options and confirm availability, suitability and care needs with the seller or provider.'},
+];
+
+export default function AboutPage() {
   return <SitePage>
     <main className="delivery-home about-page" id="about">
-      <section className="about-hero">
+      <section className="about-hero" aria-labelledby="about-title">
         <div className="about-hero-copy">
           <span className="about-eyebrow">About PetMeta</span>
-          <h1>For the love of <span>little paws.</span></h1>
-          <p className="about-lead">Because pets aren’t just part of our lives. They make our lives whole. PetMeta brings the everyday parts of being a pet parent together in one welcoming place.</p>
+          <h1 id="about-title">Everyday care for <span>the pets you love.</span></h1>
+          <p className="about-lead">PetMeta brings pet profiles, everyday essentials and local care services together so you can find what your pet needs.</p>
           <div className="about-actions">
-            <Link className="about-btn" href="/pets">Explore pets <ArrowRight size={18}/></Link>
+            <Link className="about-btn" href="/pets">Explore pets <ArrowRight aria-hidden="true" size={18}/></Link>
             <a className="about-link" href="#about-story">Read our story</a>
           </div>
         </div>
-        <div className="about-hero-visual"><img src="/home/hero-pets.webp" width={842} height={677} alt="A golden retriever and a tabby kitten resting their paws on a ledge" draggable={false}/></div>
+        <div className="about-hero-visual">
+          <img src="/home/hero-pets.webp" width={842} height={677} alt="A golden retriever and tabby kitten resting their paws on a ledge" fetchPriority="high"/>
+        </div>
       </section>
 
-      <section className="about-story about-card" id="about-story">
-        <div><span className="about-eyebrow dark">Our story</span><h2>One happy place. <em>A lifetime of care.</em></h2></div>
+      <section className="about-story" id="about-story" aria-labelledby="about-story-title">
+        <div>
+          <span className="about-eyebrow">Our story</span>
+          <h2 id="about-story-title">Pet care takes plenty of juggling.</h2>
+        </div>
         <div className="about-story-text">
-          <p>Looking after a pet often means juggling many things: finding the right companion, shopping for the right food, booking a groomer, and making time for the vet. They usually live in different places.</p>
-          <p>PetMeta was created around a simple idea: caring for the ones you love should feel a little easier. We bring pets, essentials and trusted local care services together, so pet owners can discover, choose and book with confidence.</p>
-          <p>We connect pet owners with sellers and care providers. Our promise is to keep the experience warm, clear and honest, so you always know who you are buying from or booking with.</p>
+          <p>Finding food that suits your pet, replacing a worn-out lead or choosing a groomer can mean searching several places. PetMeta brings those everyday decisions into one place.</p>
+          <p>That same idea guides the pet collection. You can learn about different pets, then decide what fits your household and the care you can provide.</p>
         </div>
       </section>
 
       <section className="about-section" aria-labelledby="about-what">
-        <div className="about-head"><span className="about-eyebrow dark">What you can do</span><h2 id="about-what">Everything for your pet, in one place</h2></div>
-        <div className="about-grid4">{WHAT.map(({icon:Icon,title,text,href,cta})=><article className="about-card about-feature" key={title}><span className="about-icon"><Icon size={26}/></span><h3>{title}</h3><p>{text}</p><Link href={href}>{cta} <ArrowRight size={16}/></Link></article>)}</div>
-      </section>
-
-      <section className="about-section" aria-labelledby="about-how">
-        <div className="about-head"><span className="about-eyebrow dark">How it works</span><h2 id="about-how">Simple from the first click</h2></div>
-        <ol className="about-steps">{STEPS.map(({icon:Icon,title,text},i)=><li className="about-card" key={title}><b aria-hidden="true">{i+1}</b><span className="about-icon"><Icon size={24}/></span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+        <h2 id="about-what">What you can do on PetMeta</h2>
+        <div className="about-services">
+          {services.map(({icon: Icon, title, text, href, label}) =>
+            <article className="about-service" key={title}>
+              <span className="about-icon"><Icon aria-hidden="true" size={24}/></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <Link href={href}>{label} <ArrowRight aria-hidden="true" size={16}/></Link>
+            </article>
+          )}
+        </div>
       </section>
 
       <section className="about-section" aria-labelledby="about-values">
-        <div className="about-head"><span className="about-eyebrow dark">What we stand for</span><h2 id="about-values">Our promise to pet people</h2></div>
-        <div className="about-grid3">{VALUES.map(({icon:Icon,title,text})=><article className="about-value" key={title}><span className="about-icon solid"><Icon size={24}/></span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
+        <h2 id="about-values">What matters to us</h2>
+        <ul className="about-values">
+          {values.map(({icon: Icon, title, text}) =>
+            <li key={title}>
+              <span className="about-icon"><Icon aria-hidden="true" size={23}/></span>
+              <div><h3>{title}</h3><p>{text}</p></div>
+            </li>
+          )}
+        </ul>
       </section>
 
+      <section className="about-partner" aria-labelledby="about-partner-title">
+        <div>
+          <h2 id="about-partner-title">Run a pet shop, clinic or grooming studio?</h2>
+          <p>Find out how your business can reach pet owners through PetMeta.</p>
+        </div>
+        <Link className="about-btn" href="/business">Explore PetMeta Business <ArrowRight aria-hidden="true" size={18}/></Link>
+      </section>
     </main>
   </SitePage>;
 }
