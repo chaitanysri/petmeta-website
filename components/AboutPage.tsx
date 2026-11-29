@@ -70,13 +70,6 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="about-partner" aria-labelledby="about-partner-title">
-        <div>
-          <h2 id="about-partner-title">Run a pet shop, clinic or grooming studio?</h2>
-          <p>Find out how your business can reach pet owners through PetMeta.</p>
-        </div>
-        <Link className="about-btn" href="/business">Explore PetMeta Business <ArrowRight aria-hidden="true" size={18}/></Link>
-      </section>
     </main>
   </SitePage>;
 }
