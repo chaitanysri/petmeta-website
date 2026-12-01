@@ -3,24 +3,15 @@
 import {useEffect, useRef, useState} from 'react';
 import {ArrowRight, CalendarDays, X} from 'lucide-react';
 import Link from 'next/link';
+import PetZoneTiles from './PetZoneTiles';
 import {useRouter} from 'next/navigation';
 import CategoryIcon from './CategoryIcon';
 import catalogue from '@/lib/home-discovery.json';
 import TrainingDetails, {TrainingRequests} from './TrainingDetails';
 
 const species = ['Dog','Cat','Rabbit','Tortoise','Fish','Bird'];
-// Pets row, in the order shown in the design. `photo` is cropped from the design; rabbit has no design photo yet, so it uses the cutout.
-const petCards = [
-  {label:'Puppy',slug:'dog',photo:'/home/pet-dog.webp'},
-  {label:'Kitten',slug:'cat',photo:'/home/pet-cat.webp'},
-  {label:'Rabbit',slug:'rabbit',photo:'/pet-hero/md/rabbit.webp',cutout:true},
-  {label:'Parrot',slug:'bird',photo:'/home/pet-bird.webp'},
-  {label:'Fish',slug:'fish',photo:'/home/pet-fish.webp'},
-  {label:'Turtle',slug:'tortoise',photo:'/home/pet-tortoise.webp'},
-];
-const services = ['Hospitals','Food','Accessories','Grooming','Adoption','Training','Acquire','More'];
 type Program = typeof catalogue.training[number];
-export default function HomeDiscovery({onSelect,onListings}:{onSelect:(category:string)=>void;onListings:(kind:string)=>void}) {
+export default function HomeDiscovery() {
   const router=useRouter();
   
   const [training,setTraining] = useState(false);
@@ -39,21 +30,25 @@ export default function HomeDiscovery({onSelect,onListings}:{onSelect:(category:
   },[training,program,requests]);
 
   function close() {setTraining(false); setProgram(null); setRequests(false);}
-  function service(index:number) {
-    if (index === 5) {setProgram(null); setRequests(false); setTraining(true); return;}
-    if (index === 7) {document.getElementById('pet-zone')?.scrollIntoView({behavior:'smooth'}); return;}
-    if (index === 4 || index === 6) {onListings(index===4?'Adoption':'Sale'); return;}
-    onSelect(['vet','food','accessories','grooming'][index]);
-  }
 
+  useEffect(()=>{
+    const openTraining=()=>{
+      if(new URLSearchParams(window.location.search).get('open')==='training'){
+        setProgram(null);setRequests(false);setTraining(true);
+      }
+    };
+    openTraining();
+    window.addEventListener('popstate',openTraining);
+    return()=>window.removeEventListener('popstate',openTraining);
+  },[]);
   return <div className="home-discovery">
     <section className="discovery-section" id="pet-zone" aria-labelledby="pet-zone-title">
-      <div className="discovery-heading"><div><span>EVERY LITTLE NEED, IN ONE PLACE</span><h2 id="pet-zone-title">Pet <b>Zone</b></h2><p>Explore our wide range of pet care services</p></div><a href="#pet-zone-services" aria-label="Browse all Pet Zone services">Explore services <ArrowRight size={19}/></a></div>
-      <div className="discovery-grid" id="pet-zone-services" aria-label="Pet Zone services">{services.map((name,index)=><button className="discovery-category" type="button" key={name} onClick={()=>service(index)} ><span className="discovery-icon pet-zone-icon"><img src={'/home/zone-'+name.toLowerCase()+'.webp'} width={120} height={110} loading="lazy" alt={name+' illustration'}/></span><span>{name}</span></button>)}</div>
+      <div className="discovery-heading"><div><span>EVERY LITTLE NEED, IN ONE PLACE</span><h2 id="pet-zone-title">Pet <b>Zone</b></h2><p>Explore our wide range of pet care services</p></div><Link href="/pet-zone" aria-label="Browse all Pet Zone services">Explore services <ArrowRight size={19}/></Link></div>
+      <div id="pet-zone-services"><PetZoneTiles group="petzone" onTraining={()=>{setProgram(null);setRequests(false);setTraining(true);}}/></div>
     </section>
     <section className="discovery-section" id="pets-discovery" aria-labelledby="pets-discovery-title">
       <div className="discovery-heading"><div><span>FIND YOUR KIND OF COMPANY</span><h2 id="pets-discovery-title">Pe<b>ts</b></h2></div><Link href="/pets" aria-label="See all pet categories">See all <ArrowRight size={19}/></Link></div>
-      <div className="discovery-grid" aria-label="Pet categories">{petCards.map(card=><Link className="discovery-category pet-photo-card" href={`/pets/${card.slug}`} key={card.slug}><span className={'pet-photo'+(card.cutout?' is-cutout':'')}><img src={card.photo} width={177} height={170} loading="lazy" alt=""/></span><span className="pet-photo-label">{card.label}<i aria-hidden="true"><ArrowRight size={18}/></i></span></Link>)}</div>
+      <PetZoneTiles group="species"/>
     </section>
 
     <dialog className={`discovery-dialog${training?' discovery-training-screen':''}`} ref={dialog} onClose={close} onClick={event=>{if(event.target===event.currentTarget){const rect=event.currentTarget.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)close();}}} aria-label="Pet Training">

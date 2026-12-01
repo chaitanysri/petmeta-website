@@ -1,0 +1,78 @@
+{
+  "petzone/food": [
+    160,
+    320,
+    480
+  ],
+  "petzone/accessories": [
+    160,
+    320,
+    480
+  ],
+  "petzone/grooming": [
+    160,
+    320,
+    480
+  ],
+  "petzone/hospitals": [
+    160,
+    320,
+    480
+  ],
+  "petzone/training": [
+    160,
+    320,
+    480
+  ],
+  "petzone/adoption": [
+    160,
+    320,
+    480
+  ],
+  "petzone/acquire": [
+    160,
+    320,
+    480
+  ],
+  "petzone/love-meet": [
+    160,
+    320,
+    480,
+    640
+  ],
+  "petzone/more": [
+    160,
+    320,
+    480
+  ],
+  "species/dog": [
+    160,
+    320,
+    480
+  ],
+  "species/cat": [
+    160,
+    320,
+    480
+  ],
+  "species/bird": [
+    160,
+    320,
+    480
+  ],
+  "species/fish": [
+    160,
+    320,
+    480
+  ],
+  "species/rabbit": [
+    160,
+    320,
+    480
+  ],
+  "species/tortoise": [
+    160,
+    320,
+    480
+  ]
+}

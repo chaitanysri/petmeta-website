@@ -1,22 +1,138 @@
-'use client';
-import {useState,useEffect} from 'react';
 import Link from 'next/link';
-import {useRouter} from 'next/navigation';
-import {ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Heart,Info,Maximize2,PawPrint,MapPin,ShoppingBag,UserRound} from 'lucide-react';
-import {AUTH_LOGO_SRC} from '@/lib/auth-logo';
+import {ArrowLeft,Cake,HeartPulse,Hourglass,Info,PawPrint,Ruler,Smile,Syringe,Tag,Users} from 'lucide-react';
 import type {PetProfile} from '@/lib/pet-catalog';
+import PetPortrait from './PetPortrait';
+import {PetSave,PetZoom} from './PetDetailActions';
 
-export default function PetDetailView({pet}:{pet:PetProfile}){
- const router=useRouter();
- const [active,setActive]=useState(0),[saved,setSaved]=useState(false),[zoom,setZoom]=useState(false);
- // The supplied catalog has one illustration per profile; never invent extra gallery photos.
- const gallery=[pet.image];
- useEffect(()=>{try{const ids=JSON.parse(localStorage.getItem('pm-market-saved')||'[]');setSaved(Array.isArray(ids)&&ids.includes(pet.id));}catch{}},[pet.id]);
- function toggleSave(){try{const ids=JSON.parse(localStorage.getItem('pm-market-saved')||'[]');const current=Array.isArray(ids)?ids:[];const next=saved?current.filter((id:string)=>id!==pet.id):[...current,pet.id];localStorage.setItem('pm-market-saved',JSON.stringify(next));setSaved(!saved);window.dispatchEvent(new Event('pm-store-change'));}catch{}}
- return <div className="pet-reference-page">
-   <main className="pet-reference-main"><Link href={`/pets/${pet.species.toLowerCase()}`} className="pet-reference-back"><ArrowLeft size={20}/> Back to {pet.species}s</Link>
-   <div className="pet-reference-columns"><div className="pet-reference-media"><div className="pet-reference-hero"><span className="pet-reference-chip"><PawPrint size={18}/>{pet.species}</span><img src={gallery[active]} alt={`${pet.name} profile portrait`} /><button type="button" className="pet-reference-expand" onClick={()=>setZoom(true)} aria-label="Enlarge pet photo"><Maximize2 size={21}/></button></div><div className="pet-reference-thumbs"><button disabled={gallery.length===1} onClick={()=>setActive((active+gallery.length-1)%gallery.length)} aria-label="Previous image"><ChevronLeft/></button>{gallery.map((src,i)=><button key={src} className={i===active?'is-current':''} onClick={()=>setActive(i)} aria-label={`Show image ${i+1}`} aria-pressed={active===i}><img src={src} alt=""/></button>)}<button disabled={gallery.length===1} onClick={()=>setActive((active+1)%gallery.length)} aria-label="Next image"><ChevronRight/></button></div><div className="pet-reference-editorial"><span><PawPrint size={30}/></span><div><small>THE PETMETA EDIT</small><strong>A little companion. A lot of love.</strong></div></div></div>
-   <section className="pet-reference-info"><p className="pet-reference-eyebrow">PETMETA PET COLLECTION <span>—</span></p><h1>{pet.name}</h1><div className="pet-reference-meta"><span><PawPrint size={18}/> {pet.species}</span><i/> <span>{pet.breed}</span></div><p className="pet-reference-description">Discover the {pet.name}, featured in the PetMeta pet collection. Explore the profile and browse more pets through PetMeta.</p><div className="pet-reference-price"><small>Illustrative price</small><strong>₹{pet.price.toLocaleString('en-IN')}</strong><p>Example price only. This is not a live seller listing.</p></div><div className="pet-reference-facts"><div><PawPrint/><b>Breed</b><span>{pet.breed}</span></div><div><Info/><b>Age</b><span>Not specified</span></div><div><Info/><b>Gender</b><span>Not specified</span></div><div><Info/><b>Vaccination</b><span>Not specified</span></div></div><div className="pet-reference-actions"><button type="button" onClick={()=>router.push('/pets')}><PawPrint size={20}/> Browse pets <ArrowRight size={18}/></button><button type="button" onClick={toggleSave}><Heart size={20} fill={saved?'#ff9b25':'none'}/>{saved?'Saved to Wishlist':'Add to Wishlist'}</button></div><p className="pet-reference-disclaimer"><Info size={18}/> This is an illustrative breed profile; a seller, price, vaccination record, pedigree or availability has not been verified.</p></section></div></main>
-   {zoom&&<div className="pet-reference-lightbox" role="dialog" aria-modal="true" aria-label="Expanded pet photo" onClick={()=>setZoom(false)}><button onClick={()=>setZoom(false)} aria-label="Close enlarged image">✕</button><img src={pet.image} alt={pet.name}/></div>}
- </div>;
+type Related={id:string;name:string;category:string;price:number;mrp:number;brand:string;description:string};
+type More={id:string;name:string;image:string;price:number;ageLabel:string;gender:string};
+
+const rupees=(n:number)=>'₹'+n.toLocaleString('en-IN');
+
+/** "Typical adult range: about 25–34 kg" → "25–34 kg". Falls back to a short first clause. */
+function shortSize(size:string){
+  const about=size.match(/about\s+([^)]+?)\)?$/i);
+  if(about)return about[1].trim();
+  if(/depends on/i.test(size))return 'Varies by breed';
+  const first=size.replace(/^Typically\s+/i,'').split(/ with |,|\(/)[0].trim();
+  return first.charAt(0).toUpperCase()+first.slice(1);
+}
+/** "10 to 14 years" → "10–14 years" */
+function shortLifespan(text:string){
+  const m=text.match(/^(\d+\+?)\s*to\s*(\d+\+?)\s*years/i);
+  return m?`${m[1]}–${m[2]} years`:text;
+}
+const otherPets=(v:string)=>/^depends$/i.test(v.trim())?'Varies from pet to pet. Arrange a calm first meeting before you decide.':v;
+const hasVaccinationRecord=(v:string)=>!/^not provided$/i.test(v.trim());
+
+export default function PetDetailView({pet,plural,related,more}:{pet:PetProfile;plural:string;related:Related[];more:More[]}){
+  const slug=pet.species.toLowerCase();
+  const size=shortSize(pet.size);
+  const vaccinated=hasVaccinationRecord(pet.vaccinationStatus);
+
+  const glance=[
+    {label:'Gender',value:pet.gender,Icon:Tag},
+    {label:'Age',value:pet.ageLabel,Icon:Cake},
+    {label:'Adult size',value:size,Icon:Ruler},
+    {label:'Lifespan',value:shortLifespan(pet.lifespan),Icon:Hourglass},
+  ];
+
+  return <div className="pdp">
+    <main className="pdp-main" data-profile-id={pet.id} data-profile-species={pet.species}>
+      <Link href={'/pets/'+slug} className="pdp-back"><ArrowLeft size={18}/> Back to {plural}</Link>
+
+      <div className="pdp-top">
+        <div className="pdp-photo">
+          <span className="pdp-chip"><PawPrint size={16}/>{pet.species}</span>
+          <PetPortrait pet={pet} loading="eager"/>
+          <PetZoom pet={{id:pet.id,name:pet.name,image:pet.image}}/>
+        </div>
+
+        <section className="pdp-sheet pdp-intro" aria-labelledby="pdp-name">
+          <h1 id="pdp-name">{pet.name}</h1>
+          {pet.breed!==pet.name&&<p className="pdp-breed">{pet.breed}</p>}
+
+          <div className="pdp-buy">
+            <p className="pdp-price"><span>Illustrative price</span><strong>{rupees(pet.price)}</strong></p>
+            <PetSave id={pet.id}/>
+          </div>
+
+          <dl className="pdp-glance">
+            {glance.map(({label,value,Icon})=><div key={label}>
+              <Icon aria-hidden="true" size={22}/>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>)}
+          </dl>
+          {size!==pet.size&&<p className="pdp-size-note">{pet.size}</p>}
+        </section>
+      </div>
+
+      <section className="pdp-sheet pdp-care" aria-label="Personality and care">
+        <div className="pdp-care-col">
+          <h2>Personality</h2>
+          <dl className="pdp-rows">
+            <div><Smile aria-hidden="true"/><dt>Temperament</dt><dd>{pet.temperament}</dd></div>
+            <div><Users aria-hidden="true"/><dt>With other pets</dt><dd>{otherPets(pet.friendlyWithOtherPets)}</dd></div>
+          </dl>
+        </div>
+        <div className="pdp-care-col">
+          <h2>Health and care</h2>
+          <dl className="pdp-rows">
+            <div>
+              <Syringe aria-hidden="true"/>
+              <dt>Vaccination</dt>
+              <dd>
+                <span className={'pdp-status '+(vaccinated?'is-ok':'is-ask')}>{vaccinated?pet.vaccinationStatus:'Record not provided'}</span>
+                {pet.vaccinationAdvice}
+              </dd>
+            </div>
+            <div><HeartPulse aria-hidden="true"/><dt>Daily care</dt><dd>{pet.healthAndCare}</dd></div>
+          </dl>
+        </div>
+        <p className="pdp-note"><Info size={18} aria-hidden="true"/><span>Sample profile with an AI-generated image. Breed is identified by appearance only, and no live availability is implied. Confirm age, health, pedigree and care needs with a real caregiver.</span></p>
+      </section>
+
+      {related.length>0&&<section className="pdp-sheet pdp-shop" aria-labelledby="pdp-shop-title">
+        <div className="pdp-section-head">
+          <h2 id="pdp-shop-title">Food and accessories for {plural.toLowerCase()}</h2>
+          <p><Link href="/food">All food</Link><Link href="/accessories">All accessories</Link></p>
+        </div>
+        <ul className="pdp-products">
+          {related.map(item=>{
+            const off=item.mrp>item.price?Math.round((1-item.price/item.mrp)*100):0;
+            return <li key={item.id}>
+              <Link href={'/'+item.category}>
+                <span className="pdp-product-text">
+                  <b>{item.name}</b>
+                  <small>{item.brand} · {item.description.replace(/^Sample product\s*·\s*/,'')}</small>
+                </span>
+                <span className="pdp-product-price">
+                  <b>{rupees(item.price)}</b>
+                  {off>0&&<small><s>{rupees(item.mrp)}</s> {off}% off</small>}
+                </span>
+              </Link>
+            </li>;
+          })}
+        </ul>
+      </section>}
+
+      {more.length>0&&<section className="pdp-more" aria-labelledby="pdp-more-title">
+        <div className="pdp-section-head">
+          <h2 id="pdp-more-title">More {plural.toLowerCase()} to meet</h2>
+          <p><Link href={'/pets/'+slug}>See all {plural.toLowerCase()}</Link></p>
+        </div>
+        <ul>
+          {more.map(item=><li key={item.id}>
+            <Link href={'/pets/details/'+item.id}>
+              <span className="pdp-more-photo"><PetPortrait pet={item}/></span>
+              <b>{item.name}</b>
+              <small>{item.gender} · {item.ageLabel}</small>
+              <span className="pdp-more-price">{rupees(item.price)}</span>
+            </Link>
+          </li>)}
+        </ul>
+      </section>}
+    </main>
+  </div>;
 }

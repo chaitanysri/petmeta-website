@@ -8,7 +8,7 @@ import PetMetaLogo from './PetMetaLogo';
 import ShopMenu from './ShopMenu';
 import {useDropdown} from './useDropdown';
 import type {ShopMenuAction} from '@/lib/shop-menu';
-import {actionHref} from '@/lib/category-pages';
+import {actionHref,CATEGORY_SLUGS} from '@/lib/category-pages';
 
 export type SiteHeaderProps={
   /** Active category in the nav (home page only). */
@@ -48,6 +48,12 @@ export default function SiteHeader({category='all',query='',locationLabel='Choos
     load();window.addEventListener('pm-store-change',load);window.addEventListener('storage',load);
     return()=>{window.removeEventListener('pm-store-change',load);window.removeEventListener('storage',load)};
   },[]);
+  useEffect(()=>{
+    /* warm every category page right after the header appears, so clicking "Shop …" opens instantly */
+    const warm=()=>{['/pets',...CATEGORY_SLUGS.map(s=>'/'+s)].forEach(h=>{try{router.prefetch(h)}catch{}})};
+    const w=window as Window&{requestIdleCallback?:(cb:()=>void)=>number};
+    if(w.requestIdleCallback)w.requestIdleCallback(warm);else setTimeout(warm,800);
+  },[router]);
   const count=Object.values(cart).reduce((a,b)=>a+(Number(b)||0),0);
   const notice=(message:string)=>onNotice?.(message);
 

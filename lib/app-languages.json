@@ -1,7 +1,12 @@
 {
   "en": {
     "name": "English",
-    "words": {}
+    "words": {
+      "Adoption": "Adoption",
+      "Acquire": "Acquire",
+      "Love Meet": "Love Meet",
+      "More": "More"
+    }
   },
   "hi": {
     "name": "हिन्दी",
@@ -128,7 +133,11 @@
       "Today": "आज",
       "Choose date": "तारीख चुनें",
       "Preferred time (India time)": "पसंदीदा समय (भारतीय समय)",
-      "Retry connection": "फिर कोशिश करें"
+      "Retry connection": "फिर कोशिश करें",
+      "Adoption": "अपनाएँ",
+      "Acquire": "प्राप्त करें",
+      "Love Meet": "Love Meet",
+      "More": "और देखें"
     }
   },
   "te": {
@@ -256,7 +265,11 @@
       "Today": "ఈరోజు",
       "Choose date": "తేదీ ఎంచుకోండి",
       "Preferred time (India time)": "కావలసిన సమయం (భారత కాలమానం)",
-      "Retry connection": "మళ్ళీ ప్రయత్నించండి"
+      "Retry connection": "మళ్ళీ ప్రయత్నించండి",
+      "Adoption": "దత్తత",
+      "Acquire": "పొందండి",
+      "Love Meet": "Love Meet",
+      "More": "మరిన్ని"
     }
   },
   "ta": {
@@ -384,7 +397,11 @@
       "Today": "இன்று",
       "Choose date": "தேதியைத் தேர்வு செய்",
       "Preferred time (India time)": "விருப்ப நேரம் (இந்திய நேரம்)",
-      "Retry connection": "மீண்டும் முயல்க"
+      "Retry connection": "மீண்டும் முயல்க",
+      "Adoption": "தத்தெடுப்பு",
+      "Acquire": "பெறுங்கள்",
+      "Love Meet": "Love Meet",
+      "More": "மேலும்"
     }
   },
   "kn": {
@@ -512,7 +529,11 @@
       "Today": "ಇಂದು",
       "Choose date": "ದಿನಾಂಕ ಆರಿಸಿ",
       "Preferred time (India time)": "ಆದ್ಯತೆಯ ಸಮಯ (ಭಾರತದ ಸಮಯ)",
-      "Retry connection": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+      "Retry connection": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+      "Adoption": "ದತ್ತು",
+      "Acquire": "ಪಡೆಯಿರಿ",
+      "Love Meet": "Love Meet",
+      "More": "ಇನ್ನಷ್ಟು"
     }
   },
   "ml": {
@@ -640,7 +661,11 @@
       "Today": "ഇന്ന്",
       "Choose date": "തീയതി തിരഞ്ഞെടുക്കുക",
       "Preferred time (India time)": "ഇഷ്ട സമയം (ഇന്ത്യൻ സമയം)",
-      "Retry connection": "വീണ്ടും ശ്രമിക്കുക"
+      "Retry connection": "വീണ്ടും ശ്രമിക്കുക",
+      "Adoption": "ദത്തെടുക്കൽ",
+      "Acquire": "നേടുക",
+      "Love Meet": "Love Meet",
+      "More": "കൂടുതൽ"
     }
   },
   "mr": {
@@ -768,7 +793,11 @@
       "Today": "आज",
       "Choose date": "तारीख निवडा",
       "Preferred time (India time)": "पसंतीची वेळ (भारतीय वेळ)",
-      "Retry connection": "पुन्हा प्रयत्न करा"
+      "Retry connection": "पुन्हा प्रयत्न करा",
+      "Adoption": "दत्तक",
+      "Acquire": "मिळवा",
+      "Love Meet": "Love Meet",
+      "More": "अधिक"
     }
   },
   "bn": {
@@ -896,7 +925,11 @@
       "Today": "আজ",
       "Choose date": "তারিখ বাছুন",
       "Preferred time (India time)": "পছন্দের সময় (ভারতীয় সময়)",
-      "Retry connection": "আবার চেষ্টা করুন"
+      "Retry connection": "আবার চেষ্টা করুন",
+      "Adoption": "দত্তক",
+      "Acquire": "পান",
+      "Love Meet": "Love Meet",
+      "More": "আরও"
     }
   },
   "gu": {
@@ -1024,7 +1057,11 @@
       "Today": "આજે",
       "Choose date": "તારીખ પસંદ કરો",
       "Preferred time (India time)": "પસંદગીનો સમય (ભારતીય સમય)",
-      "Retry connection": "ફરી પ્રયાસ કરો"
+      "Retry connection": "ફરી પ્રયાસ કરો",
+      "Adoption": "દત્તક",
+      "Acquire": "મેળવો",
+      "Love Meet": "Love Meet",
+      "More": "વધુ"
     }
   },
   "pa": {
@@ -1152,7 +1189,11 @@
       "Today": "ਅੱਜ",
       "Choose date": "ਤਾਰੀਖ ਚੁਣੋ",
       "Preferred time (India time)": "ਪਸੰਦੀਦਾ ਸਮਾਂ (ਭਾਰਤੀ ਸਮਾਂ)",
-      "Retry connection": "ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
+      "Retry connection": "ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+      "Adoption": "ਗੋਦ ਲਵੋ",
+      "Acquire": "ਪ੍ਰਾਪਤ ਕਰੋ",
+      "Love Meet": "Love Meet",
+      "More": "ਹੋਰ"
     }
   },
   "ur": {
@@ -1280,7 +1321,11 @@
       "Today": "آج",
       "Choose date": "تاریخ منتخب کریں",
       "Preferred time (India time)": "پسندیدہ وقت (بھارتی وقت)",
-      "Retry connection": "دوبارہ کوشش کریں"
+      "Retry connection": "دوبارہ کوشش کریں",
+      "Adoption": "گود لیں",
+      "Acquire": "حاصل کریں",
+      "Love Meet": "Love Meet",
+      "More": "مزید"
     }
   }
 }

@@ -5,7 +5,17 @@
     "breed": "Labrador Retriever",
     "species": "Dog",
     "price": 10000,
-    "image": "/discovery/dog/0.webp"
+    "image": "/discovery/dog/0.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Typical adult range: about 25–36 kg",
+    "temperament": "Typically active, outgoing and sociable.",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-1",
@@ -13,7 +23,17 @@
     "breed": "Golden Retriever",
     "species": "Dog",
     "price": 11053,
-    "image": "/discovery/dog/1.webp"
+    "image": "/discovery/dog/1.webp",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Typical adult range: about 25–34 kg",
+    "temperament": "Typically friendly and eager to engage.",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-2",
@@ -21,7 +41,17 @@
     "breed": "German Shepherd",
     "species": "Dog",
     "price": 12105,
-    "image": "/discovery/dog/2.webp"
+    "image": "/pet-breeds/german-shepherd.png",
+    "gender": "Male",
+    "ageLabel": "Puppy, 4 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Energetic and alert",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-3",
@@ -29,7 +59,17 @@
     "breed": "Pomeranian",
     "species": "Dog",
     "price": 13158,
-    "image": "/discovery/dog/3.webp"
+    "image": "/pet-breeds/pomeranian.png",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-4",
@@ -37,7 +77,17 @@
     "breed": "Beagle",
     "species": "Dog",
     "price": 14211,
-    "image": "/discovery/dog/4.webp"
+    "image": "/discovery/dog/4.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Friendly and playful",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-5",
@@ -45,7 +95,17 @@
     "breed": "Pug",
     "species": "Dog",
     "price": 15263,
-    "image": "/discovery/dog/5.webp"
+    "image": "/pet-breeds/pug.png",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Loyal and eager to please",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-6",
@@ -53,7 +113,17 @@
     "breed": "Rottweiler",
     "species": "Dog",
     "price": 16316,
-    "image": "/discovery/dog/6.webp"
+    "image": "/discovery/dog/6.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 4 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Energetic and alert",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-7",
@@ -61,7 +131,17 @@
     "breed": "Siberian Husky",
     "species": "Dog",
     "price": 17368,
-    "image": "/discovery/dog/7.webp"
+    "image": "/discovery/dog/7.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-8",
@@ -69,7 +149,17 @@
     "breed": "Doberman",
     "species": "Dog",
     "price": 18421,
-    "image": "/discovery/dog/8.webp"
+    "image": "/discovery/dog/8.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Friendly and playful",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-9",
@@ -77,7 +167,17 @@
     "breed": "Shih Tzu",
     "species": "Dog",
     "price": 19474,
-    "image": "/discovery/dog/9.webp"
+    "image": "/discovery/dog/9.webp",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Loyal and eager to please",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-10",
@@ -85,7 +185,17 @@
     "breed": "Chihuahua",
     "species": "Dog",
     "price": 20526,
-    "image": "/discovery/dog/10.webp"
+    "image": "/discovery/dog/10.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 4 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Energetic and alert",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-11",
@@ -93,7 +203,17 @@
     "breed": "Dachshund",
     "species": "Dog",
     "price": 21579,
-    "image": "/discovery/dog/11.webp"
+    "image": "/discovery/dog/11.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-12",
@@ -101,7 +221,17 @@
     "breed": "Boxer",
     "species": "Dog",
     "price": 22632,
-    "image": "/discovery/dog/12.webp"
+    "image": "/discovery/dog/12.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Friendly and playful",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-13",
@@ -109,7 +239,17 @@
     "breed": "Great Dane",
     "species": "Dog",
     "price": 23684,
-    "image": "/discovery/dog/13.webp"
+    "image": "/discovery/dog/13.webp",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Loyal and eager to please",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-14",
@@ -117,7 +257,17 @@
     "breed": "Saint Bernard",
     "species": "Dog",
     "price": 24737,
-    "image": "/discovery/dog/14.webp"
+    "image": "/discovery/dog/14.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 4 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Energetic and alert",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-15",
@@ -125,7 +275,17 @@
     "breed": "Cocker Spaniel",
     "species": "Dog",
     "price": 25789,
-    "image": "/discovery/dog/15.webp"
+    "image": "/discovery/dog/15.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-16",
@@ -133,7 +293,17 @@
     "breed": "Border Collie",
     "species": "Dog",
     "price": 26842,
-    "image": "/discovery/dog/16.webp"
+    "image": "/discovery/dog/16.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Friendly and playful",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-17",
@@ -141,7 +311,17 @@
     "breed": "Australian Shepherd",
     "species": "Dog",
     "price": 27895,
-    "image": "/discovery/dog/17.webp"
+    "image": "/discovery/dog/17.webp",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Loyal and eager to please",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-18",
@@ -149,7 +329,17 @@
     "breed": "Dalmatian",
     "species": "Dog",
     "price": 28947,
-    "image": "/discovery/dog/18.webp"
+    "image": "/discovery/dog/18.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 4 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Energetic and alert",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-19",
@@ -157,7 +347,17 @@
     "breed": "Yorkshire Terrier",
     "species": "Dog",
     "price": 30000,
-    "image": "/discovery/dog/19.webp"
+    "image": "/discovery/dog/19.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-20",
@@ -165,7 +365,17 @@
     "breed": "French Bulldog",
     "species": "Dog",
     "price": 18163,
-    "image": "/discovery/dog/20.webp"
+    "image": "/pet-breeds/french-bulldog.png",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Friendly and playful",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-21",
@@ -173,7 +383,17 @@
     "breed": "English Bulldog",
     "species": "Dog",
     "price": 18571,
-    "image": "/discovery/dog/21.webp"
+    "image": "/discovery/dog/21.webp",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Loyal and eager to please",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-22",
@@ -181,7 +401,17 @@
     "breed": "Belgian Malinois",
     "species": "Dog",
     "price": 18980,
-    "image": "/discovery/dog/22.webp"
+    "image": "/discovery/dog/22.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 4 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Energetic and alert",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-23",
@@ -189,7 +419,17 @@
     "breed": "Akita",
     "species": "Dog",
     "price": 19388,
-    "image": "/discovery/dog/23.webp"
+    "image": "/discovery/dog/23.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-24",
@@ -197,7 +437,17 @@
     "breed": "Chow Chow",
     "species": "Dog",
     "price": 19796,
-    "image": "/discovery/dog/24.webp"
+    "image": "/discovery/dog/24.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Friendly and playful",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-25",
@@ -205,7 +455,17 @@
     "breed": "Cane Corso",
     "species": "Dog",
     "price": 20204,
-    "image": "/discovery/dog/25.webp"
+    "image": "/discovery/dog/25.webp",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Loyal and eager to please",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-26",
@@ -213,7 +473,17 @@
     "breed": "Samoyed",
     "species": "Dog",
     "price": 20612,
-    "image": "/discovery/dog/26.webp"
+    "image": "/discovery/dog/26.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 4 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Energetic and alert",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-27",
@@ -221,7 +491,17 @@
     "breed": "Alaskan Malamute",
     "species": "Dog",
     "price": 21020,
-    "image": "/discovery/dog/27.webp"
+    "image": "/discovery/dog/27.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-28",
@@ -229,7 +509,17 @@
     "breed": "Corgi",
     "species": "Dog",
     "price": 21429,
-    "image": "/discovery/dog/28.webp"
+    "image": "/discovery/dog/28.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Friendly and playful",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-29",
@@ -237,7 +527,17 @@
     "breed": "Maltese",
     "species": "Dog",
     "price": 21837,
-    "image": "/discovery/dog/29.webp"
+    "image": "/discovery/dog/29.webp",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Loyal and eager to please",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-30",
@@ -245,7 +545,17 @@
     "breed": "Bichon Frise",
     "species": "Dog",
     "price": 22245,
-    "image": "/discovery/dog/30.webp"
+    "image": "/discovery/dog/30.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 4 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Energetic and alert",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-31",
@@ -253,7 +563,17 @@
     "breed": "Boston Terrier",
     "species": "Dog",
     "price": 22653,
-    "image": "/discovery/dog/31.webp"
+    "image": "/discovery/dog/31.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-32",
@@ -261,7 +581,17 @@
     "breed": "Jack Russell Terrier",
     "species": "Dog",
     "price": 23061,
-    "image": "/discovery/dog/32.webp"
+    "image": "/discovery/dog/32.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Friendly and playful",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-33",
@@ -269,7 +599,17 @@
     "breed": "Shiba Inu",
     "species": "Dog",
     "price": 23469,
-    "image": "/discovery/dog/33.webp"
+    "image": "/pet-breeds/shiba-inu.png",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Loyal and eager to please",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-34",
@@ -277,7 +617,17 @@
     "breed": "Afghan Hound",
     "species": "Dog",
     "price": 23878,
-    "image": "/discovery/dog/34.webp"
+    "image": "/discovery/dog/34.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 4 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Energetic and alert",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-35",
@@ -285,7 +635,17 @@
     "breed": "Greyhound",
     "species": "Dog",
     "price": 24286,
-    "image": "/discovery/dog/35.webp"
+    "image": "/discovery/dog/35.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-36",
@@ -293,7 +653,17 @@
     "breed": "Bullmastiff",
     "species": "Dog",
     "price": 24694,
-    "image": "/discovery/dog/36.webp"
+    "image": "/discovery/dog/36.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Friendly and playful",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-37",
@@ -301,7 +671,17 @@
     "breed": "Newfoundland",
     "species": "Dog",
     "price": 25102,
-    "image": "/discovery/dog/37.webp"
+    "image": "/discovery/dog/37.webp",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Loyal and eager to please",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-38",
@@ -309,7 +689,17 @@
     "breed": "Bernese Mountain Dog",
     "species": "Dog",
     "price": 25510,
-    "image": "/discovery/dog/38.webp"
+    "image": "/discovery/dog/38.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 4 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Energetic and alert",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-39",
@@ -317,7 +707,17 @@
     "breed": "Irish Setter",
     "species": "Dog",
     "price": 25918,
-    "image": "/discovery/dog/39.webp"
+    "image": "/discovery/dog/39.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-40",
@@ -325,7 +725,17 @@
     "breed": "English Setter",
     "species": "Dog",
     "price": 26327,
-    "image": "/discovery/dog/40.webp"
+    "image": "/discovery/dog/40.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Friendly and playful",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-41",
@@ -333,7 +743,17 @@
     "breed": "Weimaraner",
     "species": "Dog",
     "price": 26735,
-    "image": "/discovery/dog/41.webp"
+    "image": "/discovery/dog/41.webp",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Loyal and eager to please",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-42",
@@ -341,7 +761,17 @@
     "breed": "Vizsla",
     "species": "Dog",
     "price": 27143,
-    "image": "/discovery/dog/42.webp"
+    "image": "/discovery/dog/42.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 4 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Energetic and alert",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-43",
@@ -349,7 +779,17 @@
     "breed": "Papillon",
     "species": "Dog",
     "price": 27551,
-    "image": "/discovery/dog/43.webp"
+    "image": "/discovery/dog/43.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-44",
@@ -357,7 +797,17 @@
     "breed": "Lhasa Apso",
     "species": "Dog",
     "price": 27959,
-    "image": "/discovery/dog/44.webp"
+    "image": "/discovery/dog/44.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Friendly and playful",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-45",
@@ -365,7 +815,17 @@
     "breed": "Basenji",
     "species": "Dog",
     "price": 28367,
-    "image": "/discovery/dog/45.webp"
+    "image": "/discovery/dog/45.webp",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Loyal and eager to please",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-46",
@@ -373,7 +833,17 @@
     "breed": "American Pit Bull Terrier",
     "species": "Dog",
     "price": 28776,
-    "image": "/discovery/dog/46.webp"
+    "image": "/discovery/dog/46.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 4 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Energetic and alert",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-47",
@@ -381,7 +851,17 @@
     "breed": "Staffordshire Bull Terrier",
     "species": "Dog",
     "price": 29184,
-    "image": "/discovery/dog/47.webp"
+    "image": "/discovery/dog/47.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-48",
@@ -389,7 +869,17 @@
     "breed": "Miniature Schnauzer",
     "species": "Dog",
     "price": 29592,
-    "image": "/discovery/dog/48.webp"
+    "image": "/discovery/dog/48.webp",
+    "gender": "Male",
+    "ageLabel": "Puppy, 2 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Friendly and playful",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "dog-49",
@@ -397,7 +887,17 @@
     "breed": "Standard Poodle",
     "species": "Dog",
     "price": 30000,
-    "image": "/discovery/dog/49.webp"
+    "image": "/discovery/dog/49.webp",
+    "gender": "Female",
+    "ageLabel": "Puppy, 3 months",
+    "size": "Small to large, depends on breed (about 3 to 45 kg)",
+    "temperament": "Loyal and eager to please",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Puppies usually need a core vaccine series from about 6 to 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Daily walks and play, regular grooming for the coat type, routine deworming and tick control, annual vet check.",
+    "lifespan": "10 to 14 years",
+    "sample": true
   },
   {
     "id": "cat-0",
@@ -405,7 +905,17 @@
     "breed": "Persian",
     "species": "Cat",
     "price": 10000,
-    "image": "/discovery/cat/0.webp"
+    "image": "/discovery/cat/0.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 2 months",
+    "size": "Typically medium to large with a stocky build",
+    "temperament": "Often calm and easygoing.",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-1",
@@ -413,7 +923,17 @@
     "breed": "Maine Coon",
     "species": "Cat",
     "price": 11053,
-    "image": "/discovery/cat/1.webp"
+    "image": "/discovery/cat/1.webp",
+    "gender": "Female",
+    "ageLabel": "Kitten, 3 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-2",
@@ -421,7 +941,17 @@
     "breed": "Siamese",
     "species": "Cat",
     "price": 12105,
-    "image": "/discovery/cat/2.webp"
+    "image": "/discovery/cat/2.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 4 months",
+    "size": "Typically slender with a long, narrow build",
+    "temperament": "Often vocal, active and affectionate.",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-3",
@@ -429,7 +959,17 @@
     "breed": "Bengal",
     "species": "Cat",
     "price": 13158,
-    "image": "/discovery/cat/3.webp"
+    "image": "/discovery/cat/3.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Playful and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-4",
@@ -437,7 +977,17 @@
     "breed": "British Shorthair",
     "species": "Cat",
     "price": 14211,
-    "image": "/discovery/cat/4.webp"
+    "image": "/discovery/cat/4.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 2 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Curious and gentle",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-5",
@@ -445,7 +995,17 @@
     "breed": "Ragdoll",
     "species": "Cat",
     "price": 15263,
-    "image": "/discovery/cat/5.webp"
+    "image": "/discovery/cat/5.webp",
+    "gender": "Female",
+    "ageLabel": "Kitten, 3 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-6",
@@ -453,7 +1013,17 @@
     "breed": "Sphynx",
     "species": "Cat",
     "price": 16316,
-    "image": "/discovery/cat/6.webp"
+    "image": "/discovery/cat/6.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 4 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Independent but friendly",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-7",
@@ -461,7 +1031,17 @@
     "breed": "Scottish Fold",
     "species": "Cat",
     "price": 17368,
-    "image": "/discovery/cat/7.webp"
+    "image": "/discovery/cat/7.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Playful and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-8",
@@ -469,7 +1049,17 @@
     "breed": "American Shorthair",
     "species": "Cat",
     "price": 18421,
-    "image": "/discovery/cat/8.webp"
+    "image": "/discovery/cat/8.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 2 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Curious and gentle",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-9",
@@ -477,7 +1067,17 @@
     "breed": "Russian Blue",
     "species": "Cat",
     "price": 19474,
-    "image": "/discovery/cat/9.webp"
+    "image": "/discovery/cat/9.webp",
+    "gender": "Female",
+    "ageLabel": "Kitten, 3 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-10",
@@ -485,7 +1085,17 @@
     "breed": "Abyssinian",
     "species": "Cat",
     "price": 20526,
-    "image": "/discovery/cat/10.webp"
+    "image": "/discovery/cat/10.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 4 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Independent but friendly",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-11",
@@ -493,7 +1103,17 @@
     "breed": "Birman",
     "species": "Cat",
     "price": 21579,
-    "image": "/discovery/cat/11.webp"
+    "image": "/discovery/cat/11.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Playful and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-12",
@@ -501,7 +1121,17 @@
     "breed": "Norwegian Forest Cat",
     "species": "Cat",
     "price": 22632,
-    "image": "/discovery/cat/12.webp"
+    "image": "/discovery/cat/12.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 2 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Curious and gentle",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-13",
@@ -509,7 +1139,17 @@
     "breed": "Turkish Angora",
     "species": "Cat",
     "price": 23684,
-    "image": "/discovery/cat/13.webp"
+    "image": "/discovery/cat/13.webp",
+    "gender": "Female",
+    "ageLabel": "Kitten, 3 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-14",
@@ -517,7 +1157,17 @@
     "breed": "Himalayan",
     "species": "Cat",
     "price": 24737,
-    "image": "/discovery/cat/14.webp"
+    "image": "/discovery/cat/14.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 4 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Independent but friendly",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-15",
@@ -525,7 +1175,17 @@
     "breed": "Exotic Shorthair",
     "species": "Cat",
     "price": 25789,
-    "image": "/discovery/cat/15.webp"
+    "image": "/discovery/cat/15.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Playful and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-16",
@@ -533,7 +1193,17 @@
     "breed": "Burmese",
     "species": "Cat",
     "price": 26842,
-    "image": "/discovery/cat/16.webp"
+    "image": "/discovery/cat/16.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 2 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Curious and gentle",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-17",
@@ -541,7 +1211,17 @@
     "breed": "Bombay Cat",
     "species": "Cat",
     "price": 27895,
-    "image": "/discovery/cat/17.webp"
+    "image": "/discovery/cat/17.webp",
+    "gender": "Female",
+    "ageLabel": "Kitten, 3 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-18",
@@ -549,7 +1229,17 @@
     "breed": "Devon Rex",
     "species": "Cat",
     "price": 28947,
-    "image": "/discovery/cat/18.webp"
+    "image": "/discovery/cat/18.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 4 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Independent but friendly",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-19",
@@ -557,7 +1247,17 @@
     "breed": "Cornish Rex",
     "species": "Cat",
     "price": 30000,
-    "image": "/discovery/cat/19.webp"
+    "image": "/discovery/cat/19.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Playful and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-20",
@@ -565,7 +1265,17 @@
     "breed": "Oriental Shorthair",
     "species": "Cat",
     "price": 20256,
-    "image": "/discovery/cat/20.webp"
+    "image": "/discovery/cat/20.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 2 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Curious and gentle",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-21",
@@ -573,7 +1283,17 @@
     "breed": "American Curl",
     "species": "Cat",
     "price": 20769,
-    "image": "/discovery/cat/21.webp"
+    "image": "/discovery/cat/21.webp",
+    "gender": "Female",
+    "ageLabel": "Kitten, 3 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-22",
@@ -581,7 +1301,17 @@
     "breed": "Manx",
     "species": "Cat",
     "price": 21282,
-    "image": "/discovery/cat/22.webp"
+    "image": "/discovery/cat/22.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 4 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Independent but friendly",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-23",
@@ -589,7 +1319,17 @@
     "breed": "Balinese",
     "species": "Cat",
     "price": 21795,
-    "image": "/discovery/cat/23.webp"
+    "image": "/discovery/cat/23.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Playful and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-24",
@@ -597,7 +1337,17 @@
     "breed": "Somali",
     "species": "Cat",
     "price": 22308,
-    "image": "/discovery/cat/24.webp"
+    "image": "/discovery/cat/24.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 2 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Curious and gentle",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-25",
@@ -605,7 +1355,17 @@
     "breed": "Tonkinese",
     "species": "Cat",
     "price": 22821,
-    "image": "/discovery/cat/25.webp"
+    "image": "/discovery/cat/25.webp",
+    "gender": "Female",
+    "ageLabel": "Kitten, 3 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-26",
@@ -613,7 +1373,17 @@
     "breed": "Ocicat",
     "species": "Cat",
     "price": 23333,
-    "image": "/discovery/cat/26.webp"
+    "image": "/discovery/cat/26.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 4 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Independent but friendly",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-27",
@@ -621,7 +1391,17 @@
     "breed": "Savannah",
     "species": "Cat",
     "price": 23846,
-    "image": "/discovery/cat/27.webp"
+    "image": "/discovery/cat/27.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Playful and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-28",
@@ -629,7 +1409,17 @@
     "breed": "Egyptian Mau",
     "species": "Cat",
     "price": 24359,
-    "image": "/discovery/cat/28.webp"
+    "image": "/discovery/cat/28.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 2 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Curious and gentle",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-29",
@@ -637,7 +1427,17 @@
     "breed": "Turkish Van",
     "species": "Cat",
     "price": 24872,
-    "image": "/discovery/cat/29.webp"
+    "image": "/discovery/cat/29.webp",
+    "gender": "Female",
+    "ageLabel": "Kitten, 3 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-30",
@@ -645,7 +1445,17 @@
     "breed": "Siberian",
     "species": "Cat",
     "price": 25385,
-    "image": "/discovery/cat/30.webp"
+    "image": "/discovery/cat/30.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 4 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Independent but friendly",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-31",
@@ -653,7 +1463,17 @@
     "breed": "Chartreux",
     "species": "Cat",
     "price": 25897,
-    "image": "/discovery/cat/31.webp"
+    "image": "/discovery/cat/31.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Playful and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-32",
@@ -661,7 +1481,17 @@
     "breed": "Ragamuffin",
     "species": "Cat",
     "price": 26410,
-    "image": "/discovery/cat/32.webp"
+    "image": "/discovery/cat/32.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 2 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Curious and gentle",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-33",
@@ -669,7 +1499,17 @@
     "breed": "LaPerm",
     "species": "Cat",
     "price": 26923,
-    "image": "/discovery/cat/33.webp"
+    "image": "/discovery/cat/33.webp",
+    "gender": "Female",
+    "ageLabel": "Kitten, 3 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-34",
@@ -677,7 +1517,17 @@
     "breed": "Singapura",
     "species": "Cat",
     "price": 27436,
-    "image": "/discovery/cat/34.webp"
+    "image": "/discovery/cat/34.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 4 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Independent but friendly",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-35",
@@ -685,7 +1535,17 @@
     "breed": "Munchkin",
     "species": "Cat",
     "price": 27949,
-    "image": "/discovery/cat/35.webp"
+    "image": "/discovery/cat/35.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Playful and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-36",
@@ -693,7 +1553,17 @@
     "breed": "Japanese Bobtail",
     "species": "Cat",
     "price": 28462,
-    "image": "/discovery/cat/36.webp"
+    "image": "/discovery/cat/36.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 2 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Curious and gentle",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-37",
@@ -701,7 +1571,17 @@
     "breed": "Korat",
     "species": "Cat",
     "price": 28974,
-    "image": "/discovery/cat/37.webp"
+    "image": "/discovery/cat/37.webp",
+    "gender": "Female",
+    "ageLabel": "Kitten, 3 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Calm and affectionate",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-38",
@@ -709,7 +1589,17 @@
     "breed": "Selkirk Rex",
     "species": "Cat",
     "price": 29487,
-    "image": "/discovery/cat/38.webp"
+    "image": "/discovery/cat/38.webp",
+    "gender": "Male",
+    "ageLabel": "Kitten, 4 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Independent but friendly",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "cat-39",
@@ -717,7 +1607,17 @@
     "breed": "Peterbald",
     "species": "Cat",
     "price": 30000,
-    "image": "/discovery/cat/39.webp"
+    "image": "/discovery/cat/39.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small to medium (about 3 to 8 kg)",
+    "temperament": "Playful and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Kittens usually need a core vaccine series from about 8 weeks, then boosters, plus rabies. Ask the caregiver for the vaccination card.",
+    "healthAndCare": "Litter tray, scratching post, regular brushing for long coats, indoor play, routine deworming, annual vet check.",
+    "lifespan": "12 to 16 years",
+    "sample": true
   },
   {
     "id": "rabbit-0",
@@ -725,7 +1625,17 @@
     "breed": "New Zealand White",
     "species": "Rabbit",
     "price": 3000,
-    "image": "/discovery/rabbit/0.webp"
+    "image": "/discovery/rabbit/0.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 2 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Gentle and curious",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-1",
@@ -733,7 +1643,17 @@
     "breed": "Dutch Rabbit",
     "species": "Rabbit",
     "price": 3158,
-    "image": "/discovery/rabbit/1.webp"
+    "image": "/discovery/rabbit/1.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 3 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Calm and social",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-2",
@@ -741,7 +1661,17 @@
     "breed": "Holland Lop",
     "species": "Rabbit",
     "price": 3316,
-    "image": "/discovery/rabbit/2.webp"
+    "image": "/discovery/rabbit/2.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 5 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Playful and energetic",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-3",
@@ -749,7 +1679,17 @@
     "breed": "Mini Lop",
     "species": "Rabbit",
     "price": 3474,
-    "image": "/discovery/rabbit/3.webp"
+    "image": "/discovery/rabbit/3.webp",
+    "gender": "Female",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Shy at first, friendly with time",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-4",
@@ -757,7 +1697,17 @@
     "breed": "Netherland Dwarf",
     "species": "Rabbit",
     "price": 3632,
-    "image": "/discovery/rabbit/4.webp"
+    "image": "/discovery/rabbit/4.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 2 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Gentle and curious",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-5",
@@ -765,7 +1715,17 @@
     "breed": "Lionhead",
     "species": "Rabbit",
     "price": 3789,
-    "image": "/discovery/rabbit/5.webp"
+    "image": "/discovery/rabbit/5.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 3 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Calm and social",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-6",
@@ -773,7 +1733,17 @@
     "breed": "Angora",
     "species": "Rabbit",
     "price": 3947,
-    "image": "/discovery/rabbit/6.webp"
+    "image": "/discovery/rabbit/6.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 5 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Playful and energetic",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-7",
@@ -781,7 +1751,17 @@
     "breed": "Rex Rabbit",
     "species": "Rabbit",
     "price": 4105,
-    "image": "/discovery/rabbit/7.webp"
+    "image": "/discovery/rabbit/7.webp",
+    "gender": "Female",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Shy at first, friendly with time",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-8",
@@ -789,7 +1769,17 @@
     "breed": "California White",
     "species": "Rabbit",
     "price": 4263,
-    "image": "/discovery/rabbit/8.webp"
+    "image": "/discovery/rabbit/8.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 2 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Gentle and curious",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-9",
@@ -797,7 +1787,17 @@
     "breed": "Flemish Giant",
     "species": "Rabbit",
     "price": 4421,
-    "image": "/discovery/rabbit/9.webp"
+    "image": "/discovery/rabbit/9.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 3 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Calm and social",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-10",
@@ -805,7 +1805,17 @@
     "breed": "Grey Giant",
     "species": "Rabbit",
     "price": 4579,
-    "image": "/discovery/rabbit/10.webp"
+    "image": "/discovery/rabbit/10.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 5 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Playful and energetic",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-11",
@@ -813,7 +1823,17 @@
     "breed": "White Giant",
     "species": "Rabbit",
     "price": 4737,
-    "image": "/discovery/rabbit/11.webp"
+    "image": "/discovery/rabbit/11.webp",
+    "gender": "Female",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Shy at first, friendly with time",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-12",
@@ -821,7 +1841,17 @@
     "breed": "Himalayan Rabbit",
     "species": "Rabbit",
     "price": 4895,
-    "image": "/discovery/rabbit/12.webp"
+    "image": "/discovery/rabbit/12.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 2 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Gentle and curious",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-13",
@@ -829,7 +1859,17 @@
     "breed": "Harlequin Rabbit",
     "species": "Rabbit",
     "price": 5053,
-    "image": "/discovery/rabbit/13.webp"
+    "image": "/discovery/rabbit/13.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 3 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Calm and social",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-14",
@@ -837,7 +1877,17 @@
     "breed": "Soviet Chinchilla",
     "species": "Rabbit",
     "price": 5211,
-    "image": "/discovery/rabbit/14.webp"
+    "image": "/discovery/rabbit/14.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 5 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Playful and energetic",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-15",
@@ -845,7 +1895,17 @@
     "breed": "Dwarf Lop",
     "species": "Rabbit",
     "price": 5368,
-    "image": "/discovery/rabbit/15.webp"
+    "image": "/discovery/rabbit/15.webp",
+    "gender": "Female",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Shy at first, friendly with time",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "rabbit-16",
@@ -853,7 +1913,17 @@
     "breed": "American Rabbit",
     "species": "Rabbit",
     "price": 5526,
-    "image": "/discovery/rabbit/16.webp"
+    "image": "/discovery/rabbit/16.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 2 months",
+    "size": "Small to medium (about 1 to 5 kg)",
+    "temperament": "Gentle and curious",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Rabbits may need vaccination against region-specific diseases. Ask a vet which ones apply locally.",
+    "healthAndCare": "Unlimited hay, fresh vegetables, roomy hutch with daily exercise time, nail and coat care, annual vet check.",
+    "lifespan": "7 to 10 years",
+    "sample": true
   },
   {
     "id": "fish-0",
@@ -861,7 +1931,17 @@
     "breed": "Guppy",
     "species": "Fish",
     "price": 250,
-    "image": "/discovery/fish/0.webp"
+    "image": "/discovery/fish/0.webp",
+    "gender": "Male",
+    "ageLabel": "Juvenile, 2 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Peaceful community fish",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-1",
@@ -869,7 +1949,17 @@
     "breed": "Betta / Siamese Fighting Fish",
     "species": "Fish",
     "price": 300,
-    "image": "/discovery/fish/1.webp"
+    "image": "/discovery/fish/1.webp",
+    "gender": "Female",
+    "ageLabel": "Juvenile, 4 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Active swimmer",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-2",
@@ -877,7 +1967,17 @@
     "breed": "Goldfish",
     "species": "Fish",
     "price": 350,
-    "image": "/discovery/fish/2.webp"
+    "image": "/discovery/fish/2.webp",
+    "gender": "Male",
+    "ageLabel": "Young adult, 6 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Shy, likes hiding places",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-3",
@@ -885,7 +1985,17 @@
     "breed": "Koi Fish",
     "species": "Fish",
     "price": 400,
-    "image": "/discovery/fish/3.webp"
+    "image": "/discovery/fish/3.webp",
+    "gender": "Female",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Territorial, best kept with care",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-4",
@@ -893,7 +2003,17 @@
     "breed": "Molly",
     "species": "Fish",
     "price": 450,
-    "image": "/discovery/fish/4.webp"
+    "image": "/discovery/fish/4.webp",
+    "gender": "Male",
+    "ageLabel": "Juvenile, 2 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Peaceful community fish",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-5",
@@ -901,7 +2021,17 @@
     "breed": "Platy",
     "species": "Fish",
     "price": 500,
-    "image": "/discovery/fish/5.webp"
+    "image": "/discovery/fish/5.webp",
+    "gender": "Female",
+    "ageLabel": "Juvenile, 4 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Active swimmer",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-6",
@@ -909,7 +2039,17 @@
     "breed": "Swordtail",
     "species": "Fish",
     "price": 550,
-    "image": "/discovery/fish/6.webp"
+    "image": "/discovery/fish/6.webp",
+    "gender": "Male",
+    "ageLabel": "Young adult, 6 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Shy, likes hiding places",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-7",
@@ -917,7 +2057,17 @@
     "breed": "Neon Tetra",
     "species": "Fish",
     "price": 600,
-    "image": "/discovery/fish/7.webp"
+    "image": "/discovery/fish/7.webp",
+    "gender": "Female",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Territorial, best kept with care",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-8",
@@ -925,7 +2075,17 @@
     "breed": "Zebra Danio",
     "species": "Fish",
     "price": 650,
-    "image": "/discovery/fish/8.webp"
+    "image": "/discovery/fish/8.webp",
+    "gender": "Male",
+    "ageLabel": "Juvenile, 2 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Peaceful community fish",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-9",
@@ -933,7 +2093,17 @@
     "breed": "Angelfish",
     "species": "Fish",
     "price": 700,
-    "image": "/discovery/fish/9.webp"
+    "image": "/discovery/fish/9.webp",
+    "gender": "Female",
+    "ageLabel": "Juvenile, 4 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Active swimmer",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-10",
@@ -941,7 +2111,17 @@
     "breed": "Oscar Fish",
     "species": "Fish",
     "price": 750,
-    "image": "/discovery/fish/10.webp"
+    "image": "/discovery/fish/10.webp",
+    "gender": "Male",
+    "ageLabel": "Young adult, 6 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Shy, likes hiding places",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-11",
@@ -949,7 +2129,17 @@
     "breed": "Tiger Barb",
     "species": "Fish",
     "price": 800,
-    "image": "/discovery/fish/11.webp"
+    "image": "/discovery/fish/11.webp",
+    "gender": "Female",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Territorial, best kept with care",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-12",
@@ -957,7 +2147,17 @@
     "breed": "Cherry Barb",
     "species": "Fish",
     "price": 850,
-    "image": "/discovery/fish/12.webp"
+    "image": "/discovery/fish/12.webp",
+    "gender": "Male",
+    "ageLabel": "Juvenile, 2 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Peaceful community fish",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-13",
@@ -965,7 +2165,17 @@
     "breed": "Gourami",
     "species": "Fish",
     "price": 900,
-    "image": "/discovery/fish/13.webp"
+    "image": "/discovery/fish/13.webp",
+    "gender": "Female",
+    "ageLabel": "Juvenile, 4 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Active swimmer",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-14",
@@ -973,7 +2183,17 @@
     "breed": "Discus",
     "species": "Fish",
     "price": 950,
-    "image": "/discovery/fish/14.webp"
+    "image": "/discovery/fish/14.webp",
+    "gender": "Male",
+    "ageLabel": "Young adult, 6 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Shy, likes hiding places",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-15",
@@ -981,7 +2201,17 @@
     "breed": "Flowerhorn",
     "species": "Fish",
     "price": 1000,
-    "image": "/discovery/fish/15.webp"
+    "image": "/discovery/fish/15.webp",
+    "gender": "Female",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Territorial, best kept with care",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-16",
@@ -989,7 +2219,17 @@
     "breed": "Cichlid",
     "species": "Fish",
     "price": 1050,
-    "image": "/discovery/fish/16.webp"
+    "image": "/discovery/fish/16.webp",
+    "gender": "Male",
+    "ageLabel": "Juvenile, 2 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Peaceful community fish",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-17",
@@ -997,7 +2237,17 @@
     "breed": "Corydoras",
     "species": "Fish",
     "price": 1100,
-    "image": "/discovery/fish/17.webp"
+    "image": "/discovery/fish/17.webp",
+    "gender": "Female",
+    "ageLabel": "Juvenile, 4 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Active swimmer",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-18",
@@ -1005,7 +2255,17 @@
     "breed": "Pleco",
     "species": "Fish",
     "price": 1150,
-    "image": "/discovery/fish/18.webp"
+    "image": "/discovery/fish/18.webp",
+    "gender": "Male",
+    "ageLabel": "Young adult, 6 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Shy, likes hiding places",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-19",
@@ -1013,7 +2273,17 @@
     "breed": "Rainbow Fish",
     "species": "Fish",
     "price": 1200,
-    "image": "/discovery/fish/19.webp"
+    "image": "/discovery/fish/19.webp",
+    "gender": "Female",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Territorial, best kept with care",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-20",
@@ -1021,7 +2291,17 @@
     "breed": "Rasbora",
     "species": "Fish",
     "price": 4250,
-    "image": "/discovery/fish/20.webp"
+    "image": "/discovery/fish/20.webp",
+    "gender": "Male",
+    "ageLabel": "Juvenile, 2 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Peaceful community fish",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-21",
@@ -1029,7 +2309,17 @@
     "breed": "Arowana",
     "species": "Fish",
     "price": 4438,
-    "image": "/discovery/fish/21.webp"
+    "image": "/discovery/fish/21.webp",
+    "gender": "Female",
+    "ageLabel": "Juvenile, 4 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Active swimmer",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-22",
@@ -1037,7 +2327,17 @@
     "breed": "Bala Shark",
     "species": "Fish",
     "price": 4625,
-    "image": "/discovery/fish/22.webp"
+    "image": "/discovery/fish/22.webp",
+    "gender": "Male",
+    "ageLabel": "Young adult, 6 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Shy, likes hiding places",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-23",
@@ -1045,7 +2345,17 @@
     "breed": "Red Tail Shark",
     "species": "Fish",
     "price": 4812,
-    "image": "/discovery/fish/23.webp"
+    "image": "/discovery/fish/23.webp",
+    "gender": "Female",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Territorial, best kept with care",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "fish-24",
@@ -1053,7 +2363,17 @@
     "breed": "Clown Loach",
     "species": "Fish",
     "price": 5000,
-    "image": "/discovery/fish/24.webp"
+    "image": "/discovery/fish/24.webp",
+    "gender": "Male",
+    "ageLabel": "Juvenile, 2 months",
+    "size": "Small (2 to 10 cm) to large (over 30 cm), depends on breed",
+    "temperament": "Peaceful community fish",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Fish are not vaccinated. Good water quality, quarantine of new fish and a suitable tank are the main health measures.",
+    "healthAndCare": "Cycled tank with filter and heater where needed, regular partial water changes, correct feed, check species compatibility.",
+    "lifespan": "2 to 10 years, some species longer",
+    "sample": true
   },
   {
     "id": "bird-0",
@@ -1061,7 +2381,17 @@
     "breed": "Budgerigar (Budgie)",
     "species": "Bird",
     "price": 1200,
-    "image": "/discovery/bird/0.webp"
+    "image": "/discovery/bird/0.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 3 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Social and chatty",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-1",
@@ -1069,7 +2399,17 @@
     "breed": "Lovebird",
     "species": "Bird",
     "price": 1500,
-    "image": "/discovery/bird/1.webp"
+    "image": "/discovery/bird/1.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 5 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Curious and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-2",
@@ -1077,7 +2417,17 @@
     "breed": "Cockatiel",
     "species": "Bird",
     "price": 1800,
-    "image": "/discovery/bird/2.webp"
+    "image": "/discovery/bird/2.webp",
+    "gender": "Male",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Gentle and quiet",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-3",
@@ -1085,7 +2435,17 @@
     "breed": "Indian Ringneck",
     "species": "Bird",
     "price": 2100,
-    "image": "/discovery/bird/3.webp"
+    "image": "/discovery/bird/3.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Bonds closely with its keeper",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-4",
@@ -1093,7 +2453,17 @@
     "breed": "Alexandrine Parakeet",
     "species": "Bird",
     "price": 2400,
-    "image": "/discovery/bird/4.webp"
+    "image": "/discovery/bird/4.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 3 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Social and chatty",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-5",
@@ -1101,7 +2471,17 @@
     "breed": "African Grey Parrot",
     "species": "Bird",
     "price": 2700,
-    "image": "/discovery/bird/5.webp"
+    "image": "/discovery/bird/5.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 5 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Curious and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-6",
@@ -1109,7 +2489,17 @@
     "breed": "Macaw",
     "species": "Bird",
     "price": 3000,
-    "image": "/discovery/bird/6.webp"
+    "image": "/discovery/bird/6.webp",
+    "gender": "Male",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Gentle and quiet",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-7",
@@ -1117,7 +2507,17 @@
     "breed": "Cockatoo",
     "species": "Bird",
     "price": 3300,
-    "image": "/discovery/bird/7.webp"
+    "image": "/discovery/bird/7.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Bonds closely with its keeper",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-8",
@@ -1125,7 +2525,17 @@
     "breed": "Conure",
     "species": "Bird",
     "price": 3600,
-    "image": "/discovery/bird/8.webp"
+    "image": "/discovery/bird/8.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 3 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Social and chatty",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-9",
@@ -1133,7 +2543,17 @@
     "breed": "Eclectus Parrot",
     "species": "Bird",
     "price": 3900,
-    "image": "/discovery/bird/9.webp"
+    "image": "/discovery/bird/9.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 5 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Curious and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-10",
@@ -1141,7 +2561,17 @@
     "breed": "Canary",
     "species": "Bird",
     "price": 4200,
-    "image": "/discovery/bird/10.webp"
+    "image": "/discovery/bird/10.webp",
+    "gender": "Male",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Gentle and quiet",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-11",
@@ -1149,7 +2579,17 @@
     "breed": "Zebra Finch",
     "species": "Bird",
     "price": 4500,
-    "image": "/discovery/bird/11.webp"
+    "image": "/discovery/bird/11.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Bonds closely with its keeper",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-12",
@@ -1157,7 +2597,17 @@
     "breed": "Gouldian Finch",
     "species": "Bird",
     "price": 4800,
-    "image": "/discovery/bird/12.webp"
+    "image": "/discovery/bird/12.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 3 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Social and chatty",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-13",
@@ -1165,7 +2615,17 @@
     "breed": "Society Finch",
     "species": "Bird",
     "price": 5100,
-    "image": "/discovery/bird/13.webp"
+    "image": "/discovery/bird/13.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 5 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Curious and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-14",
@@ -1173,7 +2633,17 @@
     "breed": "Java Sparrow",
     "species": "Bird",
     "price": 5400,
-    "image": "/discovery/bird/14.webp"
+    "image": "/discovery/bird/14.webp",
+    "gender": "Male",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Gentle and quiet",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-15",
@@ -1181,7 +2651,17 @@
     "breed": "Diamond Dove",
     "species": "Bird",
     "price": 5700,
-    "image": "/discovery/bird/15.webp"
+    "image": "/discovery/bird/15.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Bonds closely with its keeper",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-16",
@@ -1189,7 +2669,17 @@
     "breed": "Fantail Pigeon",
     "species": "Bird",
     "price": 6000,
-    "image": "/discovery/bird/16.webp"
+    "image": "/discovery/bird/16.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 3 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Social and chatty",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-17",
@@ -1197,7 +2687,17 @@
     "breed": "King Pigeon",
     "species": "Bird",
     "price": 6300,
-    "image": "/discovery/bird/17.webp"
+    "image": "/discovery/bird/17.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 5 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Curious and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-18",
@@ -1205,7 +2705,17 @@
     "breed": "Jacobin Pigeon",
     "species": "Bird",
     "price": 6600,
-    "image": "/discovery/bird/18.webp"
+    "image": "/discovery/bird/18.webp",
+    "gender": "Male",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Gentle and quiet",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-19",
@@ -1213,7 +2723,17 @@
     "breed": "Lahore Pigeon",
     "species": "Bird",
     "price": 6900,
-    "image": "/discovery/bird/19.webp"
+    "image": "/discovery/bird/19.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Bonds closely with its keeper",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-20",
@@ -1221,7 +2741,17 @@
     "breed": "Racing Pigeon",
     "species": "Bird",
     "price": 6138,
-    "image": "/discovery/bird/20.webp"
+    "image": "/discovery/bird/20.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 3 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Social and chatty",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-21",
@@ -1229,7 +2759,17 @@
     "breed": "Ringneck Dove",
     "species": "Bird",
     "price": 6345,
-    "image": "/discovery/bird/21.webp"
+    "image": "/discovery/bird/21.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 5 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Curious and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-22",
@@ -1237,7 +2777,17 @@
     "breed": "Quail",
     "species": "Bird",
     "price": 6552,
-    "image": "/discovery/bird/22.webp"
+    "image": "/discovery/bird/22.webp",
+    "gender": "Male",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Gentle and quiet",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-23",
@@ -1245,7 +2795,17 @@
     "breed": "Button Quail",
     "species": "Bird",
     "price": 6759,
-    "image": "/discovery/bird/23.webp"
+    "image": "/discovery/bird/23.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Bonds closely with its keeper",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-24",
@@ -1253,7 +2813,17 @@
     "breed": "Mandarin Duck",
     "species": "Bird",
     "price": 6966,
-    "image": "/discovery/bird/24.webp"
+    "image": "/discovery/bird/24.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 3 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Social and chatty",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-25",
@@ -1261,7 +2831,17 @@
     "breed": "Domestic Duck",
     "species": "Bird",
     "price": 7172,
-    "image": "/discovery/bird/25.webp"
+    "image": "/discovery/bird/25.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 5 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Curious and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-26",
@@ -1269,7 +2849,17 @@
     "breed": "Domestic Goose",
     "species": "Bird",
     "price": 7379,
-    "image": "/discovery/bird/26.webp"
+    "image": "/discovery/bird/26.webp",
+    "gender": "Male",
+    "ageLabel": "Adult, 1 year",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Gentle and quiet",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-27",
@@ -1277,7 +2867,17 @@
     "breed": "Pheasant",
     "species": "Bird",
     "price": 7586,
-    "image": "/discovery/bird/27.webp"
+    "image": "/discovery/bird/27.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 8 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Bonds closely with its keeper",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-28",
@@ -1285,7 +2885,17 @@
     "breed": "Ornamental Chicken",
     "species": "Bird",
     "price": 7793,
-    "image": "/discovery/bird/28.webp"
+    "image": "/discovery/bird/28.webp",
+    "gender": "Male",
+    "ageLabel": "Young, 3 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Social and chatty",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "bird-29",
@@ -1293,166 +2903,376 @@
     "breed": "Bantam Chicken",
     "species": "Bird",
     "price": 8000,
-    "image": "/discovery/bird/29.webp"
+    "image": "/discovery/bird/29.webp",
+    "gender": "Female",
+    "ageLabel": "Young, 5 months",
+    "size": "Small (about 20 to 100 g) to large parrot (over 1 kg), depends on breed",
+    "temperament": "Curious and active",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Most pet birds need no routine vaccines; some need protection against specific diseases. Ask an avian vet before bringing a bird home.",
+    "healthAndCare": "Spacious cage, varied seed, fruit and vegetable diet, daily out-of-cage time, clean water, avoid draughts and kitchen fumes.",
+    "lifespan": "5 to 20 years, longer for large parrots",
+    "sample": true
   },
   {
     "id": "tortoise-0",
-    "name": "Tortoise profile 1",
+    "name": "Indian Star Tortoise",
     "species": "Tortoise",
     "price": 3000,
     "image": "/discovery/tortoise/0.webp",
-    "breed": "Tortoise profile 1"
+    "breed": "Indian Star Tortoise",
+    "gender": "Male",
+    "ageLabel": "Hatchling, 3 months",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Calm and slow-moving",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-1",
-    "name": "Tortoise profile 2",
+    "name": "Sulcata Tortoise",
     "species": "Tortoise",
     "price": 3158,
     "image": "/discovery/tortoise/1.webp",
-    "breed": "Tortoise profile 2"
+    "breed": "Sulcata Tortoise",
+    "gender": "Female",
+    "ageLabel": "Juvenile, 1 year",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Shy, likes to hide",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-2",
-    "name": "Tortoise profile 3",
+    "name": "Red-footed Tortoise",
     "species": "Tortoise",
     "price": 3316,
     "image": "/discovery/tortoise/2.webp",
-    "breed": "Tortoise profile 3"
+    "breed": "Red-footed Tortoise",
+    "gender": "Male",
+    "ageLabel": "Juvenile, 2 years",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Curious on warm days",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-3",
-    "name": "Tortoise profile 4",
+    "name": "Hermann's Tortoise",
     "species": "Tortoise",
     "price": 3474,
     "image": "/discovery/tortoise/3.webp",
-    "breed": "Tortoise profile 4"
+    "breed": "Hermann's Tortoise",
+    "gender": "Female",
+    "ageLabel": "Young adult, 4 years",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Quiet and hardy",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-4",
-    "name": "Tortoise profile 5",
+    "name": "Russian Tortoise",
     "species": "Tortoise",
     "price": 3632,
     "image": "/discovery/tortoise/4.webp",
-    "breed": "Tortoise profile 5"
+    "breed": "Russian Tortoise",
+    "gender": "Male",
+    "ageLabel": "Hatchling, 3 months",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Calm and slow-moving",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-5",
-    "name": "Tortoise profile 6",
+    "name": "Leopard Tortoise",
     "species": "Tortoise",
     "price": 3789,
     "image": "/discovery/tortoise/5.webp",
-    "breed": "Tortoise profile 6"
+    "breed": "Leopard Tortoise",
+    "gender": "Female",
+    "ageLabel": "Juvenile, 1 year",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Shy, likes to hide",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-6",
-    "name": "Tortoise profile 7",
+    "name": "Greek Tortoise",
     "species": "Tortoise",
     "price": 3947,
     "image": "/discovery/tortoise/6.webp",
-    "breed": "Tortoise profile 7"
+    "breed": "Greek Tortoise",
+    "gender": "Male",
+    "ageLabel": "Juvenile, 2 years",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Curious on warm days",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-7",
-    "name": "Tortoise profile 8",
+    "name": "Marginated Tortoise",
     "species": "Tortoise",
     "price": 4105,
     "image": "/discovery/tortoise/7.webp",
-    "breed": "Tortoise profile 8"
+    "breed": "Marginated Tortoise",
+    "gender": "Female",
+    "ageLabel": "Young adult, 4 years",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Quiet and hardy",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-8",
-    "name": "Tortoise profile 9",
+    "name": "Egyptian Tortoise",
     "species": "Tortoise",
     "price": 4263,
     "image": "/discovery/tortoise/8.webp",
-    "breed": "Tortoise profile 9"
+    "breed": "Egyptian Tortoise",
+    "gender": "Male",
+    "ageLabel": "Hatchling, 3 months",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Calm and slow-moving",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-9",
-    "name": "Tortoise profile 10",
+    "name": "Yellow-footed Tortoise",
     "species": "Tortoise",
     "price": 4421,
     "image": "/discovery/tortoise/9.webp",
-    "breed": "Tortoise profile 10"
+    "breed": "Yellow-footed Tortoise",
+    "gender": "Female",
+    "ageLabel": "Juvenile, 1 year",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Shy, likes to hide",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-10",
-    "name": "Tortoise profile 11",
+    "name": "Burmese Star Tortoise",
     "species": "Tortoise",
     "price": 4579,
     "image": "/discovery/tortoise/10.webp",
-    "breed": "Tortoise profile 11"
+    "breed": "Burmese Star Tortoise",
+    "gender": "Male",
+    "ageLabel": "Juvenile, 2 years",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Curious on warm days",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-11",
-    "name": "Tortoise profile 12",
+    "name": "Pancake Tortoise",
     "species": "Tortoise",
     "price": 4737,
     "image": "/discovery/tortoise/11.webp",
-    "breed": "Tortoise profile 12"
+    "breed": "Pancake Tortoise",
+    "gender": "Female",
+    "ageLabel": "Young adult, 4 years",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Quiet and hardy",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-12",
-    "name": "Tortoise profile 13",
+    "name": "Elongated Tortoise",
     "species": "Tortoise",
     "price": 4895,
     "image": "/discovery/tortoise/12.webp",
-    "breed": "Tortoise profile 13"
+    "breed": "Elongated Tortoise",
+    "gender": "Male",
+    "ageLabel": "Hatchling, 3 months",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Calm and slow-moving",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-13",
-    "name": "Tortoise profile 14",
+    "name": "Impressed Tortoise",
     "species": "Tortoise",
     "price": 5053,
     "image": "/discovery/tortoise/13.webp",
-    "breed": "Tortoise profile 14"
+    "breed": "Impressed Tortoise",
+    "gender": "Female",
+    "ageLabel": "Juvenile, 1 year",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Shy, likes to hide",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-14",
-    "name": "Tortoise profile 15",
+    "name": "Asian Giant Tortoise",
     "species": "Tortoise",
     "price": 5211,
     "image": "/discovery/tortoise/14.webp",
-    "breed": "Tortoise profile 15"
+    "breed": "Asian Giant Tortoise",
+    "gender": "Male",
+    "ageLabel": "Juvenile, 2 years",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Curious on warm days",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-15",
-    "name": "Tortoise profile 16",
+    "name": "Forsten's Tortoise",
     "species": "Tortoise",
     "price": 5368,
     "image": "/discovery/tortoise/15.webp",
-    "breed": "Tortoise profile 16"
+    "breed": "Forsten's Tortoise",
+    "gender": "Female",
+    "ageLabel": "Young adult, 4 years",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Quiet and hardy",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-16",
-    "name": "Tortoise profile 17",
+    "name": "Travancore Tortoise",
     "species": "Tortoise",
     "price": 5526,
     "image": "/discovery/tortoise/16.webp",
-    "breed": "Tortoise profile 17"
+    "breed": "Travancore Tortoise",
+    "gender": "Male",
+    "ageLabel": "Hatchling, 3 months",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Calm and slow-moving",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-17",
-    "name": "Tortoise profile 18",
+    "name": "Bell's Hinge-back Tortoise",
     "species": "Tortoise",
     "price": 5684,
     "image": "/discovery/tortoise/17.webp",
-    "breed": "Tortoise profile 18"
+    "breed": "Bell's Hinge-back Tortoise",
+    "gender": "Female",
+    "ageLabel": "Juvenile, 1 year",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Shy, likes to hide",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-18",
-    "name": "Tortoise profile 19",
+    "name": "Speke's Hinge-back Tortoise",
     "species": "Tortoise",
     "price": 5842,
     "image": "/discovery/tortoise/18.webp",
-    "breed": "Tortoise profile 19"
+    "breed": "Speke's Hinge-back Tortoise",
+    "gender": "Male",
+    "ageLabel": "Juvenile, 2 years",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Curious on warm days",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   },
   {
     "id": "tortoise-19",
-    "name": "Tortoise profile 20",
+    "name": "Home's Hinge-back Tortoise",
     "species": "Tortoise",
     "price": 6000,
     "image": "/discovery/tortoise/19.webp",
-    "breed": "Tortoise profile 20"
+    "breed": "Home's Hinge-back Tortoise",
+    "gender": "Female",
+    "ageLabel": "Young adult, 4 years",
+    "size": "Small (about 10 cm) to large (over 40 cm), depends on species",
+    "temperament": "Quiet and hardy",
+    "friendlyWithOtherPets": "depends",
+    "vaccinationStatus": "Not provided",
+    "vaccinationAdvice": "Tortoises are not vaccinated. Check for a legal origin certificate and have a reptile vet do a health check.",
+    "healthAndCare": "Outdoor space or large enclosure, UVB light and warm basking spot, leafy greens and calcium, fresh water, hibernation advice from a vet.",
+    "lifespan": "30 to 80+ years",
+    "sample": true
   }
 ]

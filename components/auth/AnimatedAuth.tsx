@@ -98,27 +98,40 @@ export default function AnimatedAuth({ register, onSuccess }: { register: boolea
   }
   async function social(kind: 'google' | 'apple') {
     wake();
-    if (!auth) { setServiceError('Social sign-in is not connected yet. Try the demo below.'); return; }
+    setServiceError('');
     setBusy(true);
     setInteractive(true);
+    const provider = kind === 'google' ? new GoogleAuthProvider() : new OAuthProvider('apple.com');
     try {
-      await setPersistence(auth, browserLocalPersistence);
-      const provider = kind === 'google' ? new GoogleAuthProvider() : new OAuthProvider('apple.com');
-      try {
-        const result = await signInWithPopup(auth, provider);
+      if (kind === 'apple') await setPersistence(auth, browserLocalPersistence);
+      const result = await signInWithPopup(auth, provider);
+      if (kind === 'google') {
+        void recordLogin(result, provider.providerId).catch(error => {
+          console.warn('Could not update the PetMeta login profile.', error);
+        });
+      } else {
         await recordLogin(result, provider.providerId);
-        setRedirectError(null);
-        celebrate(onSuccess);
-      } catch (error) {
-        const code = (error as {code?: string}).code;
-        if (kind === 'google' && code === 'auth/popup-blocked') {
+      }
+      setRedirectError(null);
+      celebrate(onSuccess);
+    } catch (error) {
+      const code = (error as {code?: string})?.code;
+      if (kind === 'google' && code === 'auth/popup-blocked' &&
+          auth.config.authDomain === window.location.host) {
+        try {
           await signInWithRedirect(auth, provider);
           return;
+        } catch (redirectError) {
+          error = redirectError;
         }
-        if (kind === 'google' && code === 'auth/account-exists-with-different-credential') setRedirectError(error);
-        throw error;
       }
-    } catch (error) { setServiceError(authErrorMessage(error)); setBusy(false); if (!auth.currentUser) setInteractive(false); }
+      if (kind === 'google' && code === 'auth/account-exists-with-different-credential') {
+        setRedirectError(error);
+      }
+      setServiceError(authErrorMessage(error));
+      setBusy(false);
+      if (!auth.currentUser) setInteractive(false);
+    }
   }
   const recoveryHref = email.trim() ? '/forgot-password?email=' + encodeURIComponent(email.trim()) : '/forgot-password';
   const disabled = busy || success;

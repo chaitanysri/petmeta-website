@@ -1,9 +1,6 @@
 'use client';
 import { useEffect,useState } from 'react';
 import DeliveryHome from '@/components/DeliveryHome';
-import Intro from '@/components/animation/Intro';
-import Transition from '@/components/animation/RunningTransition';
-import ChatWindow from '@/components/chat/ChatWindow';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {useQueryClient} from '@tanstack/react-query';
@@ -14,6 +11,8 @@ import {useAuthSession} from '@/components/auth/AuthSession';
 import {collection,doc,setDoc,onSnapshot} from 'firebase/firestore';
 import {auth,db,firebaseReady} from '@/lib/firebase';
 import {categories,items,Booking,Pet} from '@/lib/data';
+const Transition=dynamic(()=>import('./animation/RunningTransition'));
+const ChatWindow=dynamic(()=>import('./chat/ChatWindow'));
 const SuccessAnimation=dynamic(()=>import('./SuccessAnimation'),{ssr:false});
 const PetScene=dynamic(()=>import('./PetScene'),{ssr:false,loading:()=> <div className="scene-loading"><PawPrint size={48}/></div>});
 type Place={id:string;displayName:{text:string};formattedAddress:string;rating?:number;googleMapsUri:string};
@@ -25,11 +24,10 @@ export default function PetMeta({route}:{route:string}){
  async function savePet(pet:Pet){if(person?.uid&&db)await setDoc(doc(db,'users',person.uid,'pets',pet.id),pet);else setPets(p=>[...p,pet])}
  async function saveBooking(b:Booking){if(person?.uid&&db)await setDoc(doc(db,'users',person.uid,'bookings',b.id),b);else setBookings(prev=>[...prev.filter(x=>x.id!==b.id),b])}
  if(route==='home')return <DeliveryHome/>;
- if(route==='intro')return <Intro onDone={()=>router.replace('/login')}/>;
  if(route==='transition')return <Transition name={person?.displayName ?? undefined} onDone={()=>router.replace('/home')}/>;
  const active=categories.find(c=>c.id===route);
  return <div className={`app ${dark?'dark':''}`}>
- <aside className="sidebar"><Link href="/home" className="brand"><img src="/branding/petmeta-logo-clean.png" alt="PetMeta"/></Link><span className="side-caption">A HAPPY PLACE FOR LITTLE PAWS</span><nav>{nav.map(n=><Link key={n.href} href={'/'+n.href} className={`nav-item ${route===n.href?'active':''}`}><n.icon size={20}/>{n.label}{route===n.href&&<span className="nav-dot"/>}</Link>)}</nav><div className="side-rule"/><span className="side-caption">EXPLORE PETMETA</span>{categories.slice(0,5).map(c=><Link className={`explore-link ${route===c.id?'selected':''}`} href={'/'+c.id} key={c.id}><span>{c.icon}</span>{c.name}<ChevronRight size={15}/></Link>)}<div className="sidebar-bottom"><div className="love-note"><Heart size={22}/><strong>Little paws. Big love.</strong><p>Every happy pet starts with a little care.</p><Link href="/about">Our story <ArrowUpRight size={15}/></Link></div><button className="account" onClick={()=>router.push('/profile')}><span className="avatar">{(person?.displayName||'P')[0]}</span><span><strong>{person?.displayName||'Pet parent'}</strong><small>{person?.uid?'PetMeta member':'Exploring in demo mode'}</small></span><ChevronRight size={17}/></button></div></aside>
+ <aside className="sidebar"><Link href="/home" className="brand"><img src="/branding/petmeta-logo-clean.png" alt="PetMeta"/></Link><span className="side-caption">A HAPPY PLACE FOR LITTLE PAWS</span><nav>{nav.map(n=><Link key={n.href} href={'/'+n.href} className={`nav-item ${route===n.href?'active':''}`}><n.icon size={20}/>{n.label}{route===n.href&&<span className="nav-dot"/>}</Link>)}</nav><div className="side-rule"/>{categories.slice(0,5).map(c=><Link className={`explore-link ${route===c.id?'selected':''}`} href={'/'+c.id} key={c.id}><span>{c.icon}</span>{c.name}<ChevronRight size={15}/></Link>)}<div className="sidebar-bottom"><div className="love-note"><Heart size={22}/><strong>Little paws. Big love.</strong><p>Every happy pet starts with a little care.</p><Link href="/about">Our story <ArrowUpRight size={15}/></Link></div><button className="account" onClick={()=>router.push('/profile')}><span className="avatar">{(person?.displayName||'P')[0]}</span><span><strong>{person?.displayName||'Pet parent'}</strong><small>{person?.uid?'PetMeta member':'Exploring in demo mode'}</small></span><ChevronRight size={17}/></button></div></aside>
  <div className="workspace"><header className="topbar"><Link href="/home" className="mobile-brand">Pet<span>Meta</span><PawPrint size={20}/></Link><div className="breadcrumb">Your pet’s world <span>/</span> <strong>{active?.name||({home:'Home',profile:'My profile',bookings:'Bookings',chat:'Pet assistant',about:'Our story'} as Record<string,string>)[route]||'Appointment'}</strong></div><div className="top-actions"><button className="location" onClick={()=>router.push('/vet')}><MapPin size={16}/> Find nearby care <ChevronRight size={14}/></button><button className="icon-button" aria-label="Toggle dark mode" onClick={()=>setDark(!dark)}>{dark?<Sun size={19}/>:<Moon size={19}/>}</button><Link className="avatar small" href="/profile" aria-label="My profile">{(person?.displayName||'P')[0]}</Link></div></header>
  <main><motion.div key={route} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{duration:.3}}>
  {route==='home'&&<><div className="page-heading"><div><div className="eyebrow">A LITTLE CARE. A LOT OF LOVE.</div><h1>Hey {person?.displayName?.split(' ')[0]||'pet parent'}, <span className="serif">hello!</span> <span className="wave">☀</span></h1><p>Let’s make today a little happier for your pet.</p></div><div className="date-chip"><CalendarDays size={17}/> {new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',weekday:'short'})}</div></div>
