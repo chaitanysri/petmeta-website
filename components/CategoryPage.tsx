@@ -10,13 +10,16 @@ import {tilePosition} from './BreedCollections';
 import {storeProducts} from '@/lib/store-catalog';
 import {useDeals} from '@/lib/bomb-deals';
 import {shopMenus} from '@/lib/shop-menu';
-import {categoryConfig,CATEGORY_PRODUCTS,CATEGORY_SLUGS,SERVICE_PAGES,type CategorySlug} from '@/lib/category-pages';
+import {categoryConfig,CATEGORY_PRODUCTS,CATEGORY_SLUGS,SERVICE_PAGES,liveMatches,type CategorySlug} from '@/lib/category-pages';
+import {loadLiveProducts} from '@/lib/commerce';
+
+type Row={id:string;name:string;category:string;species:string;price:number;mrp:number;brand:string;tile?:number;image?:string;description:string;orig:number;seller?:string};
 
 type Sort='featured'|'low'|'high'|'discount'|'name';
 const money=(n:number)=>'₹'+Math.round(n).toLocaleString('en-IN');
 const PRICE_BUCKETS=[{id:'a',label:'Under ₹300',min:0,max:300},{id:'b',label:'₹300 – ₹600',min:300,max:600},{id:'c',label:'₹600 – ₹1,000',min:600,max:1000},{id:'d',label:'Over ₹1,000',min:1000,max:Infinity}];
 const DISCOUNTS=[{id:25,label:'25% off or more'},{id:40,label:'40% off or more'},{id:50,label:'50% off or more'}];
-const inRule=(slug:CategorySlug,p:{id:string;category:string})=>{const r=CATEGORY_PRODUCTS[slug];return !!(r.ids?.includes(p.id)||r.categories?.includes(p.category))};
+const inRule=(slug:CategorySlug,p:{id:string;category:string;price?:number;mrp?:number})=>{const r=CATEGORY_PRODUCTS[slug];if(r.minOff!==undefined)return !!p.mrp&&!!p.price&&(1-p.price/p.mrp)*100>=r.minOff;return !!(r.ids?.includes(p.id)||r.categories?.includes(p.category))};
 
 /** One listing page for a navigation item: Food, Accessories, Grooming, Veterinary, Toys, Health & Wellness, Offers. */
 export default function CategoryPage({slug}:{slug:CategorySlug}){
@@ -27,6 +30,11 @@ export default function CategoryPage({slug}:{slug:CategorySlug}){
   const [query,setQuery]=useState(params.get('search')||''),[saved,setSaved]=useState<string[]>([]),[notice,setNotice]=useState('');
   const [sort,setSort]=useState<Sort>('featured'),[species,setSpecies]=useState('All'),[bucket,setBucket]=useState(''),[minOff,setMinOff]=useState(0),[brands,setBrands]=useState<string[]>([]),[sub,setSub]=useState(-1),[filtersOpen,setFiltersOpen]=useState(false);
   const [toast,setToast]=useState<{ok:boolean;text:string}|null>(null);
+  const [live,setLive]=useState<Row[]>([]),[liveState,setLiveState]=useState<'loading'|'done'|'failed'>('loading');
+  useEffect(()=>{let active=true;setLiveState('loading');
+    loadLiveProducts().then(rows=>{if(!active)return;setLive(rows.filter(p=>liveMatches(slug,p)).map(p=>({id:p.id,name:p.name,category:p.category,species:p.species||'All',price:p.price,mrp:p.mrp&&p.mrp>p.price?p.mrp:p.price,brand:p.brand||p.seller||'Seller',image:p.image,description:p.description||'',orig:p.price,seller:p.seller})));setLiveState('done')})
+      .catch(()=>{if(active)setLiveState('failed')});
+    return()=>{active=false};},[slug]);
 
   useEffect(()=>{
     const load=()=>{try{setSaved(JSON.parse(localStorage.getItem('pm-market-saved')||'[]'))}catch{}};
@@ -49,9 +57,10 @@ export default function CategoryPage({slug}:{slug:CategorySlug}){
   useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(null),4500);return()=>clearTimeout(t)},[toast]);
 
   /* every product that belongs on this page, with today's deal price */
-  const all=useMemo(()=>storeProducts.filter(p=>inRule(slug,p)).map(p=>({...p,orig:p.price})),[slug]);
-  const items=all.map(p=>({...p,price:dealPrice(p.id,p.orig)}));
-  const off=(p:{price:number;mrp:number})=>Math.round((1-p.price/p.mrp)*100);
+  const storeRows=useMemo<Row[]>(()=>storeProducts.filter(p=>inRule(slug,p)).map(p=>({...p,orig:p.price,seller:'PetMeta'})),[slug]);
+  const all=useMemo<Row[]>(()=>[...storeRows,...live],[storeRows,live]);
+  const items=all.map(p=>({...p,price:p.seller==='PetMeta'?dealPrice(p.id,p.orig):p.orig}));
+  const off=(p:{price:number;mrp:number})=>p.mrp>p.price?Math.round((1-p.price/p.mrp)*100):0;
 
   /* "Shop by type" tiles come from the dropdown groups that point at products */
   const tiles=cfg.points.map((pt,i)=>({i,title:pt.title,ids:pt.links.flatMap(l=>l.action.type==='product'?[l.action.productId]:[])})).filter(t=>t.ids.some(id=>all.some(p=>p.id===id)));
@@ -84,7 +93,7 @@ export default function CategoryPage({slug}:{slug:CategorySlug}){
     try{const next=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('pm-market-saved',JSON.stringify(next));setSaved(next);window.dispatchEvent(new Event('pm-store-change'))}
     catch{setNotice('Could not save favourites. Check browser storage and try again.')}
   };
-  const countFor=(s:CategorySlug)=>storeProducts.filter(p=>inRule(s,p)).length;
+  const countFor=(s:CategorySlug)=>s===slug?all.length:storeProducts.filter(p=>inRule(s,p)).length;
   const label=(s:string)=>shopMenus.find(m=>m.id===s)?.label||s;
 
   return <SitePage>
@@ -137,18 +146,20 @@ export default function CategoryPage({slug}:{slug:CategorySlug}){
           {activeFilters.length>0&&<div className="az-list-chips">{activeFilters.map(f=><button type="button" key={f.k} onClick={f.clear}>{f.label} <X size={13}/></button>)}<button type="button" className="clear" onClick={clearAll}>Clear all</button></div>}
           {notice&&<p className="pm-cat-notice" role="status">{notice}</p>}
 
+          {liveState==='loading'&&<p className="az-list-livenote" role="status">Loading more products from PetMeta sellers…</p>}
+          {liveState==='failed'&&<p className="az-list-livenote" role="status">Seller products could not load right now, so only PetMeta store items are shown.</p>}
           <div className="az-list-grid">
             {shown.map(p=>{const deal=p.price<p.orig;return <article className="az-list-card" key={p.id}>
               <button type="button" className="az-list-photo" aria-label={`View ${p.name} details`} onClick={()=>open(p.id)}>
-                <span className="product-photo" style={{backgroundPosition:tilePosition(p.tile)}} role="img" aria-label={p.name}/>
+                {p.image?<img className="az-list-live-img" src={p.image} alt={p.name} loading="lazy" decoding="async"/>:<span className="product-photo" style={{backgroundPosition:tilePosition(p.tile??0)}} role="img" aria-label={p.name}/>}
                 {deal&&<b className="az-list-deal">Bomb Deal</b>}
               </button>
               <button className="az-list-heart" aria-label={`Wishlist ${p.name}`} aria-pressed={saved.includes(p.id)} onClick={()=>favourite(p.id)}><Heart size={18} fill={saved.includes(p.id)?'#ff7408':'none'}/></button>
               <div className="az-list-info">
-                <small>{p.brand} · {p.species==='All'?'All pets':p.species}</small>
+                <small>{p.brand}{p.brand?' · ':''}{p.species==='All'?'All pets':p.species}{p.seller&&p.seller!=='PetMeta'?` · Sold by ${p.seller}`:''}</small>
                 <h3><button type="button" onClick={()=>open(p.id)}>{p.name}</button></h3>
-                <p className="az-list-desc">{p.description.replace(/^Sample product · /,'')}</p>
-                <div className="az-list-price"><b>{money(p.price)}</b><del>{money(p.mrp)}</del><em>{off(p)}% off</em></div>
+                <p className="az-list-desc">{(p.description||'').replace(/^Sample product · /,'')}</p>
+                <div className="az-list-price"><b>{money(p.price)}</b>{off(p)>0&&<><del>{money(p.mrp)}</del><em>{off(p)}% off</em></>}</div>
                 <div className="az-list-actions"><button type="button" className="cart" onClick={()=>add(p.id)}><ShoppingCart size={16}/> Add to cart</button><button type="button" className="view" onClick={()=>open(p.id)}>View details</button></div>
               </div>
             </article>})}

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import {useEffect, useRef, useState} from 'react';
 import {ArrowRight, BriefcaseMedical, HeartHandshake, PawPrint, Play, Scissors, ShieldCheck, Truck, UtensilsCrossed, X} from 'lucide-react';
 
@@ -57,19 +58,19 @@ export default function HomeHero() {
 }
 
 const SLIDES = [
-  {title: 'Pet Care, All in One Place', text: 'Discover pets, pet food, accessories, veterinary care and more — at PetMeta.', cta: 'Explore Now', go: 'pets'},
-  {title: 'Good Food. Happy Tails.', text: 'Thoughtfully picked food and treats for every kind of pet.', cta: 'Shop Pet Food', go: 'food'},
-  {title: 'Expert Care, Close By.', text: 'Find veterinary clinics near you and plan a visit.', cta: 'Find a Vet', go: 'vet'},
-  {title: 'Fresh Fur. Big Smiles.', text: 'Book a grooming session your pet will love.', cta: 'Book Grooming', go: 'grooming'},
+  {title: 'Pet Care, All in One Place', text: 'Browse dogs, cats, birds, fish, rabbits and tortoises in the Pets collection.', cta: 'Explore Now', href: '/pets'},
+  {title: 'Good Food. Happy Tails.', text: 'Thoughtfully picked food and treats for every kind of pet.', cta: 'Shop Pet Food', href: '/food'},
+  {title: 'Expert Care, Close By.', text: 'Find veterinary clinics near you and plan a visit.', cta: 'Find a Vet', href: '/vet'},
+  {title: 'Fresh Fur. Big Smiles.', text: 'Book a grooming session your pet will love.', cta: 'Book Grooming', href: '/grooming'},
 ];
 const TILES = [
-  {icon: PawPrint, label: 'Buy Pets', go: 'pets'},
-  {icon: UtensilsCrossed, label: 'Pet Food', go: 'food'},
-  {icon: BriefcaseMedical, label: 'Vet Care', go: 'vet'},
-  {icon: Scissors, label: 'Grooming', go: 'grooming'},
+  {icon: PawPrint, label: 'Buy Pets', href: '/pets'},
+  {icon: UtensilsCrossed, label: 'Pet Food', href: '/food'},
+  {icon: BriefcaseMedical, label: 'Vet Care', href: '/vet'},
+  {icon: Scissors, label: 'Grooming', href: '/grooming'},
 ];
 
-export function HomeBanner({onSelect}: {onSelect: (category: string) => void}) {
+export function HomeBanner() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -83,7 +84,7 @@ export function HomeBanner({onSelect}: {onSelect: (category: string) => void}) {
       <div className="sun-banner-copy" aria-live="off">
         <h2 key={slide.title}>{(()=>{const m=slide.title.match(/^(.+?[,.])\s+(.+)$/);return m?<>{m[1]}<br/>{m[2]}</>:slide.title})()}</h2>
         <p key={slide.text}>{slide.text}</p>
-        <button type="button" className="sun-btn" onClick={() => onSelect(slide.go)}>{slide.cta} <ArrowRight size={18}/></button>
+        <Link className="sun-btn" href={slide.href}>{slide.cta} <ArrowRight size={18}/></Link>
       </div>
       <img className="sun-banner-photo" src="/home/banner-pets.webp" width={554} height={264} alt="" draggable={false} loading="lazy"/>
       <div className="sun-dots" role="group" aria-label="Choose banner">
@@ -91,7 +92,7 @@ export function HomeBanner({onSelect}: {onSelect: (category: string) => void}) {
       </div>
     </div>
     <div className="sun-tiles">
-      {TILES.map(({icon: Icon, label, go}) => <button type="button" key={label} onClick={() => onSelect(go)}><Icon size={40} strokeWidth={1.7}/><span>{label}</span></button>)}
+      {TILES.map(({icon: Icon, label, href}) => <Link key={label} href={href}><Icon size={40} strokeWidth={1.7}/><span>{label}</span></Link>)}
     </div>
   </section>;
 }

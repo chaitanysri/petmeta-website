@@ -8,7 +8,15 @@ export type CartProduct=ProductDetailItem&{stock:number;seller:string;branchId?:
 export type LiveOrder={id:string;businessId:string;businessName:string;createdAt:string;status:string;fields:Record<string,string>;items:{productId:string;name:string;quantity:number;price:number;image?:string}[];amount:number;timeline?:{status:string;at:string}[]};
 export type SavedAddress={id:string;label:'Home'|'Work'|'Other';name:string;phone:string;house:string;street:string;landmark:string;city:string;state:string;pin:string;isDefault:boolean};
 
-export async function loadLiveProducts():Promise<LiveProduct[]>{
+let liveCache:{at:number;job:Promise<LiveProduct[]>}|null=null;
+/** One shared request for seller products (60 s cache) so the page and the cart don't both hit Firestore. */
+export function loadLiveProducts():Promise<LiveProduct[]>{
+ if(liveCache&&Date.now()-liveCache.at<60000)return liveCache.job;
+ const job=fetchLiveProducts();liveCache={at:Date.now(),job};
+ job.catch(()=>{if(liveCache?.job===job)liveCache=null});
+ return job;
+}
+async function fetchLiveProducts():Promise<LiveProduct[]>{
  const directory=await getDocs(collection(db,'publicBusinesses'));
  const rows=await Promise.all(directory.docs.filter(b=>!b.data().closed).map(async business=>{
   try{const products=await getDocs(collection(db,'publicBusinesses',business.id,'publicProducts'));

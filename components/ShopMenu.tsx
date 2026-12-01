@@ -5,6 +5,14 @@ import PointImage from './PointImage';
 import {ArrowRight, BriefcaseMedical, Bone, ChevronDown, CirclePlus, House, Leaf, Menu, PawPrint, Scissors, Ticket, Utensils, X} from 'lucide-react';
 import {shopMenus, type ShopMenuAction, type ShopMenuConfig} from '@/lib/shop-menu';
 import {useDropdown} from './useDropdown';
+import {storeProducts} from '@/lib/store-catalog';
+import {tilePosition} from './BreedCollections';
+
+/** A real product photo for a dropdown group when one of its links is a store product. */
+function groupProductTile(links:{action:ShopMenuAction}[]){
+  for(const l of links){if(l.action.type==='product'){const id=l.action.productId;const p=storeProducts.find(x=>x.id===id);if(p)return p.tile}}
+  return null;
+}
 
 const navIcons: Record<string, typeof PawPrint> = {pets: PawPrint, food: Utensils, accessories: BriefcaseMedical, grooming: Scissors, vet: CirclePlus, toys: Bone, health: Leaf, offers: Ticket};
 
@@ -20,8 +28,10 @@ function MenuDetails({menu, onAction}: {menu: ShopMenuConfig; onAction: (action:
     {menu.groups.map((group,index)=><div key={group.title} className="shop-mega-group">
       <span className="shop-mega-media">
         {menu.id==='pets'
-          ?<img className="shop-mega-visual" src={'/home/menu-pets-'+index+'.webp'} width={256} height={141} loading="lazy" alt=""/>
-          :<PointImage className="shop-mega-visual" name={menu.id+'-'+index} width={320} height={200}/>}
+          ?<img className="shop-mega-visual" src={'/home/menu-pets-'+index+'.webp'} width={256} height={141} loading="eager" decoding="async" alt="" onError={e=>{const t=e.currentTarget;t.onerror=null;t.style.visibility='hidden'}}/>
+          :(()=>{const tile=groupProductTile(group.links);return tile!==null
+            ?<span className="shop-mega-visual is-product" role="img" aria-label={group.title} style={{backgroundPosition:tilePosition(tile)}}/>
+            :<PointImage className="shop-mega-visual" name={menu.id+'-'+index} width={320} height={200}/>})()}
         <i className="shop-mega-badge" aria-hidden="true">{/care|vet|health/i.test(group.title)?<CirclePlus size={18}/>:<PawPrint size={18}/>}</i>
       </span>
       {menu.id==='pets' && ['Dogs','Cats','Other Pets'].includes(group.title) ? <button type="button" className="shop-mega-group-title-link" onClick={()=>onAction({type:'pet',pet:group.title==='Dogs'?'dog':group.title==='Cats'?'cat':'all'})}>{group.title}<ArrowRight size={15}/></button> : <h3>{group.title}</h3>}

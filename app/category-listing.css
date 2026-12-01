@@ -76,3 +76,13 @@
   .az-list-banner{grid-template-columns:1fr}.az-list-banner-img{display:none}
 }
 @media(max-width:560px){.az-list-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.az-list-search{min-width:0;width:100%;order:5}.az-list-count{width:100%;margin:0}.az-list-info{padding:10px}.az-list-price b{font-size:18px}.az-list-desc{display:none}}
+.az-list-live-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.az-list-livenote{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#fff8dc;border:1px solid #f4dc8c;font-size:13px;color:#6b4a1f}
+.pm-cat-skeleton{max-width:1280px;margin:0 auto;padding:24px 16px}
+.pm-cat-skeleton .bar{height:120px;border-radius:18px;background:linear-gradient(90deg,#fff3c4,#ffe9a0,#fff3c4);background-size:200% 100%;animation:pm-sk 1.2s linear infinite}
+.pm-cat-skeleton .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:20px}
+.pm-cat-skeleton .card{height:300px;border-radius:16px;background:linear-gradient(90deg,#fff8dc,#ffefb5,#fff8dc);background-size:200% 100%;animation:pm-sk 1.2s linear infinite}
+@keyframes pm-sk{to{background-position:-200% 0}}
+/* dropdown pictures: never blank */
+.delivery-home .shop-mega-visual{background:linear-gradient(135deg,#fff0c2,#ffd38a);min-height:90px}
+.delivery-home .shop-mega-visual.is-product{display:block;width:100%;aspect-ratio:16/9;height:auto!important;background-image:url('/product-atlas.png');background-size:400% auto;background-repeat:no-repeat;background-color:#fff8dc}

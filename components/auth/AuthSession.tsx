@@ -63,8 +63,12 @@ export function AuthSessionProvider({children}: {children: ReactNode}) {
 
   useEffect(() => {
     let mounted = true;
-    redirectResult ??= getRedirectResult(auth).then(async result => {
-      if (result) await recordLogin(result, result.providerId ?? 'google.com');
+    redirectResult ??= getRedirectResult(auth).then(result => {
+      if (result) {
+        void recordLogin(result, result.providerId ?? 'google.com').catch(error => {
+          console.warn('Could not update the PetMeta login profile.', error);
+        });
+      }
       return result;
     });
     redirectResult.then(result => {

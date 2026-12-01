@@ -137,3 +137,6 @@ html:has(.delivery-home),body:has(.delivery-home),.delivery-home{--cream:#fff;ba
  .delivery-home .header-count i{min-width:13px;height:13px;font-size:7px;right:-3px;top:-4px;}
  .delivery-home .shop-nav-item>button{padding:9px 10px;font-size:9px;}
 }
+
+.market-card.market-pet-card .market-photo img{object-fit:contain;object-position:center;transform:none}
+.small-pets-gallery-card>button{display:block;width:100%;padding:0;background:#f5f1e6}

@@ -11,6 +11,8 @@ export function authErrorMessage(error: unknown): string {
     case 'auth/operation-not-allowed': return 'This sign-in method is not enabled yet. Use email and password.';
     case 'auth/unauthorized-domain': return 'This website address is not authorized for social sign-in yet. Use email and password.';
     case 'auth/popup-closed-by-user': return 'The sign-in window was closed. Please try again.';
+    case 'auth/web-storage-unsupported': return 'Enable browser storage for this site, then try signing in again.';
+    case 'auth/cancelled-popup-request': return 'The sign-in window was replaced. Please try again.';
     case 'auth/popup-blocked': return 'Allow pop-ups for this website, then try again.';
     case 'auth/network-request-failed': return 'Unable to connect. Check your internet connection and try again.';
     case 'auth/too-many-requests': return 'Too many attempts. Please wait before trying again.';

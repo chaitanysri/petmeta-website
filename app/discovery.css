@@ -118,3 +118,20 @@ body:has(.discovery-dialog[open]) {overflow:hidden;}
 .discovery-icon.pet-zone-icon{aspect-ratio:1;border-radius:16%;background:transparent}
 #pet-zone .discovery-category,#pets-discovery .discovery-category,.discovery-heading>:is(button,a),.pet-directory-categories>a{min-height:44px}
 @media(max-width:600px){#pet-zone .discovery-grid,#pets-discovery .discovery-grid,.pet-directory .pet-directory-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pm-app-tile-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(8px,1.5vw,18px)}
+.pm-app-tile{display:grid;gap:8px;align-content:start;text-align:center;font-weight:700;color:inherit;text-decoration:none}
+.pm-app-tile picture{display:block;aspect-ratio:1 / 1;overflow:hidden;border-radius:16px;background:#fff2b8}
+.pm-app-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.pm-app-tile:hover picture,.pm-app-tile:focus-visible picture{box-shadow:0 0 0 2px #9c6900}
+.pm-app-tile:focus-visible{outline:2px solid #624a00;outline-offset:4px;border-radius:16px}
+.pm-pet-zone-page{max-width:1240px;min-height:40vh;margin:auto;padding:clamp(18px,4vw,48px)}
+.pm-pet-zone-page h1{font-size:clamp(28px,5vw,48px);margin:12px 0 24px}
+@media(max-width:1050px){.pm-app-tile-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:640px){.pm-app-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.pm-category-image-placeholder{display:block;width:100%;background:linear-gradient(125deg,#fff4c2,#fbe6a1);border-radius:inherit}
+
+@media (min-width: 641px) {
+  #pets-discovery .pm-app-tile-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

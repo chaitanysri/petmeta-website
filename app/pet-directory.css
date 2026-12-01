@@ -49,15 +49,14 @@
 .pet-directory-card {border:1px solid #e5e9dc;border-radius:16px;overflow:hidden;min-width:0;transition:box-shadow .25s,transform .25s;animation:pet-directory-reveal .3s ease-out;}
 .pet-directory-card:hover {transform:translateY(-3px);box-shadow:0 12px 20px -15px #24291e30;}
 .pet-directory-photo {position:relative;aspect-ratio:1;overflow:hidden;background:#fff;}
-.pet-directory-photo>button:first-child {display:block;width:100%;height:100%;padding:0;}
-.pet-directory-photo img {width:100%;height:100%;object-fit:contain;transition:transform .4s;}
-.pet-directory-photo>button:first-child:hover img {transform:scale(1.035);}
+.pet-directory-photo>a:first-child {position:relative;display:block;width:100%;height:100%;padding:0;}
+.pet-directory-photo img {display:block;width:100%;height:100%;object-fit:contain;}
 .pet-directory-photo .pet-directory-heart {display:grid;place-items:center;position:absolute;right:12px;top:12px;width:35px;height:35px;background:#fff;border:1px solid #eceee5;border-radius:50%;}
 .pet-directory-photo>span {position:absolute;bottom:12px;left:12px;background:#fff;padding:6px 9px;border-radius:5px;color:#806444;font-size:9px;}
 .pet-directory-card-copy {padding:18px;}
 .pet-directory-card-copy>span {display:block;letter-spacing:.09em;text-transform:uppercase;font-size:8px;color:#858c78;}
 .pet-directory-card-copy h3 {font-size:17px;line-height:1.35;font-weight:650;letter-spacing:-.3px;margin:10px 0 12px;min-height:46px;}
-.pet-directory-card-copy h3 button {text-align:left;}
+.pet-directory-card-copy h3 a {text-align:left;}
 .pet-directory-card-copy>div {display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;}
 .pet-directory-card-copy b {font-size:20px;letter-spacing:-.6px;}
 .pet-directory-card-copy small {font-size:9px;color:#858b79;}
@@ -88,7 +87,7 @@
 .pet-directory-categories>a[aria-current=page]{background:#ffed9c;border-color:#edb900}
 .pet-directory-intro p,.pet-directory-results-heading>p{color:#706145}
 .pet-directory-photo{background:#fff9e6}
-.pet-directory-photo img{object-fit:cover}
+
 .pet-directory-card:hover{box-shadow:0 12px 28px #a8792129}
 .pet-directory-footer{background:#fff7d9;border-top-color:#f1dfa2}
 

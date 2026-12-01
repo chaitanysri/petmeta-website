@@ -4,16 +4,31 @@ import {shopMenus,type ShopMenuAction} from './shop-menu';
 export const CATEGORY_SLUGS=['food','accessories','grooming','vet','toys','health','offers'] as const;
 export type CategorySlug=typeof CATEGORY_SLUGS[number];
 
-/** Which store-catalog products belong on each page. */
-export const CATEGORY_PRODUCTS:Record<CategorySlug,{categories?:string[];ids?:string[]}>={
+/** Which store-catalog products belong on each page (every related category, not just the exact one). */
+export const CATEGORY_PRODUCTS:Record<CategorySlug,{categories?:string[];ids?:string[];minOff?:number}>={
   food:{categories:['food']},
-  accessories:{categories:['accessories'],ids:['collar','harness','bottle','bowls','scratch','toy']},
+  accessories:{categories:['accessories','offers'],ids:['collar','harness','bottle','bowls','scratch','toy','cat-toy']},
   grooming:{categories:['grooming']},
   vet:{categories:['health'],ids:['care','wellness']},
   toys:{ids:['toy','cat-toy','scratch']},
-  health:{categories:['health','grooming'],ids:[]},
-  offers:{categories:['offers']},
+  health:{categories:['health','grooming'],ids:['care','wellness','shampoo','brush']},
+  offers:{minOff:25},
 };
+
+/** Seller-listed (live) products are matched to a page by their category / name text. */
+const LIVE_WORDS:Record<CategorySlug,RegExp>={
+  food:/food|treat|meal|kibble|biscuit|feed/i,
+  accessories:/accessor|collar|leash|harness|bowl|bed|carrier|travel|clothing|product/i,
+  grooming:/groom|shampoo|brush|comb|bath|towel|nail/i,
+  vet:/vet|health|medic|supplement|care|wellness/i,
+  toys:/toy|play|chew|ball|rope|scratch/i,
+  health:/health|wellness|supplement|vitamin|care|groom|shampoo/i,
+  offers:/./,
+};
+export function liveMatches(slug:CategorySlug,p:{category?:string;name?:string;price:number;mrp?:number}){
+  if(slug==='offers')return !!p.mrp&&p.mrp>p.price&&(1-p.price/p.mrp)*100>=(CATEGORY_PRODUCTS.offers.minOff||0);
+  return LIVE_WORDS[slug].test(`${p.category||''} ${p.name||''}`);
+}
 
 /** Pages where the main job is booking a provider rather than buying a product. */
 export const SERVICE_PAGES:Partial<Record<CategorySlug,{label:string;href:string}>>={
