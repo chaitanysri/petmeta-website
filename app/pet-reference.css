@@ -144,6 +144,7 @@
 .pet-portrait-skeleton{display:block;min-height:120px;width:100%;height:100%;background:#f4e5a8}
 .pet-directory-photo picture{display:block;width:100%;height:100%}
 
-/* Bird photos are 4:3 landscape: keep the whole bird in frame on the detail page too */
-.pdp-main[data-profile-species="Bird"] .pdp-photo{aspect-ratio:4/3}
-.pdp-main[data-profile-species="Bird"] .pdp-more-photo{aspect-ratio:4/3}
+/* Detail-page photo frames match the card photo shapes so nothing (signs, tails, beaks) gets cut off */
+.pdp-main[data-profile-species="Bird"] .pdp-photo{aspect-ratio:4/3 !important}
+.pdp-main[data-profile-species="Bird"] .pdp-more-photo{aspect-ratio:4/3 !important}
+.pdp-main[data-profile-species="Cat"] .pdp-photo{aspect-ratio:1/1 !important}
