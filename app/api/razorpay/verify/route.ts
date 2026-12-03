@@ -1,10 +1,11 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { razorpayKeys } from '@/lib/razorpay-env';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 /** Confirms the signature Razorpay returns after a successful payment. */
 export async function POST(req: Request) {
-  const secret = process.env.RAZORPAY_KEY_SECRET;
+  const secret = razorpayKeys().keySecret;
   if (!secret) return Response.json({ error: 'Online payment is not switched on yet.', code: 'not_configured' }, { status: 503 });
   let b: any;
   try { b = await req.json(); } catch { return Response.json({ error: 'Invalid request.' }, { status: 400 }); }

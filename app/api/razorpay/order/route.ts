@@ -1,4 +1,5 @@
 import { storeProducts } from '@/lib/store-catalog';
+import { razorpayKeys, notConfiguredMessage } from '@/lib/razorpay-env';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
@@ -9,8 +10,8 @@ export const dynamic = 'force-dynamic';
  * between the deepest possible deal price (40% off) and the listed price.
  */
 export async function POST(req: Request) {
-  const keyId = process.env.RAZORPAY_KEY_ID, keySecret = process.env.RAZORPAY_KEY_SECRET;
-  if (!keyId || !keySecret) return Response.json({ error: 'Online payment is not switched on yet. Razorpay keys have not been added.', code: 'not_configured' }, { status: 503 });
+  const { keyId, keySecret, missing } = razorpayKeys();
+  if (missing.length) return Response.json({ error: notConfiguredMessage(missing), code: 'not_configured' }, { status: 503 });
   let body: any;
   try { body = await req.json(); } catch { return Response.json({ error: 'Invalid request.' }, { status: 400 }); }
   const lines = Array.isArray(body?.items) ? body.items : [];
