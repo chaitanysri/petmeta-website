@@ -67,6 +67,6 @@ export function categoryConfig(slug:CategorySlug):CategoryPageConfig{
   const menu=shopMenus.find(m=>m.id===slug)!;
   return {
     slug,label:menu.label,eyebrow:menu.label.toUpperCase(),heading:menu.heading,description:menu.description,cta:menu.cta,ctaAction:menu.action,
-    points:menu.groups.map((g,i)=>({title:g.title,image:`/category-images/${slug}-${i}.svg`,links:g.links})),
+    points:menu.groups.map((g,i)=>({title:g.title,image:g.image||`/category-images/${slug}-${i}.svg`,links:g.links})),
   };
 }
