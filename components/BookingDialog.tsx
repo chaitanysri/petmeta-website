@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
+import {createPortal} from 'react-dom';
 import {Check,X} from 'lucide-react';
 import './booking-dialog.css';
 
@@ -35,7 +36,8 @@ export default function BookingDialog({kind,onClose}:{kind:Kind;onClose:()=>void
     }catch{setError('Your booking could not be saved on this device. Please try again.')}
   }
 
-  return <div className="pm-book-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
+  if(typeof document==='undefined')return null;
+  return createPortal(<div className="pm-book-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
     <section className="pm-book" role="dialog" aria-modal="true" aria-label={kind==='vet'?'Book a vet consultation':'Book a grooming session'}>
       <button className="pm-book-x" aria-label="Close booking" onClick={onClose}><X size={20}/></button>
       {done?<div className="pm-book-done">
@@ -65,5 +67,5 @@ export default function BookingDialog({kind,onClose}:{kind:Kind;onClose:()=>void
         <small className="pm-book-note">Indicative prices. Confirm services and prices with your provider.</small>
       </>}
     </section>
-  </div>;
+  </div>,document.body);
 }
