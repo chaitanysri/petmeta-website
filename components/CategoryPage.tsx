@@ -111,10 +111,10 @@ export default function CategoryPage({slug}:{slug:CategorySlug}){
       {bookingOpen&&(slug==='grooming'||slug==='vet')&&<BookingDialog kind={slug} onClose={()=>setBookingOpen(false)}/>}
       <nav className="pm-cat-breadcrumb" aria-label="Breadcrumb"><Link href="/home">Home</Link><span>›</span><span aria-current="page">{cfg.label}</span></nav>
 
-      <section className="az-list-banner">
-        <div><span className="az-list-eyebrow">{cfg.eyebrow}</span><h1>{cfg.heading}</h1><p>{cfg.description}</p>
+      <section className="az-list-banner az-list-banner--hero">
+        <div className="az-list-banner-text"><span className="az-list-eyebrow">{cfg.eyebrow}</span><h1>{cfg.heading}</h1><p>{cfg.description}</p>
           {service&&<button type="button" className="az-list-book" onClick={()=>setBookingOpen(true)}><CalendarDays size={17}/> {service.label}</button>}</div>
-        <CategoryCarousel slides={slides} label={`${cfg.label} highlights`}/>
+        <CategoryCarousel variant="hero" slides={slides} label={`${cfg.label} highlights`}/>
       </section>
 
       {slug==='offers'&&<div className="pm-cat-offers-block az-list-deals"><BombDeals onNotice={setNotice}/></div>}

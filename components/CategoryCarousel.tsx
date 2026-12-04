@@ -6,7 +6,7 @@ import './category-carousel.css';
 export type CarouselSlide={image:string;title:string;chips:string[];cta:string;onCta:()=>void};
 
 /** Rotating banner for the hero card on category pages. Pauses on hover, focus or touch, and never auto-plays for visitors who prefer reduced motion. */
-export default function CategoryCarousel({slides,label}:{slides:CarouselSlide[];label:string}){
+export default function CategoryCarousel({slides,label,variant}:{slides:CarouselSlide[];label:string;variant?:'hero'}){
   const count=slides.length;
   const [index,setIndex]=useState(0),[hover,setHover]=useState(false),[paused,setPaused]=useState(false),[reduced,setReduced]=useState(false);
   const touchX=useRef<number|null>(null);
@@ -18,7 +18,7 @@ export default function CategoryCarousel({slides,label}:{slides:CarouselSlide[];
   useEffect(()=>{if(!playing)return;const id=window.setTimeout(()=>setIndex(i=>(i+1)%count),5000);return()=>window.clearTimeout(id)},[playing,index,count]);
 
   if(count===0)return null;
-  return <section className="pm-carousel" aria-roledescription="carousel" aria-label={label}
+  return <section className={`pm-carousel${variant==='hero'?' pm-carousel--hero':''}`} aria-roledescription="carousel" aria-label={label}
     onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocus={()=>setHover(true)} onBlur={()=>setHover(false)}
     onKeyDown={e=>{if(e.key==='ArrowLeft')go(index-1);if(e.key==='ArrowRight')go(index+1)}}
     onTouchStart={e=>{touchX.current=e.touches[0].clientX;setHover(true)}}
@@ -33,6 +33,7 @@ export default function CategoryCarousel({slides,label}:{slides:CarouselSlide[];
         </div>
       </div>)}
     </div>
+    <div className="pm-carousel-scrim" aria-hidden="true"/>
     {count>1&&<>
       <button type="button" className="pm-carousel-arrow pm-carousel-prev" aria-label="Previous slide" onClick={()=>go(index-1)}><ChevronLeft size={20}/></button>
       <button type="button" className="pm-carousel-arrow pm-carousel-next" aria-label="Next slide" onClick={()=>go(index+1)}><ChevronRight size={20}/></button>
