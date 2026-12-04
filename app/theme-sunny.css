@@ -168,9 +168,8 @@ body:has(.delivery-home) { background: #fdc80a; }
 }
 .delivery-home .shop-mega-menu .shop-mega-cta:hover { background: linear-gradient(90deg, #e84702, #ff6c00); }
 .delivery-home .shop-mega-pair {
-  align-self: flex-start; width: 250px; height: auto; margin: auto 0 -30px -34px; padding-top: 14px; pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 58% 68% at 50% 56%, #000 40%, transparent 92%);
-  mask-image: radial-gradient(ellipse 58% 68% at 50% 56%, #000 40%, transparent 92%);
+  display: block; align-self: flex-start; width: min(100%, 250px); height: auto; margin-top: 14px;
+  border: 3px solid rgba(255, 255, 255, .85); border-radius: 18px; box-shadow: var(--sun-shadow-sm);
 }
 .delivery-home .shop-mega-media { position: relative; display: block; margin-bottom: 14px; }
 .delivery-home .shop-mega-visual {
@@ -194,7 +193,7 @@ body:has(.delivery-home) { background: #fdc80a; }
 .delivery-home .shop-drawer { background: linear-gradient(180deg, #fff7cf, #ffe27a); color: var(--sun-ink); }
 .delivery-home .shop-drawer-inner > header { background: transparent; }
 .delivery-home .shop-drawer-entry > button { border-block-start-color: rgba(160, 90, 20, .2); font-weight: 700; }
-.delivery-home .shop-drawer-details .shop-mega-pair { display: none; }
+.delivery-home .shop-drawer-details .shop-mega-pair { width: min(48%, 180px); border-width: 2px; }
 .delivery-home .shop-drawer-details .shop-mega-visual { border-width: 2px; border-radius: 16px; }
 .delivery-home .shop-drawer-details .shop-mega-cta { background: var(--sun-cta); color: #fff; border-radius: 999px; }
 .delivery-home .shop-mobile-menu-trigger {
