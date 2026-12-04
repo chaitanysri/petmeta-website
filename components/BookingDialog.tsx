@@ -61,7 +61,9 @@ export default function BookingDialog({kind,onClose}:{kind:Kind;onClose:()=>void
         <small className="pm-book-note">Sample providers. Real businesses appear here as they are approved.</small>
         <h3><i>4</i> Pick a date and time</h3>
         <div className="pm-book-row">{dates.map(d=><button key={d.id} type="button" className={date===d.id?'on':''} onClick={()=>{setDate(d.id);setSlot('')}}><small>{d.day}</small><b>{d.n}</b></button>)}</div>
+        {!date&&<p className="pm-book-hint">Pick a date first, then choose a time.</p>}
         <div className="pm-book-row">{TIMES.map(t=><button key={t} type="button" disabled={!date||new Date(`${date}T${t}`)<=new Date()} className={slot===t?'on':''} onClick={()=>setSlot(t)}>{t}</button>)}</div>
+        <p className="pm-book-summary"><b>Your booking:</b> {pet.trim()||'No pet name yet'} · {services[service].name} · {provider} · {date?`${date}${slot?` at ${slot}`:' (choose a time)'}`:'choose a date'}</p>
         {error&&<p className="pm-book-error" role="alert">{error}</p>}
         <button type="button" className="pm-book-primary" onClick={confirm}>Confirm booking <Check size={18}/></button>
         <small className="pm-book-note">Indicative prices. Confirm services and prices with your provider.</small>
