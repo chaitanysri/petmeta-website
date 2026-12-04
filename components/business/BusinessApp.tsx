@@ -33,6 +33,7 @@ export default function BusinessApp(){
  const [extra,setExtra]=useState<Record<string,string>>({});const history=useRef<{screen:number;registration:boolean}[]>([]),titleRef=useRef<HTMLHeadingElement>(null),confirmation=useRef<ConfirmationResult|null>(null),captcha=useRef<RecaptchaVerifier|null>(null),otpRefs=useRef<(HTMLInputElement|null)[]>([]),reduced=useReducedMotion();
  const language=useSyncExternalStore(subscribeLanguage,languageSnapshot,()=> 'en');
  const [allDates,setAllDates]=useState(true);
+ useEffect(()=>{try{const raw=sessionStorage.getItem('pm-partner-prefill');if(!raw)return;const d=JSON.parse(raw);sessionStorage.removeItem('pm-partner-prefill');if(typeof d.email==='string')setEmail(d.email);setRegister(true);setEmailMode(true)}catch{}},[]);
  const activeBranch=c.branches.find(r=>r.id===branchId)||c.branches[0],activeId=activeBranch?.id||'',branchName=activeBranch?.name||'Add your first branch';
  const items=(kind:CollectionName)=>['orders','appointments'].includes(kind)?businessInbox(c[kind],member.role,activeId):c[kind].filter(r=>!activeId||r.branchId===activeId||kind==='members'||kind==='invitations'||kind==='support'||kind==='documents'||kind==='notifications'&&!r.branchId);
  const picked=(kind:CollectionName)=>c[kind].find(r=>r.id===selected[kind])||items(kind)[0];
