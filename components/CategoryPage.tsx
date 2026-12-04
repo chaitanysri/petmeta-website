@@ -6,6 +6,7 @@ import {CalendarDays,Check,Heart,SlidersHorizontal,ShoppingCart,Search,X} from '
 import SitePage from './SitePage';
 import PointImage from './PointImage';
 import BookingDialog from './BookingDialog';
+import CategoryCarousel,{type CarouselSlide} from './CategoryCarousel';
 import BombDeals from './BombDeals';
 import {tilePosition} from './BreedCollections';
 import {storeProducts} from '@/lib/store-catalog';
@@ -98,6 +99,13 @@ export default function CategoryPage({slug}:{slug:CategorySlug}){
   const countFor=(s:CategorySlug)=>s===slug?all.length:storeProducts.filter(p=>inRule(s,p)).length;
   const label=(s:string)=>shopMenus.find(m=>m.id===s)?.label||s;
 
+  const goTo=(selector:string)=>document.querySelector(selector)?.scrollIntoView({behavior:'smooth',block:'start'});
+  const slides:CarouselSlide[]=cfg.points.map((pt,i)=>{
+    const shop=tiles.some(t=>t.i===i),book=!shop&&!!service&&(slug==='grooming'||slug==='vet');
+    return {image:pt.image,title:pt.title,chips:pt.links.slice(0,2).map(l=>l.label),
+      cta:shop?`Shop ${pt.title.toLowerCase()}`:book?service!.label:slug==='offers'?'See deals':`Browse ${cfg.label.toLowerCase()}`,
+      onCta:()=>{if(shop){setSub(i);goTo('#pm-cat-products')}else if(book){setBookingOpen(true)}else{setSub(-1);goTo(slug==='offers'?'.pm-cat-offers-block':'#pm-cat-products')}}};
+  });
   return <SitePage>
     <main className={`delivery-home pm-cat-page az-list pm-cat-${slug}`} id={`category-${slug}`}>
       {bookingOpen&&(slug==='grooming'||slug==='vet')&&<BookingDialog kind={slug} onClose={()=>setBookingOpen(false)}/>}
@@ -106,7 +114,7 @@ export default function CategoryPage({slug}:{slug:CategorySlug}){
       <section className="az-list-banner">
         <div><span className="az-list-eyebrow">{cfg.eyebrow}</span><h1>{cfg.heading}</h1><p>{cfg.description}</p>
           {service&&<button type="button" className="az-list-book" onClick={()=>setBookingOpen(true)}><CalendarDays size={17}/> {service.label}</button>}</div>
-        <PointImage className="az-list-banner-img" name={`${slug}-0`} fallback={cfg.points[0]?.image} alt={cfg.points[0]?.title||''} width={800} height={500} eager/>
+        <CategoryCarousel slides={slides} label={`${cfg.label} highlights`}/>
       </section>
 
       {slug==='offers'&&<div className="pm-cat-offers-block az-list-deals"><BombDeals onNotice={setNotice}/></div>}
