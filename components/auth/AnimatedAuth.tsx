@@ -11,6 +11,7 @@ import { browserLocalPersistence, createUserWithEmailAndPassword, GoogleAuthProv
 import { recordLogin, useAuthSession } from './AuthSession';
 import { auth } from '@/lib/firebase';
 import { authErrorMessage } from '@/lib/auth-errors';
+import { isSocialAuthHost, SOCIAL_AUTH_HOME } from '@/lib/social-auth';
 import type { CatMood } from '@/components/three/PhotoCat';
 import Confetti from '@/components/animation/Confetti';
 const AnimatedKitten = dynamic(() => import('@/components/three/PhotoCat'), { ssr: false });
@@ -38,6 +39,8 @@ export default function AnimatedAuth({ register, onSuccess }: { register: boolea
   const [hovered, setHovered] = useState(false);
   const [success, setSuccess] = useState(false);
   const [ready, setReady] = useState(false);
+  const [socialOk, setSocialOk] = useState(true);
+  useEffect(() => { setSocialOk(isSocialAuthHost(window.location.hostname)); }, []);
   const lastActivity = useRef(Date.now());
   const successTimer = useRef<ReturnType<typeof setTimeout>>();
   const loaded = useCallback(() => setReady(true), []);
@@ -128,6 +131,7 @@ export default function AnimatedAuth({ register, onSuccess }: { register: boolea
       if (kind === 'google' && code === 'auth/account-exists-with-different-credential') {
         setRedirectError(error);
       }
+      if (code === 'auth/unauthorized-domain') console.warn('Firebase: add "' + window.location.hostname + '" to Authentication > Settings > Authorized domains.');
       setServiceError(authErrorMessage(error));
       setBusy(false);
       if (!auth.currentUser) setInteractive(false);
@@ -162,8 +166,10 @@ export default function AnimatedAuth({ register, onSuccess }: { register: boolea
             {!register && <a className="password-reset" href={recoveryHref} target="_blank" rel="noopener noreferrer">Forgot password?</a>}{authProblem && <p className="error" role="alert">{authProblem}</p>}
             <motion.button className="button auth-submit" disabled={disabled} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} onPointerEnter={() => { wake(); setHovered(true); }} onPointerLeave={() => setHovered(false)}>{busy ? <LoaderCircle className="spin" size={19} /> : success ? <Check size={19} /> : register ? 'Create Account' : 'Sign In'}<ArrowRight size={18} /></motion.button>
           </form>
-          <div className="or"><span />or continue with<span /></div>
-          <div className="social-buttons"><button disabled={disabled} onClick={() => social('google')}><b aria-hidden="true">G</b> Sign in with Google</button><button disabled={disabled} onClick={() => social('apple')}>● Apple</button></div>
+          {socialOk ? <>
+            <div className="or"><span />or continue with<span /></div>
+            <div className="social-buttons"><button disabled={disabled} onClick={() => social('google')}><b aria-hidden="true">G</b> Sign in with Google</button><button disabled={disabled} onClick={() => social('apple')}>● Apple</button></div>
+          </> : <p className="social-note">Google and Apple sign-in work on <a href={'https://' + SOCIAL_AUTH_HOME + (register ? '/register' : '/login')}>{SOCIAL_AUTH_HOME}</a>. On this preview address please use your email and password.</p>}
           <p className="auth-footer">{register ? 'Already have an account?' : 'New to PetMeta?'} <Link href={register ? '/login' : '/register'}>{register ? 'Sign In' : 'Register'}</Link></p>
           
           <small className="demo-hint">No account needed. Demo data stays on this device.</small>

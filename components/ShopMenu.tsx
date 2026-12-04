@@ -23,12 +23,12 @@ function MenuDetails({menu, onAction}: {menu: ShopMenuConfig; onAction: (action:
       <h2>{menu.heading}</h2>
       <p>{menu.description}</p>
       <button type="button" className="shop-mega-cta" onClick={()=>onAction(menu.action)}>{menu.cta}<ArrowRight size={17}/></button>
-      {menu.id==='pets'&&<img className="shop-mega-pair" src="/home/menu-pair.webp" width={297} height={184} loading="lazy" alt=""/>}
+      {menu.introImage&&<img className="shop-mega-pair" src={menu.introImage} width={768} height={512} decoding="async" alt=""/>}
     </div>
     {menu.groups.map((group,index)=><div key={group.title} className="shop-mega-group">
       <span className="shop-mega-media">
-        {menu.id==='pets'
-          ?<img className="shop-mega-visual" src={'/home/menu-pets-'+index+'.webp'} width={256} height={141} loading="eager" decoding="async" alt="" onError={e=>{const t=e.currentTarget;t.onerror=null;t.style.visibility='hidden'}}/>
+        {group.image
+          ?<img className="shop-mega-visual" src={group.image} width={768} height={432} decoding="async" alt=""/>
           :(()=>{const tile=groupProductTile(group.links);return tile!==null
             ?<span className="shop-mega-visual is-product" role="img" aria-label={group.title} style={{backgroundPosition:tilePosition(tile)}}/>
             :<PointImage className="shop-mega-visual" name={menu.id+'-'+index} width={320} height={200}/>})()}
