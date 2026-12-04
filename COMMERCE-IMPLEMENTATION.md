@@ -14,3 +14,14 @@ PetMeta store items (including Bomb Deals) can now be added to the cart and paid
 2. `POST /api/razorpay/order` creates the Razorpay order on the server; `POST /api/razorpay/verify` checks the payment signature.
 3. Completed store orders are kept in this browser (`pm-catalogue-orders`) and shown under My Orders. Add a Razorpay webhook and a database before going live so orders are not lost if the browser closes after payment.
 4. Bomb Deal prices are decided in the browser, so the server only accepts a price between the listed price and 40% off.
+
+
+## Razorpay Route for dealer checkout
+
+Activate PETMETA PRIVATE LIMITED and Route in the Razorpay Dashboard. Supply the bank, GST, contact and verification documents directly in onboarding. Configure the existing Firebase secrets RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET and RAZORPAY_WEBHOOK_SECRET.
+
+Set RAZORPAY_ROUTE_DEALER_ACCOUNTS in the Firebase Functions environment as JSON mapping each business ID to its verified linked account, for example {"dealer-business-id":"acc_example"}. Deploy businessPayments and razorpayWebhook and subscribe the webhook to payment_link.paid and refund.processed. Existing payment links retain their original terms.
+
+Dealer checkout allocates 5% of the server order total to PetMeta, reserves 0.25% as a fee allowance, and transfers the remainder to the dealer. For INR 1,000 the amounts are INR 50, INR 2.50 and INR 947.50. Actual gateway charges, Route charges and GST follow the merchant agreement. Reconcile them with Razorpay before accepting live orders. Catalogue-only and pay-at-store checkouts are outside the dealer split.
+
+Use test credentials and verify capture, the dealer transfer, the webhook update and full refund with transfer reversal before live activation.

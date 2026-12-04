@@ -14,7 +14,7 @@ function loadScript(): Promise<boolean> {
 }
 
 /** Creates the order on the server, opens Razorpay Checkout, verifies the payment. Rejects with a readable message. */
-export async function payWithRazorpay(lines: RazorpayLine[], customer: { name?: string; email?: string; contact?: string }): Promise<RazorpayResult> {
+export async function payWithRazorpay(lines: RazorpayLine[], customer: { name?: string; email?: string; contact?: string }, beforeOpen?: () => void): Promise<RazorpayResult> {
   if (!await loadScript()) throw Error('Razorpay could not load. Check your internet connection and try again.');
   const res = await fetch('/api/razorpay/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: lines }) });
   const order = await res.json().catch(() => ({}));
@@ -34,6 +34,7 @@ export async function payWithRazorpay(lines: RazorpayLine[], customer: { name?: 
       },
     });
     rzp.on('payment.failed', (e: any) => reject(Error(e?.error?.description || 'Payment failed. Please try again.')));
+    beforeOpen?.();
     rzp.open();
   });
 }
