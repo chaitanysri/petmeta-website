@@ -86,3 +86,5 @@
 /* dropdown pictures: never blank */
 .delivery-home .shop-mega-visual{background:linear-gradient(135deg,#fff0c2,#ffd38a);min-height:90px}
 .delivery-home .shop-mega-visual.is-product{display:block;width:100%;aspect-ratio:16/9;height:auto!important;background-image:url('/product-atlas.png');background-size:400% auto;background-repeat:no-repeat;background-color:#fff8dc}
+
+button.az-list-book{border:0;cursor:pointer;font:inherit;font-weight:800}

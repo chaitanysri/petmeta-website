@@ -5,6 +5,7 @@ import {useSearchParams} from 'next/navigation';
 import {CalendarDays,Check,Heart,SlidersHorizontal,ShoppingCart,Search,X} from 'lucide-react';
 import SitePage from './SitePage';
 import PointImage from './PointImage';
+import BookingDialog from './BookingDialog';
 import BombDeals from './BombDeals';
 import {tilePosition} from './BreedCollections';
 import {storeProducts} from '@/lib/store-catalog';
@@ -26,6 +27,7 @@ export default function CategoryPage({slug}:{slug:CategorySlug}){
   const params=useSearchParams();
   const cfg=useMemo(()=>categoryConfig(slug),[slug]);
   const service=SERVICE_PAGES[slug];
+  const [bookingOpen,setBookingOpen]=useState(false);
   const {price:dealPrice}=useDeals();
   const [query,setQuery]=useState(params.get('search')||''),[saved,setSaved]=useState<string[]>([]),[notice,setNotice]=useState('');
   const [sort,setSort]=useState<Sort>('featured'),[species,setSpecies]=useState('All'),[bucket,setBucket]=useState(''),[minOff,setMinOff]=useState(0),[brands,setBrands]=useState<string[]>([]),[sub,setSub]=useState(-1),[filtersOpen,setFiltersOpen]=useState(false);
@@ -98,11 +100,12 @@ export default function CategoryPage({slug}:{slug:CategorySlug}){
 
   return <SitePage>
     <main className={`delivery-home pm-cat-page az-list pm-cat-${slug}`} id={`category-${slug}`}>
+      {bookingOpen&&(slug==='grooming'||slug==='vet')&&<BookingDialog kind={slug} onClose={()=>setBookingOpen(false)}/>}
       <nav className="pm-cat-breadcrumb" aria-label="Breadcrumb"><Link href="/home">Home</Link><span>›</span><span aria-current="page">{cfg.label}</span></nav>
 
       <section className="az-list-banner">
         <div><span className="az-list-eyebrow">{cfg.eyebrow}</span><h1>{cfg.heading}</h1><p>{cfg.description}</p>
-          {service&&<Link className="az-list-book" href={service.href}><CalendarDays size={17}/> {service.label}</Link>}</div>
+          {service&&<button type="button" className="az-list-book" onClick={()=>setBookingOpen(true)}><CalendarDays size={17}/> {service.label}</button>}</div>
         <PointImage className="az-list-banner-img" name={`${slug}-0`} width={800} height={500} eager/>
       </section>
 
