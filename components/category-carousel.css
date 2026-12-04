@@ -18,15 +18,16 @@
 .pm-carousel-scrim{display:none}
 /* Hero variant (desktop): the photos fill the whole hero card as a soft background and the card text sits on top. */
 @media(min-width:1001px){
-  .az-list-banner.az-list-banner--hero{position:relative;display:flex;align-items:center;min-height:clamp(320px,29vw,430px);padding:0;overflow:hidden}
+  .az-list-banner.az-list-banner--hero{position:relative;display:flex;align-items:center;min-height:clamp(430px,34vw,500px);padding:0;overflow:hidden;align-items:flex-start}
   .az-list-banner--hero .az-list-banner-text{position:relative;z-index:2;max-width:min(600px,56%);padding:34px 44px;pointer-events:none}
   .az-list-banner--hero .az-list-banner-text :is(a,button){pointer-events:auto}
   .pm-carousel--hero{position:absolute;inset:0;z-index:0;width:auto;height:auto;aspect-ratio:auto;border-radius:0;background:transparent;box-shadow:none}
   .pm-carousel--hero .pm-carousel-slide{display:flex;justify-content:flex-end}
+  /* Slide caption card sits bottom-left under the heading; arrows, dots and pause stay on the right. */
   /* Full card height, natural 16:9 width, pinned right: the whole photo shows (no cropping) and its left edge fades into the card. */
   .pm-carousel--hero .pm-carousel-slide img{flex:0 0 auto;width:auto;max-width:100%;height:100%;object-fit:cover;object-position:right center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
   .pm-carousel--hero .pm-carousel-scrim{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,250,225,.9) 0%,rgba(255,244,200,.55) 38%,rgba(255,236,160,0) 62%)}
-  .pm-carousel--hero .pm-carousel-cap{inset:auto 24px 64px auto;width:min(330px,36%);padding:14px 16px;border-radius:16px;background:rgba(30,15,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .pm-carousel--hero .pm-carousel-cap{inset:auto auto 24px 44px;width:min(320px,34%);padding:12px 16px;gap:3px;border-radius:16px;background:rgba(30,15,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   .pm-carousel--hero .pm-carousel-arrow{top:auto;bottom:16px;transform:none;opacity:1}
   .pm-carousel--hero .pm-carousel-prev{left:auto;right:68px}
   .pm-carousel--hero .pm-carousel-next{right:24px}
