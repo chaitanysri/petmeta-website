@@ -106,7 +106,7 @@ export default function CategoryPage({slug}:{slug:CategorySlug}){
       <section className="az-list-banner">
         <div><span className="az-list-eyebrow">{cfg.eyebrow}</span><h1>{cfg.heading}</h1><p>{cfg.description}</p>
           {service&&<button type="button" className="az-list-book" onClick={()=>setBookingOpen(true)}><CalendarDays size={17}/> {service.label}</button>}</div>
-        <PointImage className="az-list-banner-img" name={`${slug}-0`} width={800} height={500} eager/>
+        <PointImage className="az-list-banner-img" name={`${slug}-0`} fallback={cfg.points[0]?.image} alt={cfg.points[0]?.title||''} width={800} height={500} eager/>
       </section>
 
       {slug==='offers'&&<div className="pm-cat-offers-block az-list-deals"><BombDeals onNotice={setNotice}/></div>}
@@ -115,7 +115,7 @@ export default function CategoryPage({slug}:{slug:CategorySlug}){
         <h2>Shop by type</h2>
         <div role="group" className="az-list-tilerow">
           <button type="button" aria-pressed={sub<0} onClick={()=>setSub(-1)}><span className="all">All</span>All {cfg.label.toLowerCase()}</button>
-          {tiles.map(t=><button type="button" key={t.i} aria-pressed={sub===t.i} onClick={()=>setSub(sub===t.i?-1:t.i)}><PointImage name={`${slug}-${t.i}`} alt="" width={160} height={100}/>{t.title}</button>)}
+          {tiles.map(t=><button type="button" key={t.i} aria-pressed={sub===t.i} onClick={()=>setSub(sub===t.i?-1:t.i)}><PointImage name={`${slug}-${t.i}`} fallback={cfg.points[t.i]?.image} alt="" width={160} height={100}/>{t.title}</button>)}
         </div>
       </section>}
 
