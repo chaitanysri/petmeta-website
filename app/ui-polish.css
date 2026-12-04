@@ -33,3 +33,81 @@ button:hover{filter:none}
 .product-photo:hover,.breed-photo:hover,.care-image:hover{box-shadow:none!important}
 /* account dropdown rows: colour change only */
 .delivery-home .account-menu button,.delivery-home .account-menu a{box-shadow:none!important}
+
+/* Native modal keeps the storefront header below the entire checkout. */
+.marketplace .market-top-layer {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  backdrop-filter: none;
+  overflow: hidden;
+}
+.marketplace .market-top-layer:not([open]) { display: none; }
+.marketplace .market-top-layer::backdrop { background: #211608a6; }
+.market-top-layer .market-dialog-checkout {
+  width: min(960px, 100%);
+  max-height: min(92dvh, 100%);
+  padding: 0;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.checkout-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #fffdf7;
+  border-bottom: 1px solid #eee2cf;
+  padding: 18px 24px;
+}
+.market-dialog .checkout-dialog-header h2 { margin: 0 44px 0 0; }
+.checkout-dialog-header .market-close {
+  display: grid;
+  place-items: center;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+  min-width: 44px;
+  min-height: 44px;
+}
+.market-dialog-checkout .payment-checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(265px, .72fr);
+  align-items: start;
+  gap: 16px;
+  padding: 20px;
+  background: #faf5e9;
+}
+.checkout-details { display: grid; gap: 16px; min-width: 0; }
+.checkout-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 18px;
+  border: 1px solid #eee2cf;
+  border-radius: 16px;
+  background: #fff;
+}
+.checkout-card h3:first-child { margin-top: 0; }
+.checkout-card .payment-methods {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+}
+.checkout-card .payment-methods button:last-child { grid-column: auto; }
+.checkout-summary .market-primary { width: 100%; }
+.checkout-summary .cart-row { display: flex; align-items: center; gap: 10px; }
+.checkout-summary .cart-row span { flex: 1; min-width: 0; }
+.checkout-summary .cart-row small { display: block; }
+.checkout-summary .cart-row > b { white-space: nowrap; }
+.market-dialog-checkout .payment-success,
+.market-dialog-checkout > .market-message { padding: 20px; }
+
+@media (max-width: 680px) {
+  .marketplace .market-top-layer { padding: 10px; }
+  .checkout-dialog-header { padding: 14px 16px; }
+  .market-dialog-checkout .payment-checkout { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .checkout-card { padding: 14px; }
+}

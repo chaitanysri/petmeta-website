@@ -1,3 +1,8 @@
+## Auth host check + clean pet photos
+- Google/Apple buttons are hidden on Vercel preview addresses that Firebase has not authorized, with a clear note (lib/social-auth.ts). Add a host in Firebase Authorized domains and in NEXT_PUBLIC_SOCIAL_AUTH_HOSTS to enable it.
+- Removed baked-in lettering from discovery/bird/1, 8, 9, 10 and discovery/cat/0, 1, 2 (name tags, signs and logos).
+- Cropped neighbouring-image slivers from the bottom of discovery/dog/20-49.
+
 # PetMeta change log
 
 | Item | Result | Files |

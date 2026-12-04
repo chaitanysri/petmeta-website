@@ -176,3 +176,6 @@ main.auth-center{padding:10px 0 28px;margin:0 auto;width:min(450px,calc(100% - 3
   .intro.intro-clean .skip{top:10px;right:14px;padding:8px 12px}
   .intro.intro-clean .intro-sound{bottom:12px;right:14px;width:38px;height:38px}
 }
+
+.reactive-auth-card .social-note{margin:18px 0 0;font-size:12px;line-height:1.6;text-align:center;color:#d9d9ca}
+.reactive-auth-card .social-note a{color:#ffdc2a;text-decoration:underline}
