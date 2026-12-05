@@ -1,9 +1,9 @@
 'use client';
 
 import {useEffect,useRef,useState,type FormEvent} from 'react';
-import {ArrowLeft,ArrowRight,CalendarDays,Check,CheckCircle2,Clock3,GraduationCap,House,MapPin,MonitorPlay,PawPrint,ShoppingBag} from 'lucide-react';
+import {ArrowLeft,ArrowRight,CalendarDays,Check,CheckCircle2,Clock3,GraduationCap,House,Info,MapPin,MonitorPlay,PawPrint,ShoppingBag,Trash2} from 'lucide-react';
 import {auth} from '@/lib/firebase';
-import {addTrainingToCart,readTrainingRequests,saveTrainingRequest,trainingModes,type TrainingMode,type TrainingProgram,type TrainingRequest} from '@/lib/training';
+import {addTrainingToCart,readTrainingRequests,saveTrainingRequest,trainingModes,trainingProducts,type TrainingMode,type TrainingProgram,type TrainingRequest} from '@/lib/training';
 
 const money=(value:number)=>`₹${value.toLocaleString('en-IN')}`;
 const dateLabel=(value:string)=>new Date(`${value}T12:00`).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
@@ -27,7 +27,7 @@ export default function TrainingDetails({program:p,onBack,onViewCart}:{program:T
   function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();const data=new FormData(event.currentTarget);try{const request=saveTrainingRequest(localStorage,trainingRequestKey(),p,{pet:String(data.get('pet')||''),email:String(data.get('email')||'').trim(),date:String(data.get('date')||''),time:String(data.get('time')||''),mode,notes:String(data.get('notes')||'')});setSaved(request);setError('');window.dispatchEvent(new Event('pm-training-change'));}catch(reason){setError(reason instanceof Error?reason.message:'Could not save your request. Please try again.');}}
   const milestones=['Get comfortable','Practise together','Build a routine','Keep progressing'];
   return <div className="training-detail">
-    <nav className="training-breadcrumb" aria-label="Training navigation"><button onClick={onBack}><ArrowLeft size={17}/> All programs</button><span>Pet Training / {p.species}</span></nav>
+    <nav className="training-breadcrumb" aria-label="Training navigation"><button type="button" className="training-back" onClick={onBack}><ArrowLeft size={17}/> All programs</button><span>Pet Training / {p.species}</span></nav>
     <div className="training-product-layout">
       <div className="training-editorial"><div className="training-main-image"><img src={p.image} alt={`${p.species} — ${p.name}`} width="800" height="800"/><span><GraduationCap size={16}/> THE PETMETA TRAINING COLLECTION</span></div><div className="training-image-caption"><PawPrint size={21}/><p>Small steps together.<br/><strong>A stronger bond, every day.</strong></p><span>{p.species} care<br/>& enrichment</span></div></div>
       <div className="training-product-copy"><span className="training-kicker">A LITTLE PATIENCE. A LOT OF POSSIBILITY.</span><h2>{p.name}</h2><p className="training-intro">{introductions[p.species]}</p>
@@ -47,10 +47,44 @@ export default function TrainingDetails({program:p,onBack,onViewCart}:{program:T
   </div>;
 }
 
+const modeIcon:Record<string,typeof House>={'Home training':House,'Training centre':MapPin,'Online guidance':MonitorPlay};
+const startOf=(item:TrainingRequest)=>new Date(`${item.date}T${item.time}`).getTime();
+
 export function TrainingRequests({onBack,onProgram}:{onBack:()=>void;onProgram:(id:string)=>void}) {
   const [requests,setRequests]=useState<TrainingRequest[]>([]);
   const [error,setError]=useState('');
+  const [confirming,setConfirming]=useState('');
   useEffect(()=>{try{setRequests(readTrainingRequests(localStorage,trainingRequestKey()));}catch{setError('Saved requests could not load. Check browser storage and try again.');}},[]);
-  function remove(id:string){try{const next=requests.filter(item=>item.id!==id);localStorage.setItem(trainingRequestKey(),JSON.stringify(next));setRequests(next);}catch{setError('Could not remove this draft. Please try again.');}}
-  return <section className="training-requests"><button className="discovery-back" onClick={onBack}><ArrowLeft size={18}/> All programs</button><span className="training-kicker">YOUR NEXT LITTLE STEP</span><h2>My training requests</h2><p>Drafts saved on this browser. Trainer confirmation and payments are not connected.</p>{error&&<p role="alert">{error}</p>}{!requests.length&&!error&&<div className="training-empty"><CalendarDays size={40}/><h3>Make room for a new routine.</h3><p>Your saved training requests will appear here.</p><button className="training-book-button" onClick={onBack}>Explore programs <ArrowRight size={17}/></button></div>}{requests.map(item=><article key={item.id}><div><span>{item.species} · {item.pet}</span><h3>{item.programName}</h3><p>{dateLabel(item.date)} · {item.time} · {item.mode}</p><b>{money(item.price)} <small>example price</small></b><p>Awaiting trainer confirmation · No payment taken</p></div><div><button onClick={()=>onProgram(item.programId)}>View program <ArrowRight size={16}/></button><button onClick={()=>remove(item.id)}>Remove draft</button></div></article>)}</section>;
+  function remove(id:string){try{const next=requests.filter(item=>item.id!==id);localStorage.setItem(trainingRequestKey(),JSON.stringify(next));setRequests(next);setConfirming('');}catch{setError('Could not remove this draft. Please try again.');}}
+  const now=Date.now();
+  const sorted=[...requests].sort((a,b)=>startOf(a)-startOf(b));
+  const upcoming=sorted.filter(item=>startOf(item)>now);
+  const past=sorted.filter(item=>!(startOf(item)>now)).reverse();
+  const card=(item:TrainingRequest,isPast:boolean)=>{
+    const Icon=modeIcon[item.mode]||House;
+    const image=trainingProducts.find(program=>program.id===item.programId)?.image;
+    return <li key={item.id}><article className={`training-req-card${isPast?' is-past':''}`}>
+      <div className="training-req-photo">{image&&<img src={image} alt="" width="132" height="132" loading="lazy"/>}</div>
+      <div className="training-req-main">
+        <div className="training-req-top"><span className="training-req-tag">{item.species} · {item.pet}</span><span className={`training-req-status${isPast?' is-past':''}`}><i/>{isPast?'Date passed':'Awaiting trainer confirmation'}</span></div>
+        <h3>{item.programName}</h3>
+        <ul className="training-req-meta"><li><CalendarDays size={16}/>{dateLabel(item.date)}</li><li><Clock3 size={16}/>{item.time}</li><li><Icon size={16}/>{item.mode}</li></ul>
+        <div className="training-req-foot"><b>{money(item.price)}</b><small>example price · No payment taken · Request #{item.id.slice(0,8).toUpperCase()}</small></div>
+      </div>
+      <div className="training-req-actions">
+        <button type="button" className="is-primary" onClick={()=>onProgram(item.programId)}>View program <ArrowRight size={16}/></button>
+        {confirming===item.id?<button type="button" className="is-danger" onClick={()=>remove(item.id)}><Trash2 size={15}/> Confirm remove</button>:<button type="button" className="is-ghost" onClick={()=>setConfirming(item.id)}><Trash2 size={15}/> Remove draft</button>}
+      </div>
+    </article></li>;
+  };
+  return <section className="training-requests" aria-labelledby="training-requests-title">
+    <nav className="training-crumbs" aria-label="Breadcrumb"><button type="button" onClick={onBack}>Pet Training</button><span>›</span><b aria-current="page">My training requests</b></nav>
+    <header className="training-req-head"><div><span className="training-kicker">YOUR NEXT LITTLE STEP</span><h2 id="training-requests-title">My training requests</h2><p>Everything you’ve saved, with the soonest session first.</p></div><div className="training-req-stats" aria-label={`${requests.length} saved requests`}><b>{requests.length}</b><span>Saved</span></div></header>
+    <p className="training-req-note"><Info size={17}/> Drafts are saved on this browser. Trainer confirmation and payments are not connected yet.</p>
+    {error&&<p className="training-error" role="alert">{error}</p>}
+    {!requests.length&&!error&&<div className="training-empty"><CalendarDays size={42}/><h3>Make room for a new routine.</h3><p>Your saved training requests will appear here.</p><button type="button" className="training-cta" onClick={onBack}>Explore programs <ArrowRight size={17}/></button></div>}
+    {upcoming.length>0&&<><h3 className="training-req-group">Upcoming <small>{upcoming.length}</small></h3><ul className="training-req-list">{upcoming.map(item=>card(item,false))}</ul></>}
+    {past.length>0&&<><h3 className="training-req-group">Earlier dates <small>{past.length}</small></h3><ul className="training-req-list">{past.map(item=>card(item,true))}</ul></>}
+    {requests.length>0&&<p style={{marginTop:22}}><button type="button" className="training-pill-btn" onClick={onBack}><ArrowLeft size={16}/> Back to all programs</button></p>}
+  </section>;
 }
