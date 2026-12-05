@@ -7,7 +7,8 @@ import PetZoneTiles from './PetZoneTiles';
 import {useRouter} from 'next/navigation';
 import CategoryIcon from './CategoryIcon';
 import catalogue from '@/lib/home-discovery.json';
-import TrainingDetails, {TrainingRequests} from './TrainingDetails';
+import TrainingDetails, {TrainingRequests, trainingRequestKey} from './TrainingDetails';
+import {readTrainingRequests} from '@/lib/training';
 
 const species = ['Dog','Cat','Rabbit','Tortoise','Fish','Bird'];
 type Program = typeof catalogue.training[number];
@@ -18,6 +19,7 @@ export default function HomeDiscovery() {
   const [trainingAnimal,setTrainingAnimal] = useState('Dog');
   const [program,setProgram] = useState<Program|null>(null);
   const [requests,setRequests] = useState(false);
+  const [requestCount,setRequestCount] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(()=>{const select=(event:Event)=>{const name=(event as CustomEvent<string>).detail;if(species.includes(name))router.push(`/pets/${name.toLowerCase()}`);};window.addEventListener('pm-browse-animal',select);return()=>window.removeEventListener('pm-browse-animal',select);},[router]);
@@ -28,6 +30,8 @@ export default function HomeDiscovery() {
     else if (!training && node?.open) node.close();
     if (node?.open) {node.scrollTop=0; node.querySelector<HTMLButtonElement>('button')?.focus();}
   },[training,program,requests]);
+
+  useEffect(()=>{if(!training||requests)return;try{setRequestCount(readTrainingRequests(localStorage,trainingRequestKey()).length);}catch{setRequestCount(0);}},[training,requests,program]);
 
   function close() {setTraining(false); setProgram(null); setRequests(false);}
 
@@ -54,7 +58,13 @@ export default function HomeDiscovery() {
     <dialog className={`discovery-dialog${training?' discovery-training-screen':''}`} ref={dialog} onClose={close} onClick={event=>{if(event.target===event.currentTarget){const rect=event.currentTarget.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)close();}}} aria-label="Pet Training">
       <button type="button" className="discovery-dialog-close" aria-label="Close details" onClick={close}><X size={22}/></button>
 
-      {training&&!program&&!requests&&<div className="discovery-training"><span className="discovery-eyebrow">HAPPIER PETS. BETTER BONDS.</span><div className="training-list-heading"><h2>Pet Training</h2><button onClick={()=>setRequests(true)}><CalendarDays size={17}/> My training requests</button></div><p>Explore positive training and enrichment routines for every pet.</p><div className="discovery-training-tabs" aria-label="Choose training animal">{species.map((name,index)=><button type="button" key={name} aria-pressed={trainingAnimal===name} onClick={()=>setTrainingAnimal(name)}><CategoryIcon index={index} animal/>{name}</button>)}</div><h3>Training programs for {trainingAnimal}</h3><p className="discovery-sample">Sample programs · Trainer availability is not connected</p><div className="discovery-program-grid">{catalogue.training.filter(item=>item.species===trainingAnimal).map(item=><article key={item.id}><button className="training-program-photo" aria-label={`View ${item.name} details`} onClick={()=>setProgram(item)}><img src={item.image} alt={`${item.species}: ${item.name}`} loading="lazy" width="400" height="300"/></button><div><h4>{item.name}</h4><p>{item.weeks} weeks · Sample program</p><b>₹{item.price.toLocaleString('en-IN')}</b><button className="discovery-primary" onClick={()=>setProgram(item)}>View details <ArrowRight size={16}/></button></div></article>)}</div></div>}
+      {training&&!program&&!requests&&<div className="discovery-training">
+        <nav className="training-crumbs" aria-label="Breadcrumb"><button type="button" onClick={close}>Home</button><span>›</span><button type="button" onClick={close}>Pet Zone</button><span>›</span><b aria-current="page">Pet Training</b></nav>
+        <div className="training-hero"><div><span className="discovery-eyebrow">HAPPIER PETS. BETTER BONDS.</span><h2>Pet Training</h2><p>Explore positive training and enrichment routines for every pet.</p></div><button type="button" className="training-requests-btn" onClick={()=>setRequests(true)}><CalendarDays size={18}/> My training requests{requestCount>0&&<em aria-label={`${requestCount} saved`}>{requestCount}</em>}</button></div>
+        <div className="discovery-training-tabs" role="group" aria-label="Choose training animal">{species.map((name,index)=><button type="button" key={name} aria-pressed={trainingAnimal===name} onClick={()=>setTrainingAnimal(name)}><CategoryIcon index={index} animal/>{name}</button>)}</div>
+        <div className="training-section-head"><h3>Training programs for {trainingAnimal}</h3><p className="discovery-sample">Sample programs · Trainer availability is not connected</p></div>
+        <div className="discovery-program-grid">{catalogue.training.filter(item=>item.species===trainingAnimal).map(item=><article key={item.id}><button type="button" className="training-program-photo" aria-label={`View ${item.name} details`} onClick={()=>setProgram(item)}><img src={item.image} alt={`${item.species}: ${item.name}`} loading="lazy" width="400" height="400"/><span className="training-chip">{item.weeks} weeks</span></button><div className="training-program-body"><h4>{item.name}</h4><p>{item.species} · Sample program</p><div className="training-program-price"><b>₹{item.price.toLocaleString('en-IN')}</b><small>example price</small></div><button type="button" className="discovery-primary" onClick={()=>setProgram(item)}>View details <ArrowRight size={16}/></button></div></article>)}</div>
+      </div>}
       {training&&program&&<TrainingDetails key={program.id} program={program} onBack={()=>setProgram(null)} onViewCart={()=>{close();requestAnimationFrame(()=>window.dispatchEvent(new Event('pm-open-cart')));}}/>}
       {training&&requests&&!program&&<TrainingRequests onBack={()=>setRequests(false)} onProgram={id=>{setRequests(false);setProgram(catalogue.training.find(item=>item.id===id)||null);}}/>}
     </dialog>
