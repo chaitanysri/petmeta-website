@@ -227,3 +227,12 @@
 .discovery-training-screen .discovery-training-tabs .training-species-pic img{display:block;width:100%;height:100%;object-fit:cover}
 .discovery-training-screen .discovery-training-tabs>button>span{line-height:1.1}
 @media(max-width:639px){.discovery-training-screen .discovery-training-tabs>button{padding:8px 8px 10px;gap:8px}}
+
+/* ---- trainer reply states ---- */
+.training-req-status.is-accepted{border-color:#2f8a1f;background:#effbe9;color:#1d5a12}.training-req-status.is-accepted i{background:#2f8a1f}
+.training-req-status.is-rescheduled{border-color:#e08a00;background:#fff4d6}.training-req-status.is-rescheduled i{background:#e08a00}
+.training-req-status.is-declined,.training-req-status.is-cancelled{border-color:#d9a79e;background:#fff1ee;color:#8a2a1a}.training-req-status.is-declined i,.training-req-status.is-cancelled i{background:#b3200a}
+.training-req-status.is-completed{border-color:#9bb7d9;background:#eef5ff;color:#24456f}.training-req-status.is-completed i{background:#3b72b8}
+.training-req-reply{margin:8px 0 2px;padding:10px 14px;border-radius:14px;background:#fffaf0;border:1px dashed #f4b400;font-size:13px;line-height:1.5;color:var(--t-ink2)}
+.training-req-actions button:disabled,.training-book-button:disabled{opacity:.6;cursor:progress}
+a.training-cta{text-decoration:none}

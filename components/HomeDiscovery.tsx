@@ -6,8 +6,10 @@ import Link from 'next/link';
 import PetZoneTiles from './PetZoneTiles';
 import {useRouter} from 'next/navigation';
 import catalogue from '@/lib/home-discovery.json';
-import TrainingDetails, {TrainingRequests, trainingRequestKey} from './TrainingDetails';
-import {readTrainingRequests} from '@/lib/training';
+import TrainingDetails, {TrainingRequests} from './TrainingDetails';
+import {onAuthStateChanged} from 'firebase/auth';
+import {auth} from '@/lib/firebase';
+import {ACTIVE_STATUSES,watchMyBookings} from '@/lib/training-requests';
 
 const species = ['Dog','Cat','Rabbit','Tortoise','Fish','Bird'];
 type Program = typeof catalogue.training[number];
@@ -30,7 +32,7 @@ export default function HomeDiscovery() {
     if (node?.open) {node.scrollTop=0; node.querySelector<HTMLButtonElement>('button')?.focus();}
   },[training,program,requests]);
 
-  useEffect(()=>{if(!training||requests)return;try{setRequestCount(readTrainingRequests(localStorage,trainingRequestKey()).length);}catch{setRequestCount(0);}},[training,requests,program]);
+  useEffect(()=>{if(!training){setRequestCount(0);return;}let stop=()=>{};const off=onAuthStateChanged(auth,user=>{stop();stop=()=>{};if(!user){setRequestCount(0);return;}stop=watchMyBookings(user.uid,items=>setRequestCount(items.filter(item=>ACTIVE_STATUSES.includes(item.status)).length),()=>setRequestCount(0));});return()=>{off();stop();};},[training]);
 
   function close() {setTraining(false); setProgram(null); setRequests(false);}
 
@@ -59,7 +61,7 @@ export default function HomeDiscovery() {
 
       {training&&!program&&!requests&&<div className="discovery-training">
         <nav className="training-crumbs" aria-label="Breadcrumb"><button type="button" onClick={close}>Home</button><span>›</span><button type="button" onClick={close}>Pet Zone</button><span>›</span><b aria-current="page">Pet Training</b></nav>
-        <div className="training-hero"><div><span className="discovery-eyebrow">HAPPIER PETS. BETTER BONDS.</span><h2>Pet Training</h2><p>Explore positive training and enrichment routines for every pet.</p></div><button type="button" className="training-requests-btn" onClick={()=>setRequests(true)}><CalendarDays size={18}/> My training requests{requestCount>0&&<em aria-label={`${requestCount} saved`}>{requestCount}</em>}</button></div>
+        <div className="training-hero"><div><span className="discovery-eyebrow">HAPPIER PETS. BETTER BONDS.</span><h2>Pet Training</h2><p>Explore positive training and enrichment routines for every pet.</p></div><button type="button" className="training-requests-btn" onClick={()=>setRequests(true)}><CalendarDays size={18}/> My training requests{requestCount>0&&<em aria-label={`${requestCount} active`}>{requestCount}</em>}</button></div>
         <div className="discovery-training-tabs" role="group" aria-label="Choose training animal">{species.map((name,index)=><button type="button" key={name} aria-pressed={trainingAnimal===name} onClick={()=>setTrainingAnimal(name)}><picture className="training-species-pic"><source type="image/avif" srcSet={`/shared-images/species/${name.toLowerCase()}-320.avif 320w, /shared-images/species/${name.toLowerCase()}-480.avif 480w`} sizes="(max-width: 640px) 30vw, 160px"/><img src={`/shared-images/species/${name.toLowerCase()}-320.webp`} srcSet={`/shared-images/species/${name.toLowerCase()}-320.webp 320w, /shared-images/species/${name.toLowerCase()}-480.webp 480w`} sizes="(max-width: 640px) 30vw, 160px" width={320} height={320} alt="" loading="lazy"/></picture><span>{name}</span></button>)}</div>
         <div className="training-section-head"><h3>Training programs for {trainingAnimal}</h3><p className="discovery-sample">{catalogue.training.filter(item=>item.species===trainingAnimal).length} programs · Positive, reward-based training</p></div>
         <div className="discovery-program-grid">{catalogue.training.filter(item=>item.species===trainingAnimal).map(item=><article key={item.id}><button type="button" className="training-program-photo" aria-label={`View ${item.name} details`} onClick={()=>setProgram(item)}><img src={item.image} alt={`${item.species}: ${item.name}`} loading="lazy" width="400" height="400"/><span className="training-chip">{item.weeks} weeks</span></button><div className="training-program-body"><h4>{item.name}</h4><p>{item.species} · {item.weeks}-week program</p><div className="training-program-price"><b>₹{item.price.toLocaleString('en-IN')}</b><small>per program</small></div><button type="button" className="discovery-primary" onClick={()=>setProgram(item)}>View details <ArrowRight size={16}/></button></div></article>)}</div>

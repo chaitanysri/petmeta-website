@@ -38,6 +38,52 @@ service cloud.firestore {
       match /publicReviews/{id} { allow read: if resource.data.status == 'Approved'; allow write: if false; }
       match /{kind}/{id} { allow read: if kind in ['publicPets','publicProducts','publicDoctors','publicBranches'] && exists(/databases/$(database)/documents/publicBusinesses/$(b)); allow write: if false; }
     }
+    // ---- Pet training requests: customers create/cancel their own; registered trainers respond ----
+    function trainer() { return signedIn() && exists(/databases/$(database)/documents/trainers/$(request.auth.uid)) && get(/databases/$(database)/documents/trainers/$(request.auth.uid)).data.get('active', false) == true; }
+    match /trainers/{uid} { allow read: if signedIn() && request.auth.uid == uid; allow write: if false; }
+    match /trainingRequests/{id} {
+      allow read: if signedIn() && (resource.data.customerUid == request.auth.uid || trainer());
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['customerUid','email','pet','species','programId','programName','price','mode','date','time','notes','status','createdAt','updatedAt'])
+        && request.resource.data.customerUid == request.auth.uid
+        && request.resource.data.status == 'Pending'
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time
+        && request.resource.data.pet is string && request.resource.data.pet.size() > 0 && request.resource.data.pet.size() <= 60
+        && request.resource.data.email is string && request.resource.data.email.size() <= 160 && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && request.resource.data.mode in ['Home training','Training centre','Online guidance']
+        && request.resource.data.date is string && request.resource.data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && request.resource.data.time in ['09:00','11:00','14:00','16:00','18:00']
+        && request.resource.data.notes is string && request.resource.data.notes.size() <= 600
+        && request.resource.data.programName is string && request.resource.data.programName.size() <= 120
+        && request.resource.data.species is string && request.resource.data.species.size() <= 30
+        && request.resource.data.programId is string && request.resource.data.programId.size() <= 80
+        && request.resource.data.price is number;
+      // Customer: cancel, or accept the time a trainer suggested.
+      allow update: if signedIn() && resource.data.customerUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','date','time','updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && (
+          (request.resource.data.status == 'Cancelled' && resource.data.status in ['Pending','Accepted','Rescheduled']
+            && request.resource.data.date == resource.data.date && request.resource.data.time == resource.data.time)
+          || (resource.data.status == 'Rescheduled' && request.resource.data.status == 'Accepted'
+            && request.resource.data.date == resource.data.get('proposedDate', '') && request.resource.data.time == resource.data.get('proposedTime', ''))
+        );
+      // Registered trainer: accept, decline, suggest another time, or mark completed.
+      allow update: if trainer()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','trainerUid','trainerName','trainerNote','proposedDate','proposedTime','respondedAt','updatedAt'])
+        && request.resource.data.trainerUid == request.auth.uid
+        && (resource.data.get('trainerUid', request.auth.uid) == request.auth.uid)
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.get('trainerNote', '').size() <= 500
+        && request.resource.data.get('trainerName', '').size() <= 80
+        && (
+          (resource.data.status == 'Pending' && request.resource.data.status in ['Accepted','Declined'])
+          || (resource.data.status in ['Pending','Accepted','Rescheduled'] && request.resource.data.status == 'Rescheduled'
+              && request.resource.data.get('proposedDate', '').matches('^\\d{4}-\\d{2}-\\d{2}$') && request.resource.data.proposedTime in ['09:00','11:00','14:00','16:00','18:00'])
+          || (resource.data.status == 'Accepted' && request.resource.data.status == 'Completed')
+        );
+      allow delete: if false;
+    }
     match /{document=**} { allow read,write: if false; }
   }
 }
