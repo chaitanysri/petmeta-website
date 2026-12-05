@@ -6,7 +6,7 @@ import {onAuthStateChanged,type User} from 'firebase/auth';
 import {ArrowLeft,ArrowRight,CalendarDays,Check,CheckCircle2,Clock3,GraduationCap,House,Info,MapPin,MonitorPlay,PawPrint,ShoppingBag,Trash2,X} from 'lucide-react';
 import {auth} from '@/lib/firebase';
 import {addTrainingToCart,readTrainingRequests,trainingModes,trainingProducts,type TrainingMode,type TrainingProgram,type TrainingRequest} from '@/lib/training';
-import {ACTIVE_STATUSES,acceptNewTime,cancelBooking,startMs,statusLabel,submitBooking,watchMyBookings,type TrainingBooking} from '@/lib/training-requests';
+import {ACTIVE_STATUSES,acceptNewTime,cancelBooking,startMs,statusLabel,submitBooking,trainerProfile,watchMyBookings,type TrainingBooking} from '@/lib/training-requests';
 
 const money=(value:number)=>`₹${value.toLocaleString('en-IN')}`;
 const dateLabel=(value:string)=>new Date(`${value}T12:00`).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
@@ -63,6 +63,8 @@ export function TrainingRequests({onBack,onProgram}:{onBack:()=>void;onProgram:(
   const [drafts,setDrafts]=useState<TrainingRequest[]>([]);
   const [error,setError]=useState('');
   const [confirming,setConfirming]=useState('');
+  const [isTrainer,setIsTrainer]=useState(false);
+  useEffect(()=>{setIsTrainer(false);if(!user)return;let live=true;void trainerProfile(user.uid).then(p=>{if(live)setIsTrainer(!!p);});return()=>{live=false;};},[user]);
   const [busy,setBusy]=useState('');
   useEffect(()=>onAuthStateChanged(auth,next=>{setUser(next);setReady(true);}),[]);
   useEffect(()=>{if(!user){setRequests([]);return;}return watchMyBookings(user.uid,items=>{setRequests(items);setError('');},e=>setError(e.message));},[user]);
@@ -105,6 +107,7 @@ export function TrainingRequests({onBack,onProgram}:{onBack:()=>void;onProgram:(
   return <section className="training-requests" aria-labelledby="training-requests-title">
     <nav className="training-crumbs" aria-label="Breadcrumb"><button type="button" onClick={onBack}>Pet Training</button><span>›</span><b aria-current="page">My training requests</b></nav>
     <header className="training-req-head"><div><span className="training-kicker">YOUR NEXT LITTLE STEP</span><h2 id="training-requests-title">My training requests</h2><p>Trainer replies appear here, with the soonest session first.</p></div><div className="training-req-stats" aria-label={`${requests.length} requests`}><b>{requests.length}</b><span>Requests</span></div></header>
+    {isTrainer&&<p className="training-req-note"><Info size={17}/> You’re a trainer. <Link className="training-pill-btn" href="/trainer">Open trainer dashboard</Link></p>}
     <p className="training-req-note"><Info size={17}/> Trainers review each request and accept it or suggest another time. No payment is taken at this stage.</p>
     {error&&<p className="training-error" role="alert">{error}</p>}
     {ready&&!user&&<div className="training-empty"><CalendarDays size={42}/><h3>Sign in to see your requests.</h3><p>Your requests and trainer replies are linked to your account.</p><Link className="training-cta" href="/login">Sign in <ArrowRight size={17}/></Link></div>}
