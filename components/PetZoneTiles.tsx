@@ -11,7 +11,6 @@ const services = [
   ['Hospitals','hospitals','/vet'],
   ['Training','training','/home?open=training#pet-zone'],
   ['Adoption','adoption','/pets/adoption'],
-  ['Acquire','acquire','/pets/acquire'],
   ['Love Meet','love-meet','/pet-zone/love-meet'],
   ['More','more','/pet-zone'],
 ] as const;
