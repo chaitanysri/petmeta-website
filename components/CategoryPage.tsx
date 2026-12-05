@@ -122,7 +122,7 @@ export default function CategoryPage({slug}:{slug:CategorySlug}){
       {tiles.length>1&&<section className="az-list-tiles" aria-label={`Shop ${cfg.label} by type`}>
         <h2>Shop by type</h2>
         <div role="group" className="az-list-tilerow">
-          <button type="button" aria-pressed={sub<0} onClick={()=>setSub(-1)}><span className="all">All</span>All {cfg.label.toLowerCase()}</button>
+          <button type="button" aria-pressed={sub<0} onClick={()=>setSub(-1)}><span className={`all pm-all-mosaic pm-all-mosaic--${Math.min(tiles.length,4)}`} aria-hidden="true">{tiles.slice(0,4).map(t=><PointImage key={t.i} name={`${slug}-${t.i}`} fallback={cfg.points[t.i]?.image} alt="" width={160} height={100}/>)}<b className="pm-all-badge">All</b></span>All {cfg.label.toLowerCase()}</button>
           {tiles.map(t=><button type="button" key={t.i} aria-pressed={sub===t.i} onClick={()=>setSub(sub===t.i?-1:t.i)}><PointImage name={`${slug}-${t.i}`} fallback={cfg.points[t.i]?.image} alt="" width={160} height={100}/>{t.title}</button>)}
         </div>
       </section>}
