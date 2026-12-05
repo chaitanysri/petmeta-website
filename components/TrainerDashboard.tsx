@@ -43,7 +43,7 @@ export default function TrainerDashboard(){
   }
 
   if(!ready||(user&&trainer===undefined))return <p className="tr-note">Loading…</p>;
-  if(!user)return <section className="tr-empty"><h1>Trainer dashboard</h1><p>Sign in with your trainer account to see booking requests.</p><Link className="tr-btn" href="/login">Sign in</Link></section>;
+  if(!user)return <section className="tr-empty"><h1>Trainer dashboard</h1><p>Sign in with your trainer account to see booking requests.</p><Link className="tr-btn" href="/login?next=/trainer">Trainer sign in</Link></section>;
   if(!trainer)return <section className="tr-empty"><h1>Not set up as a trainer yet</h1><p>Ask a PetMeta admin to add your account as a trainer, then refresh this page.</p><p className="tr-small">Your account ID (share this with the admin):</p><code>{user.uid}</code></section>;
 
   const list=grouped[tab];
