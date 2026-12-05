@@ -7,7 +7,7 @@ import {DropdownProvider} from './useDropdown';
 
 export default function SitePage({children}:{children:ReactNode}) {
   const path=usePathname();
-  const ownsCart=path==='/pets/adoption'||path==='/pets/acquire';
+  const ownsCart=path==='/pets/adoption';
   return <DropdownProvider>
     <StoreLayout footerContent={!ownsCart&&<Marketplace category="pets" query="" species="All" cartOnly/>}>
       {children}

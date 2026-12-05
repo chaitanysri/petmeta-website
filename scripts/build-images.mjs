@@ -5,7 +5,7 @@ import sharp from 'sharp';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const tiles = {
-  petzone: ['food','accessories','grooming','hospitals','training','adoption','acquire','love-meet','more'],
+  petzone: ['food','accessories','grooming','hospitals','training','adoption','love-meet','more'],
   species: ['dog','cat','bird','fish','rabbit','tortoise'],
 };
 const exists = async file => stat(file).then(() => true, error => {

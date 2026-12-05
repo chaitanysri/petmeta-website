@@ -220,3 +220,10 @@
   .training-req-card h3{font-size:17px}.training-req-actions{grid-auto-flow:row}
 }
 @media(prefers-reduced-motion:reduce){.discovery-training-screen *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Training animal tabs: same photos as the home Pets section, larger to fill the card */
+.discovery-training-screen .discovery-training-tabs>button{padding:10px 10px 12px;gap:10px}
+.discovery-training-screen .discovery-training-tabs .training-species-pic{display:block;width:100%;max-width:none;aspect-ratio:1/1;overflow:hidden;border-radius:14px;background:#fff2b8}
+.discovery-training-screen .discovery-training-tabs .training-species-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.discovery-training-screen .discovery-training-tabs>button>span{line-height:1.1}
+@media(max-width:639px){.discovery-training-screen .discovery-training-tabs>button{padding:8px 8px 10px;gap:8px}}

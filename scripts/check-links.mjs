@@ -30,5 +30,5 @@ for (const [species,count] of Object.entries(expected)) {
   }
   console.log(species+': '+count+' detail destinations verified');
 }
-for (const path of ['/pets','/food','/accessories','/pets/adoption','/pets/acquire','/pet-zone','/pet-zone/love-meet']) await get(path);
+for (const path of ['/pets','/food','/accessories','/pets/adoption','/pet-zone','/pet-zone/love-meet']) await get(path);
 console.log('186 catalog detail destinations and related local routes passed.');
