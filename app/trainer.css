@@ -149,6 +149,52 @@
   .tr-side h1,.tr-side>p,.tr-side .tr-kicker{grid-column:1}
   .tr-side .tr-kicker{grid-row:1}.tr-side h1{grid-row:2}.tr-side>p:not(.tr-side-note){grid-row:3}
 }
+/* ---- fit-to-screen: sign-in / register / pending pages scale with the window height ---- */
+.tr-app.is-narrow{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.tr-app.is-narrow .tr-top{padding-top:6px;padding-bottom:0;flex:none}
+.tr-app.is-narrow .tr-brand img{height:clamp(60px,9.5vh,96px)}
+.tr-app.is-narrow .tr-brand span{line-height:26px}
+.tr-app.is-narrow .tr-main{flex:1;min-height:0;align-content:center;padding-top:0;padding-bottom:clamp(14px,3vh,32px)}
+.tr-app.is-narrow .tr-split{align-items:center;padding:0;gap:clamp(24px,4vw,64px)}
+.tr-app.is-narrow .tr-side{position:static;gap:clamp(6px,1.4vh,14px)}
+.tr-app.is-narrow .tr-kicker{margin-bottom:0;font-size:11px}
+.tr-app.is-narrow .tr-side h1{font-size:clamp(28px,5vh,46px);letter-spacing:-1px}
+.tr-app.is-narrow .tr-side>p{font-size:clamp(13px,1.9vh,16px);line-height:1.5}
+.tr-app.is-narrow .tr-perks{gap:clamp(5px,1.1vh,10px);margin-top:2px}
+.tr-app.is-narrow .tr-perks li{font-size:clamp(12px,1.7vh,14px);line-height:1.4}
+.tr-app.is-narrow .tr-dog{width:auto;margin-top:0;padding-bottom:6px}
+.tr-app.is-narrow .tr-dog-body img{width:auto;height:clamp(96px,20vh,220px)}
+.tr-app.is-narrow .tr-split .tr-auth{padding:clamp(14px,2.4vh,26px) clamp(16px,2.2vw,28px);gap:clamp(8px,1.4vh,14px)}
+.tr-app.is-narrow .tr-auth h2{font-size:clamp(24px,3.6vh,34px)}
+.tr-app.is-narrow .tr-wizard{gap:clamp(8px,1.4vh,14px)}
+.tr-app.is-narrow .tr-steps li{padding:clamp(5px,.9vh,8px) 10px}
+.tr-app.is-narrow .tr-fields{gap:clamp(8px,1.4vh,14px);margin:0}
+.tr-app.is-narrow .tr-fields label,.tr-app.is-narrow .tr-fields fieldset{gap:5px;font-size:12px}
+.tr-app.is-narrow .tr-fields legend{margin-bottom:5px;font-size:12px}
+.tr-app.is-narrow .tr-fields :is(input,textarea){min-height:clamp(38px,5.2vh,46px);padding:8px 12px;border-radius:12px}
+.tr-app.is-narrow .tr-fields textarea{min-height:0}
+.tr-app.is-narrow .tr-fields input[type=file]{min-height:0;padding:6px 10px}
+.tr-app.is-narrow .tr-chips{gap:6px}
+.tr-app.is-narrow .tr-chips button{padding:clamp(6px,1vh,9px) 14px;font-size:12px}
+.tr-app.is-narrow .tr-cta{min-height:clamp(40px,5.6vh,48px);padding:8px 22px}
+.tr-app.is-narrow .tr-ghost{min-height:clamp(38px,5.2vh,44px)}
+.tr-app.is-narrow .tr-verify{padding:9px 12px;gap:2px}
+.tr-app.is-narrow .tr-verify p{line-height:1.4}
+.tr-app.is-narrow .tr-tabs button{padding:9px 14px}
+.tr-app.is-narrow .tr-textbtn{margin-top:0}
+@media(max-width:860px){
+  .tr-app.is-narrow .tr-dog-body img{width:100%;height:auto}
+  .tr-app.is-narrow .tr-dog{width:88px}
+  .tr-app.is-narrow .tr-main{align-content:start}
+  .tr-app.is-narrow .tr-brand img{height:64px}
+}
+@media(max-height:780px) and (min-width:861px){
+  .tr-app.is-narrow .tr-verify{display:none}
+  .tr-app.is-narrow .tr-fields small{font-size:11px}
+  .tr-app.is-narrow .tr-fields textarea{height:44px}
+  .tr-app.is-narrow .tr-side-note{display:none}
+  .tr-app.is-narrow .tr-hint{font-size:11px}
+}
 @media(prefers-reduced-motion:reduce){
   .tr-dog *,.tr-paws svg,.tr-dog-bubble.is-on{animation:none!important}
   .tr-paws{display:none}

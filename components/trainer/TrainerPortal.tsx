@@ -41,9 +41,9 @@ function VerifyFields({draft,onChange,docs,onDocs,existing=[]}:{draft:ProfileDra
     <label className="tr-wide">Certification or qualification<input value={draft.certification} onChange={set('certification')} maxLength={120} placeholder="e.g. Certified Dog Trainer (KCI)"/><small>Write “None” if you have no formal certificate.</small></label>
     <label>Certificate photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={pick('certificate')}/><small>{docs.certificate?docs.certificate.name:existing.includes('certificate')?'Uploaded ✓ Choose a file to replace it.':'JPG, PNG or WebP'}</small></label>
     <label>ID proof photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={pick('idProof')}/><small>{docs.idProof?docs.idProof.name:existing.includes('idProof')?'Uploaded ✓ Choose a file to replace it.':'Seen only by the PetMeta team'}</small></label>
-    <p className="tr-wide tr-hint">Upload at least one document. Only the PetMeta team can see your documents.</p>
-    <label className="tr-wide">Website or social profile <small>(optional)</small><input value={draft.profileLink} onChange={set('profileLink')} inputMode="url" maxLength={200} placeholder="https://instagram.com/yourpage"/></label>
-    <label className="tr-wide">About you <small>(optional)</small><textarea value={draft.bio} onChange={set('bio')} rows={2} maxLength={600} placeholder="Your approach, qualifications and the pets you enjoy working with."/></label>
+    <p className="tr-wide tr-hint">Upload at least one document. Only the PetMeta team can see it.</p>
+    <label className="tr-wide"><span>Website or social profile <small>(optional)</small></span><input value={draft.profileLink} onChange={set('profileLink')} inputMode="url" maxLength={200} placeholder="https://instagram.com/yourpage"/></label>
+    <label className="tr-wide"><span>About you <small>(optional)</small></span><textarea value={draft.bio} onChange={set('bio')} rows={2} maxLength={600} placeholder="Your approach, qualifications and the pets you enjoy working with."/></label>
   </div>;
 }
 
