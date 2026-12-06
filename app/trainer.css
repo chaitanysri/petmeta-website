@@ -7,9 +7,9 @@
 .tr-app p{color:var(--ink2);line-height:1.6;margin:0}
 .tr-app :is(button,a,input,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .tr-app.is-narrow{--w:1040px}
-.tr-top{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:var(--w);margin:0 auto;padding:18px 20px;box-sizing:border-box}
+.tr-top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:0;padding:12px clamp(16px,3vw,32px);box-sizing:border-box}
 .tr-brand{display:flex;align-items:center;gap:16px;color:var(--ink);font-weight:800;font-size:15px;line-height:1;user-select:none}
-.tr-brand img{display:block;height:60px;width:auto}
+.tr-brand img{display:block;height:clamp(84px,9vw,112px);width:auto}
 .tr-brand span{padding-left:16px;border-left:2px solid rgba(59,20,5,.22);line-height:32px}
 .tr-top-actions{display:flex;align-items:center;gap:12px}
 .tr-link{font-size:13px;font-weight:700;color:#7a4a22;text-decoration:underline;text-underline-offset:4px}
@@ -115,12 +115,51 @@
   .tr-split{grid-template-columns:1fr;gap:20px}
   .tr-perks,.tr-side .tr-side-note{display:none}
   .tr-side h1{font-size:30px}
-  .tr-brand img{height:48px}
+  .tr-brand img{height:76px}
   .tr-steps li{font-size:11px;padding:7px 8px}
 }
-.tr-app.is-narrow .tr-main{min-height:calc(100vh - 110px);align-content:center}
+.tr-app.is-narrow .tr-main{min-height:calc(100vh - 150px);align-content:center}
 .tr-split{align-items:start}
 .tr-side{position:sticky;top:28px}
 .tr-fields input[type=file]{color:transparent;cursor:pointer}
 .tr-fields input[type=file]::file-selector-button{margin-right:10px;padding:7px 14px;border:0;border-radius:999px;background:#2b1608;color:#ffd23f;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
 @media(max-width:860px){.tr-side{position:static}.tr-app.is-narrow .tr-main{min-height:0;align-content:start}}
+
+/* ---- animated dog + paw trail ---- */
+.tr-dog{justify-self:start;display:block;position:relative;width:clamp(150px,17vw,210px);margin-top:8px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tr-dog-svg{display:block;width:100%;height:auto;overflow:visible}
+.tr-dog-svg g{transform-box:fill-box}
+.tr-dog-tail{transform-origin:12% 90%;animation:trWag .55s ease-in-out infinite alternate}
+.tr-dog-head{transform-origin:50% 90%;animation:trTilt 5s ease-in-out infinite}
+.tr-dog-ear-l{transform-origin:70% 12%;animation:trEarL 2.4s ease-in-out infinite}
+.tr-dog-ear-r{transform-origin:30% 12%;animation:trEarR 2.4s ease-in-out infinite}
+.tr-dog-eyes{transform-origin:50% 50%;animation:trBlink 4.2s infinite}
+.tr-dog-tongue{transform-origin:50% 0;animation:trPant 1.1s ease-in-out infinite}
+.tr-dog-svg.is-barking .tr-dog-head{animation:trBark .5s ease-out 1,trTilt 5s ease-in-out .5s infinite}
+.tr-dog-bubble{position:absolute;top:-2px;right:-6px;z-index:2;padding:6px 14px;border-radius:16px 16px 16px 4px;background:#2b1608;color:#ffd23f;font-size:14px;font-weight:800;opacity:0;pointer-events:none;transform:scale(.6);transform-origin:0 100%}
+.tr-dog-bubble.is-on{animation:trPop 1.3s ease-out 1}
+.tr-paws{position:fixed;left:0;right:0;bottom:0;height:90px;overflow:hidden;pointer-events:none;z-index:0}
+.tr-paws svg{position:absolute;left:-40px;width:30px;height:30px;fill:var(--ink);opacity:0;transform:rotate(90deg);animation:trWalk 14s linear infinite;animation-delay:calc(var(--i)*2s)}
+.tr-paws svg:nth-child(odd){bottom:14px}
+.tr-paws svg:nth-child(even){bottom:46px}
+.tr-top,.tr-main{position:relative;z-index:1}
+@keyframes trWag{from{transform:rotate(-16deg)}to{transform:rotate(20deg)}}
+@keyframes trTilt{0%,70%,100%{transform:rotate(0)}78%,90%{transform:rotate(-6deg)}}
+@keyframes trEarL{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@keyframes trEarR{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+@keyframes trBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes trPant{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.22)}}
+@keyframes trBark{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-10px) scale(1.05,.97)}100%{transform:translateY(0) scale(1)}}
+@keyframes trPop{0%{opacity:0;transform:scale(.6)}15%,70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1) translateY(-8px)}}
+@keyframes trWalk{0%{left:-40px;opacity:0}8%{opacity:.16}85%{opacity:.16}100%{left:calc(100% + 10px);opacity:0}}
+@media(max-width:860px){
+  .tr-side{grid-template-columns:1fr auto;column-gap:12px;align-items:center}
+  .tr-side>*{grid-column:1/-1}
+  .tr-side .tr-dog{grid-column:2;grid-row:1/4;width:104px;margin:0;align-self:start}
+  .tr-side h1,.tr-side>p,.tr-side .tr-kicker{grid-column:1}
+  .tr-side .tr-kicker{grid-row:1}.tr-side h1{grid-row:2}.tr-side>p:not(.tr-side-note){grid-row:3}
+}
+@media(prefers-reduced-motion:reduce){
+  .tr-dog *,.tr-dog-svg *,.tr-paws svg,.tr-dog-bubble.is-on{animation:none!important}
+  .tr-paws{display:none}
+}
