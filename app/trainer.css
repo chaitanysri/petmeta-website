@@ -125,7 +125,7 @@
 .tr-fields input[type=file]::file-selector-button{margin-right:10px;padding:7px 14px;border:0;border-radius:999px;background:#2b1608;color:#ffd23f;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
 @media(max-width:860px){.tr-side{position:static}.tr-app.is-narrow .tr-main{min-height:0;align-content:start}}
 
-/* ---- realistic dog + paw trail ---- */
+/* ---- realistic dog ---- */
 .tr-dog{justify-self:start;display:block;position:relative;width:clamp(140px,14vw,190px);margin-top:6px;padding:0 0 10px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tr-dog-body{display:block;transform-origin:50% 100%;animation:trBreathe 4s ease-in-out infinite}
 .tr-dog-body img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(120,60,0,.28));user-select:none}
@@ -133,15 +133,10 @@
 .tr-dog-body.is-barking{animation:trHop .55s cubic-bezier(.3,.7,.4,1) 1,trBreathe 4s ease-in-out .55s infinite}
 .tr-dog-bubble{position:absolute;top:6px;right:-34px;z-index:2;padding:6px 14px;border-radius:16px 16px 16px 4px;background:#2b1608;color:#ffd23f;font-size:14px;font-weight:800;opacity:0;pointer-events:none;transform:scale(.6);transform-origin:0 100%}
 .tr-dog-bubble.is-on{animation:trPop 1.3s ease-out 1}
-.tr-paws{position:fixed;left:0;right:0;bottom:0;height:90px;overflow:hidden;pointer-events:none;z-index:0}
-.tr-paws svg{position:absolute;left:-40px;width:30px;height:30px;fill:var(--ink);opacity:0;transform:rotate(90deg);animation:trWalk 14s linear infinite;animation-delay:calc(var(--i)*2s)}
-.tr-paws svg:nth-child(odd){bottom:14px}
-.tr-paws svg:nth-child(even){bottom:46px}
 .tr-top,.tr-main{position:relative;z-index:1}
 @keyframes trBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.022)}}
 @keyframes trHop{0%{transform:translateY(0)}35%{transform:translateY(-14px) rotate(-2deg)}70%{transform:translateY(0) rotate(1deg)}100%{transform:translateY(0)}}
 @keyframes trPop{0%{opacity:0;transform:scale(.6)}15%,70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1) translateY(-8px)}}
-@keyframes trWalk{0%{left:-40px;opacity:0}8%{opacity:.16}85%{opacity:.16}100%{left:calc(100% + 10px);opacity:0}}
 @media(max-width:860px){
   .tr-side{grid-template-columns:1fr auto;column-gap:12px;align-items:center}
   .tr-side>*{grid-column:1/-1}
@@ -237,7 +232,8 @@
   .tr-app.is-narrow .tr-hint{font-size:11px}
 }
 /* ---- garden: cat, dog, rabbit and tortoise among flowers and plants ---- */
-.tr-garden{--h:min(clamp(120px,27vh,290px),18.5vw);position:relative;justify-self:start;width:max-content;max-width:100%;margin-top:4px;padding-top:calc(var(--h)*.06)}
+.tr-app.is-narrow{--h:min(clamp(120px,27vh,290px),18.5vw)}
+.tr-garden{position:relative;justify-self:start;width:max-content;max-width:100%;margin-top:4px;padding-top:calc(var(--h)*.06)}
 .tr-pals{position:relative;z-index:1;display:flex;align-items:flex-end;padding-bottom:calc(var(--h)*.05)}
 .tr-pals .tr-pet{flex:none;width:auto;margin:0;padding:0 0 6px}
 .tr-pals .tr-pet+.tr-pet{margin-left:calc(var(--h)*-.09)}
@@ -267,6 +263,16 @@
   .tr-app.is-narrow .tr-fields{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){
-  .tr-dog *,.tr-fl,.tr-paws svg,.tr-dog-bubble.is-on{animation:none!important}
-  .tr-paws{display:none}
+  .tr-dog *,.tr-fl,.tr-dog-bubble.is-on{animation:none!important}
+}
+/* ---- desktop: the garden stands on the bottom edge of the screen ---- */
+@media(min-width:861px){
+  .tr-app.is-narrow .tr-main:has(.tr-split){align-content:stretch;padding-bottom:0}
+  .tr-app.is-narrow .tr-split{position:relative}
+  .tr-app.is-narrow .tr-side{margin-bottom:calc(var(--h)*1.05)}
+  .tr-app.is-narrow .tr-garden{position:absolute;left:0;bottom:0;margin:0;padding-top:0;max-width:40%}
+  .tr-app.is-narrow .tr-pals{padding-bottom:0}
+  .tr-app.is-narrow .tr-pals .tr-pet{padding-bottom:0}
+  .tr-app.is-narrow .tr-grass{bottom:0}
+  .tr-app.is-narrow{overflow-x:clip}
 }
