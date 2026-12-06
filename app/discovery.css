@@ -119,7 +119,7 @@ body:has(.discovery-dialog[open]) {overflow:hidden;}
 #pet-zone .discovery-category,#pets-discovery .discovery-category,.discovery-heading>:is(button,a),.pet-directory-categories>a{min-height:44px}
 @media(max-width:600px){#pet-zone .discovery-grid,#pets-discovery .discovery-grid,.pet-directory .pet-directory-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.pm-app-tile-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(8px,1.5vw,18px)}
+.pm-app-tile-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(8px,1.5vw,18px)}
 .pm-app-tile{display:grid;gap:8px;align-content:start;text-align:center;font-weight:700;color:inherit;text-decoration:none}
 .pm-app-tile picture{display:block;aspect-ratio:1 / 1;overflow:hidden;border-radius:16px;background:#fff2b8}
 .pm-app-tile img{display:block;width:100%;height:100%;object-fit:cover}

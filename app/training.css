@@ -74,6 +74,11 @@
 .discovery-training-screen .training-program-body .discovery-primary{margin-top:10px;padding:12px 16px;border:0;border-radius:999px;background:var(--t-cta);color:#fff;font-size:13px;font-weight:800;box-shadow:0 8px 18px rgba(244,84,6,.28)}
 .discovery-training-screen .training-program-body .discovery-primary:hover{filter:none;transform:translateY(-1px)}
 
+.discovery-training-screen .discovery-training-tabs>button{gap:10px;padding:14px 12px 12px}
+.training-species-img{display:block;width:100%;max-width:176px;aspect-ratio:1;overflow:hidden;border-radius:18px;background:#fff2b8}
+.training-species-img img{display:block;width:100%;height:100%;object-fit:cover}
+.discovery-training-screen .discovery-training-tabs>button[aria-pressed=true] .training-species-img{box-shadow:0 0 0 3px var(--t-orange)}
+
 /* ---- program details ---- */
 .discovery-training-screen>.training-detail{max-width:1280px;margin:0 auto;color:var(--t-ink)}
 .training-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:0;margin:2px 0 16px;border:0;font-size:13px}
@@ -143,7 +148,9 @@
 .training-booking-success p{margin:0}
 .training-booking-success strong{display:inline-block;padding:6px 12px;border-radius:999px;background:#fff1cc;border:1px solid #f4b400;font-size:12px;font-weight:800;color:var(--t-accent)}
 .training-booking-success small{font-size:12px;line-height:1.6;color:var(--t-ink2)}
-.training-booking-success button{display:inline-flex;gap:10px;align-items:center;margin-top:6px;padding:12px 20px;border-radius:999px;background:var(--t-cta);color:#fff;font-size:13px;font-weight:800;box-shadow:0 8px 18px rgba(244,84,6,.28)}
+.training-success-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.training-booking-success button{display:inline-flex;gap:10px;align-items:center;padding:12px 20px;border-radius:999px;background:var(--t-cta);color:#fff;font-size:13px;font-weight:800;box-shadow:0 8px 18px rgba(244,84,6,.28)}
+.training-booking-success button.is-secondary{background:transparent;border:2px solid var(--t-line);color:#7a4a22;box-shadow:none}
 
 /* ---- My training requests ---- */
 .discovery-training-screen>.training-requests{max-width:1040px;margin:0 auto;padding:0}
@@ -205,7 +212,7 @@
   .training-hero p{font-size:14px}.training-requests-btn{width:100%;justify-content:center}
   .training-req-stats{display:flex;align-items:baseline;gap:8px;min-width:0;padding:10px 16px}.training-req-stats b{font-size:22px}
   .discovery-training-screen .discovery-training-tabs{gap:10px}
-  .discovery-training-screen .discovery-training-tabs .discovery-icon{max-width:70px}
+  .training-species-img{max-width:none}
   .discovery-training-screen .discovery-program-grid{gap:12px}
   .training-program-body{padding:12px 12px 14px}.discovery-training-screen .training-program-body h4{font-size:15px}
   .training-program-price b{font-size:18px}
@@ -220,19 +227,3 @@
   .training-req-card h3{font-size:17px}.training-req-actions{grid-auto-flow:row}
 }
 @media(prefers-reduced-motion:reduce){.discovery-training-screen *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-/* Training animal tabs: same photos as the home Pets section, larger to fill the card */
-.discovery-training-screen .discovery-training-tabs>button{padding:10px 10px 12px;gap:10px}
-.discovery-training-screen .discovery-training-tabs .training-species-pic{display:block;width:100%;max-width:none;aspect-ratio:1/1;overflow:hidden;border-radius:14px;background:#fff2b8}
-.discovery-training-screen .discovery-training-tabs .training-species-pic img{display:block;width:100%;height:100%;object-fit:cover}
-.discovery-training-screen .discovery-training-tabs>button>span{line-height:1.1}
-@media(max-width:639px){.discovery-training-screen .discovery-training-tabs>button{padding:8px 8px 10px;gap:8px}}
-
-/* ---- trainer reply states ---- */
-.training-req-status.is-accepted{border-color:#2f8a1f;background:#effbe9;color:#1d5a12}.training-req-status.is-accepted i{background:#2f8a1f}
-.training-req-status.is-rescheduled{border-color:#e08a00;background:#fff4d6}.training-req-status.is-rescheduled i{background:#e08a00}
-.training-req-status.is-declined,.training-req-status.is-cancelled{border-color:#d9a79e;background:#fff1ee;color:#8a2a1a}.training-req-status.is-declined i,.training-req-status.is-cancelled i{background:#b3200a}
-.training-req-status.is-completed{border-color:#9bb7d9;background:#eef5ff;color:#24456f}.training-req-status.is-completed i{background:#3b72b8}
-.training-req-reply{margin:8px 0 2px;padding:10px 14px;border-radius:14px;background:#fffaf0;border:1px dashed #f4b400;font-size:13px;line-height:1.5;color:var(--t-ink2)}
-.training-req-actions button:disabled,.training-book-button:disabled{opacity:.6;cursor:progress}
-a.training-cta{text-decoration:none}
