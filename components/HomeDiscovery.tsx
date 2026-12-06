@@ -8,6 +8,9 @@ import {useRouter} from 'next/navigation';
 import catalogue from '@/lib/home-discovery.json';
 import TrainingDetails, {TrainingRequests, trainingRequestKey} from './TrainingDetails';
 import {readTrainingRequests} from '@/lib/training';
+import {onAuthStateChanged} from 'firebase/auth';
+import {auth} from '@/lib/firebase';
+import {watchCustomerRequests} from '@/lib/trainer';
 import tileWidths from '@/lib/shared-tile-images.json';
 
 const species = ['Dog','Cat','Rabbit','Tortoise','Fish','Bird'];
@@ -39,7 +42,18 @@ export default function HomeDiscovery() {
     if (node?.open) {node.scrollTop=0; node.querySelector<HTMLButtonElement>('button')?.focus();}
   },[training,program,requests]);
 
-  useEffect(()=>{if(!training||requests)return;try{setRequestCount(readTrainingRequests(localStorage,trainingRequestKey()).length);}catch{setRequestCount(0);}},[training,requests,program]);
+  useEffect(()=>{
+    if(!training||requests)return;
+    let stop=()=>{};
+    const off=onAuthStateChanged(auth,user=>{
+      stop();stop=()=>{};
+      let legacy:{id:string}[]=[];
+      try{legacy=readTrainingRequests(localStorage,trainingRequestKey());}catch{}
+      setRequestCount(legacy.length);
+      if(user)stop=watchCustomerRequests(user.uid,rows=>setRequestCount(rows.filter(row=>row.status!=='cancelled').length+legacy.filter(item=>!rows.some(row=>row.id===item.id)).length),()=>{});
+    });
+    return()=>{off();stop();};
+  },[training,requests,program]);
 
   const programsForAnimal=catalogue.training.filter(item=>item.species===trainingAnimal);
 
@@ -70,7 +84,7 @@ export default function HomeDiscovery() {
 
       {training&&!program&&!requests&&<div className="discovery-training">
         <nav className="training-crumbs" aria-label="Breadcrumb"><button type="button" onClick={close}>Home</button><span>›</span><button type="button" onClick={close}>Pet Zone</button><span>›</span><b aria-current="page">Pet Training</b></nav>
-        <div className="training-hero"><div><span className="discovery-eyebrow">HAPPIER PETS. BETTER BONDS.</span><h2>Pet Training</h2><p>Explore positive training and enrichment routines for every pet.</p></div><button type="button" className="training-requests-btn" onClick={()=>setRequests(true)}><CalendarDays size={18}/> My training requests{requestCount>0&&<em aria-label={`${requestCount} saved`}>{requestCount}</em>}</button></div>
+        <div className="training-hero"><div><span className="discovery-eyebrow">HAPPIER PETS. BETTER BONDS.</span><h2>Pet Training</h2><p>Explore positive training and enrichment routines for every pet.</p></div><div className="training-hero-actions"><button type="button" className="training-requests-btn" onClick={()=>setRequests(true)}><CalendarDays size={18}/> My training requests{requestCount>0&&<em aria-label={`${requestCount} saved`}>{requestCount}</em>}</button><a className="training-trainer-link" href="/trainer">Are you a trainer? Sign in</a></div></div>
         <div className="discovery-training-tabs" role="group" aria-label="Choose training animal">{species.map(name=><button type="button" key={name} aria-pressed={trainingAnimal===name} onClick={()=>setTrainingAnimal(name)}><SpeciesImage name={name}/>{name}</button>)}</div>
         <div className="training-section-head"><h3>Training programs for {trainingAnimal}</h3><p className="discovery-sample">{programsForAnimal.length} positive, reward-based programs</p></div>
         <div className="discovery-program-grid">{programsForAnimal.map(item=><article key={item.id}><button type="button" className="training-program-photo" aria-label={`View ${item.name} details`} onClick={()=>setProgram(item)}><img src={item.image} alt={`${item.species}: ${item.name}`} loading="lazy" width="400" height="400"/><span className="training-chip">{item.weeks} weeks</span></button><div className="training-program-body"><h4>{item.name}</h4><p>{item.species} training program</p><div className="training-program-price"><b>₹{item.price.toLocaleString('en-IN')}</b><small>per program</small></div><button type="button" className="discovery-primary" onClick={()=>setProgram(item)}>View details <ArrowRight size={16}/></button></div></article>)}</div>

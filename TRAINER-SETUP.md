@@ -1,33 +1,24 @@
-# Pet training requests: setup (one time)
+# Trainer login: one-time setup
 
-Customers now send training requests to Firestore (`trainingRequests`). Trainers answer on the website at
-**/trainer** (the Trainer dashboard; not in the business portal). Customers see the reply in **My training requests**.
+The trainer area lives at `/trainer` (sign in / register / dashboard) and `/admin/trainers` (approvals).
 
-## 1. Publish the Firestore rules
-Both rule files were updated (`firestore.rules` and `business-backend/firestore.rules`).
-Deploy the one your project actually uses:
+## 1. Publish the database rules (required)
+Firebase Console → project `petmeta-e8470` → Firestore Database → Rules.
+Replace the rules with the contents of `firestore.rules` from this repo and click **Publish**.
+Without this step, booking requests and trainer accounts will show "isn't available yet".
 
-    firebase deploy --only firestore:rules
+## 2. Make yourself admin (to approve trainers)
+Run once (same as for the partner admin page):
+    $env:GOOGLE_APPLICATION_CREDENTIALS="D:\keys\petmeta-admin.json"
+    node scripts/grant-admin.cjs your-email@example.com
+Sign out and back in. Never commit the key file.
 
-(`firebase.business.json` points at `business-backend/firestore.rules`; use
-`firebase deploy --config firebase.business.json --only firestore:rules` for that one.)
-You can also paste the file's contents into Firebase Console → Firestore → Rules → Publish.
+## 3. Approve a trainer
+Trainer registers at `/trainer` → you open `/admin/trainers` → click **Approve**.
+(You can also open Firestore → `trainers` → the trainer's document → set `status` to `approved`.)
 
-## 2. Register each trainer
-Firebase Console → Firestore → **Start collection** `trainers` → Document ID = the trainer's
-**Auth user UID** (Authentication → Users → copy UID; the portal also shows it on the
-"not set up as a trainer" page) with fields:
-
-    active  (boolean) = true
-    name    (string)  = Trainer's display name, e.g. "Ravi Kumar"
-
-Set `active` to false to remove access. Trainers can't create or edit this collection themselves.
-
-## 3. Flow
-1. Customer signs in -> program -> Book a session -> **Send booking request** (status *Pending*).
-2. Trainer opens https://<your-site>/trainer -> **Accept**, **Suggest another time** or **Decline** (optional note).
-3. Customer's My training requests updates live:
-   Accepted / New time suggested (customer taps **Accept new time**) / Declined. Customers can also cancel.
-4. Trainer can mark an accepted session **Completed**.
-
-Not built yet: email notifications and Razorpay payment after acceptance.
+## How it works
+- Customers book a program: the request is saved to Firestore (`trainingRequests`) with status `pending`.
+- Approved trainers see pending requests for the pets they train, and click **Accept**.
+- The customer's "My training requests" then shows "Confirmed" with the trainer's name and phone.
+- A trainer can mark a session completed or release it back to the pool. Customers can cancel.

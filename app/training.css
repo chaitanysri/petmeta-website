@@ -45,6 +45,9 @@
 .training-hero h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;line-height:1.1;letter-spacing:-1px;margin:8px 0 10px}
 .training-hero p{font-size:16px;line-height:1.55;max-width:52ch;margin:0}
 .training-requests-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:#2b1608;color:#ffd23f;font-size:14px;font-weight:800;box-shadow:0 10px 22px rgba(43,22,8,.28)}
+.training-hero-actions{flex:0 0 auto;display:grid;justify-items:center;gap:10px}
+.training-trainer-link{font-size:12px;font-weight:700;color:#7a4a22;text-decoration:underline;text-underline-offset:4px}
+.training-trainer-link:hover{color:var(--t-ink)}
 .training-requests-btn:hover{transform:translateY(-2px);filter:none}
 .training-requests-btn em{font-style:normal;min-width:24px;height:24px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:var(--t-orange);color:#fff;font-size:12px}
 .discovery-training-screen .discovery-training-tabs{max-width:none;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:22px 0 6px}
@@ -174,6 +177,8 @@
 .training-req-tag{padding:5px 12px;border-radius:999px;background:#fff1cc;font-size:12px;font-weight:800;color:var(--t-accent)}
 .training-req-status{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid #f4b400;font-size:12px;font-weight:700;color:var(--t-ink)}
 .training-req-status i{width:8px;height:8px;border-radius:50%;background:#ff9d00}
+.training-req-status.is-ok{border-color:#7fbf5a;background:#f1f8e8}
+.training-req-status.is-ok i{background:#4a9a2a}
 .training-req-status.is-past{border-color:#d9c9a0;color:#7a6a4a}
 .training-req-status.is-past i{background:#b9a77a}
 .training-req-card h3{font-size:21px;font-weight:800;line-height:1.2;margin:0}
@@ -209,7 +214,7 @@
 @media(max-width:639px){
   .discovery-dialog.discovery-training-screen{padding:62px 14px max(24px,env(safe-area-inset-bottom))}
   .training-hero,.training-req-head{flex-direction:column;align-items:flex-start;padding:20px 18px;gap:16px}
-  .training-hero p{font-size:14px}.training-requests-btn{width:100%;justify-content:center}
+  .training-hero p{font-size:14px}.training-hero-actions{width:100%}.training-requests-btn{width:100%;justify-content:center}
   .training-req-stats{display:flex;align-items:baseline;gap:8px;min-width:0;padding:10px 16px}.training-req-stats b{font-size:22px}
   .discovery-training-screen .discovery-training-tabs{gap:10px}
   .training-species-img{max-width:none}

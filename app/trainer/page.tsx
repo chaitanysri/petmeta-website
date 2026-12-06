@@ -1,9 +1,3 @@
-import SitePage from '@/components/SitePage';
-import TrainerDashboard from '@/components/TrainerDashboard';
-import '../trainer.css';
-
-export const metadata={title:'Trainer dashboard | PetMeta',robots:{index:false,follow:false}};
-
-export default function Page(){
-  return <SitePage><main className="tr-page"><TrainerDashboard/></main></SitePage>;
-}
+import TrainerPortal from '@/components/trainer/TrainerPortal';
+export const metadata={title:'Trainer portal | PetMeta',robots:{index:false,follow:false}};
+export default function TrainerPage(){return <TrainerPortal/>;}
