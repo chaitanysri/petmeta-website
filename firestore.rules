@@ -1,65 +1,99 @@
 rules_version = '2';
 service cloud.firestore {
- match /databases/{database}/documents {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function reviewer() { return signedIn() && request.auth.token.get('petmetaAdmin', false) == true; }
+    function member(b) { return get(/databases/$(database)/documents/businesses/$(b)/members/$(request.auth.uid)).data; }
+    function active(b) { return signedIn() && exists(/databases/$(database)/documents/businesses/$(b)/members/$(request.auth.uid)) && member(b).status == 'Active' && get(/databases/$(database)/documents/businesses/$(b)).data.status != 'Closed'; }
+    function owner(b) { return active(b) && member(b).role == 'Owner'; }
+    function branch(b) { return active(b) && resource.data.branchId in member(b).branchIds; }
+    function permitted(b, roles) { return owner(b) || branch(b) && member(b).role in roles; }
+    function customer() { return signedIn() && resource.data.get('customerUid', '') == request.auth.uid; }
+    function approvedTrainer() { return signedIn() && exists(/databases/$(database)/documents/trainers/$(request.auth.uid)) && get(/databases/$(database)/documents/trainers/$(request.auth.uid)).data.status == 'approved'; }
+    // Preserve the consumer app's existing per-user storage contract.
+    match /users/{uid} { allow read, write: if signedIn() && request.auth.uid == uid; match /{document=**} { allow read, write: if signedIn() && request.auth.uid == uid; } }
+    match /businessAccounts/{uid} { allow read: if signedIn() && request.auth.uid == uid; allow write: if false; }
+    match /businessPreferences/{uid} { allow read: if signedIn() && request.auth.uid == uid; allow write: if false; }
+    match /businesses/{b} {
+      allow read: if active(b) || reviewer(); allow write: if false;
+      match /branches/{id} { allow read: if owner(b) || branch(b) || reviewer(); allow write: if false; }
+      match /pets/{id} { allow read: if permitted(b,['Branch Manager','Catalog Staff']) || reviewer(); allow write: if false; }
+      match /products/{id} { allow read: if permitted(b,['Branch Manager','Catalog Staff']) || reviewer(); allow write: if false; }
+      match /batches/{id} { allow read: if permitted(b,['Branch Manager','Catalog Staff']) || reviewer(); allow write: if false; }
+      match /doctors/{id} { allow read: if permitted(b,['Branch Manager','Receptionist']) || active(b) && resource.data.get('userUid','') == request.auth.uid || reviewer(); allow write: if false; }
+      match /appointments/{id} { allow read: if permitted(b,['Branch Manager','Receptionist']) || active(b) && member(b).role == 'Doctor' && resource.data.doctorUid == request.auth.uid || customer() || reviewer(); allow write: if false; }
+      match /clinicalNotes/{id} { allow read: if owner(b) || active(b) && member(b).role == 'Doctor' && resource.data.doctorUid == request.auth.uid || customer() && resource.data.shared == true || reviewer(); allow write: if false; }
+      match /orders/{id} { allow read: if permitted(b,['Branch Manager','Order Staff']) || customer() || reviewer(); allow write: if false; }
+      match /conversations/{id} { allow read: if permitted(b,['Branch Manager','Order Staff']) || customer() || reviewer(); allow write: if false; }
+      match /messages/{id} { allow read: if permitted(b,['Branch Manager','Order Staff']) || customer() || reviewer(); allow write: if false; }
+      match /notifications/{id} { allow read: if owner(b) || branch(b); allow write: if false; }
+      match /members/{id} { allow read: if owner(b) || signedIn() && request.auth.uid == id; allow write: if false; }
+      match /invitations/{id} { allow read: if owner(b); allow write: if false; }
+      match /documents/{id} { allow read: if owner(b) || reviewer(); allow write: if false; }
+      match /support/{id} { allow read: if owner(b) || reviewer(); allow write: if false; }
+      match /transactions/{id} { allow read: if owner(b); allow write: if false; }
+      match /audit/{id} { allow read: if owner(b) || reviewer(); allow write: if false; }
+    }
+    match /publicBusinesses/{b} {
+      allow read: if true; allow write: if false;
+      match /{kind}/{id} { allow read: if kind in ['publicPets','publicProducts','publicDoctors','publicBranches'] && exists(/databases/$(database)/documents/publicBusinesses/$(b)); allow write: if false; }
+    }
 
-  function signedIn() { return request.auth != null; }
-  function isAdmin() { return signedIn() && request.auth.token.petmetaAdmin == true; }
-  function isTrainer() {
-   return signedIn()
-    && exists(/databases/$(database)/documents/trainers/$(request.auth.uid))
-    && get(/databases/$(database)/documents/trainers/$(request.auth.uid)).data.status == 'approved';
+    // ---- Trainer login and training requests ----
+    // A trainer can create and edit their own profile, but only the PetMeta team can approve them.
+    match /trainers/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || reviewer());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['uid','name','email','phone','city','experience','bio','certification','profileLink','documents','species','modes','status','createdAt','updatedAt']);
+      allow update: if reviewer() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.keys().hasOnly(['uid','name','email','phone','city','experience','bio','certification','profileLink','documents','species','modes','status','createdAt','updatedAt']));
+      allow delete: if false;
+    }
+    // Verification documents: only the trainer who uploaded them and the PetMeta team can see them.
+    match /trainerDocuments/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || reviewer());
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.keys().hasOnly(['uid','certificate','idProof','updatedAt'])
+        && (!('certificate' in request.resource.data) || request.resource.data.certificate.size() <= 480000)
+        && (!('idProof' in request.resource.data) || request.resource.data.idProof.size() <= 480000);
+      allow delete: if false;
+    }
+    match /trainingRequests/{id} {
+      allow create: if signedIn()
+        && request.resource.data.customerUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.trainerUid == ''
+        && request.resource.data.pet.size() <= 60
+        && request.resource.data.notes.size() <= 600
+        && request.resource.data.keys().hasOnly(['id','customerUid','email','pet','species','programId','programName','price','date','time','mode','notes','status','trainerUid','trainerName','trainerPhone','createdAt','updatedAt']);
+      allow read: if signedIn() && (
+        resource.data.customerUid == request.auth.uid
+        || reviewer()
+        || (approvedTrainer() && (resource.data.status == 'pending' || resource.data.trainerUid == request.auth.uid)));
+      allow update: if signedIn() && (
+        // the customer cancels their own request
+        (resource.data.customerUid == request.auth.uid
+          && resource.data.status in ['pending','confirmed']
+          && request.resource.data.status == 'cancelled'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt']))
+        // an approved trainer accepts a pending request
+        || (approvedTrainer() && resource.data.status == 'pending'
+          && request.resource.data.status == 'confirmed'
+          && request.resource.data.trainerUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','trainerUid','trainerName','trainerPhone','updatedAt']))
+        // the trainer who accepted it completes it or hands it back
+        || (approvedTrainer() && resource.data.trainerUid == request.auth.uid && resource.data.status == 'confirmed'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','trainerUid','trainerName','trainerPhone','updatedAt'])
+          && (request.resource.data.status == 'completed'
+            || (request.resource.data.status == 'pending' && request.resource.data.trainerUid == ''))));
+      allow delete: if false;
+    }
+
+    match /{document=**} { allow read,write: if false; }
   }
-
-  // Customer data (unchanged)
-  match /users/{userId} {
-   allow read, write: if request.auth != null && request.auth.uid == userId;
-   match /{document=**} { allow read, write: if request.auth != null && request.auth.uid == userId; }
-  }
-
-  // Trainer profiles. A trainer can create and edit their own profile but cannot approve themselves.
-  match /trainers/{uid} {
-   allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
-   allow create: if signedIn() && request.auth.uid == uid
-    && request.resource.data.uid == uid
-    && request.resource.data.status == 'pending'
-    && request.resource.data.keys().hasOnly(['uid','name','email','phone','city','experience','bio','species','modes','status','createdAt','updatedAt']);
-   allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
-    && request.resource.data.uid == uid
-    && request.resource.data.status == resource.data.status
-    && request.resource.data.keys().hasOnly(['uid','name','email','phone','city','experience','bio','species','modes','status','createdAt','updatedAt']));
-  }
-
-  // Training booking requests
-  match /trainingRequests/{id} {
-   allow create: if signedIn()
-    && request.resource.data.customerUid == request.auth.uid
-    && request.resource.data.status == 'pending'
-    && request.resource.data.trainerUid == ''
-    && request.resource.data.pet.size() <= 60
-    && request.resource.data.notes.size() <= 600
-    && request.resource.data.keys().hasOnly(['id','customerUid','email','pet','species','programId','programName','price','date','time','mode','notes','status','trainerUid','trainerName','trainerPhone','createdAt','updatedAt']);
-
-   allow read: if signedIn() && (
-    resource.data.customerUid == request.auth.uid
-    || isAdmin()
-    || (isTrainer() && (resource.data.status == 'pending' || resource.data.trainerUid == request.auth.uid)));
-
-   allow update: if signedIn() && (
-    // the customer cancels their own request
-    (resource.data.customerUid == request.auth.uid
-     && resource.data.status in ['pending','confirmed']
-     && request.resource.data.status == 'cancelled'
-     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt']))
-    // an approved trainer accepts a pending request
-    || (isTrainer() && resource.data.status == 'pending'
-     && request.resource.data.status == 'confirmed'
-     && request.resource.data.trainerUid == request.auth.uid
-     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','trainerUid','trainerName','trainerPhone','updatedAt']))
-    // the trainer who accepted it completes it or hands it back
-    || (isTrainer() && resource.data.trainerUid == request.auth.uid && resource.data.status == 'confirmed'
-     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','trainerUid','trainerName','trainerPhone','updatedAt'])
-     && (request.resource.data.status == 'completed'
-      || (request.resource.data.status == 'pending' && request.resource.data.trainerUid == ''))));
-  }
- }
 }

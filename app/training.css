@@ -185,6 +185,8 @@
 .training-req-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none;font-size:13px;font-weight:600;color:var(--t-ink2)}
 .training-req-meta li{display:inline-flex;align-items:center;gap:7px}
 .training-req-meta svg{color:var(--t-orange)}
+.training-req-meta .training-verified{color:#2f6b1f;font-weight:800}
+.training-req-meta .training-verified svg{color:#2f8a1f}
 .training-req-foot{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
 .training-req-foot b{font-size:19px;font-weight:800}
 .training-req-foot small{font-size:11px;color:var(--t-ink2)}
