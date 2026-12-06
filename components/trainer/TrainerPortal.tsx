@@ -4,7 +4,7 @@ import {useEffect,useRef,useState,type FormEvent,type ReactNode} from 'react';
 import {onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,type User} from 'firebase/auth';
 import {ArrowLeft,ArrowRight,BadgeCheck,CalendarDays,Check,CheckCircle2,Clock3,Hourglass,LogOut,Mail,MapPin,PawPrint,RefreshCw,ShieldAlert,Users} from 'lucide-react';
 import {auth} from '@/lib/firebase';
-import {PawTrail,TrainerDog} from './TrainerDog';
+import {PawTrail,TrainerGarden} from './TrainerDog';
 import {authErrorMessage} from '@/lib/auth-errors';
 import {acceptRequest,compressImage,completeRequest,createTrainer,dateText,emptyDraft,firestoreMessage,getTrainer,releaseRequest,startsAt,trainerModes,trainerSpecies,updateTrainer,validateAbout,validateProfile,validateVerification,watchOpenRequests,watchTrainerRequests,type DocImages,type ProfileDraft,type RemoteRequest,type TrainerProfile} from '@/lib/trainer';
 
@@ -100,7 +100,7 @@ function Split({title,intro,children}:{title:string;intro:string;children:ReactN
   return <div className="tr-split">
     <aside className="tr-side"><span className="tr-kicker">FOR PET TRAINERS</span><h1>{title}</h1><p>{intro}</p>
       <ul className="tr-perks">{perks.map(perk=><li key={perk}><CheckCircle2 size={18}/>{perk}</li>)}</ul>
-      <p className="tr-side-note"><Users size={16}/> Every trainer is reviewed by the PetMeta team.</p><TrainerDog/></aside>
+      <p className="tr-side-note"><Users size={16}/> Every trainer is reviewed by the PetMeta team.</p><TrainerGarden/></aside>
     <div>{children}</div>
   </div>;
 }
