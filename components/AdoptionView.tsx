@@ -1,6 +1,6 @@
 'use client';
 
-import {useMemo,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import Link from 'next/link';
 import {ArrowLeft,ArrowRight,ClipboardCheck,Heart,Home,MessagesSquare,PawPrint,Plus,ShoppingBag} from 'lucide-react';
 import type {ProductDetailItem} from './ProductDetails';
@@ -34,12 +34,16 @@ const BREEDS=[
 export const cleanName=(name:string)=>name.replace(/^meet\s+/i,'');
 export const badge=(i:Item)=>i.published?'Seller listing':i.local?'Your draft':'Example profile';
 
-/** Shows the whole photo whatever its shape: a blurred copy fills the frame, the sharp copy sits on top uncropped. */
+/** Fills the frame. Wide and square photos are cropped to the subject; tall photos are shown whole over a blurred copy. */
 export function PetPhoto({src,alt}:{src?:string;alt:string}){
+  const img=useRef<HTMLImageElement>(null);
+  const [tall,setTall]=useState(false);
+  const check=(el:HTMLImageElement|null)=>{if(el&&el.naturalWidth&&el.naturalHeight)setTall(el.naturalWidth/el.naturalHeight<0.8);};
+  useEffect(()=>{check(img.current);},[src]);
   if(!src)return <span className="ad-photo-empty"><PawPrint size={44} aria-hidden="true"/></span>;
   return <>
-    <img className="ad-photo-bg" src={src} alt="" aria-hidden="true" loading="lazy"/>
-    <img className="ad-photo-fg" src={src} alt={alt} loading="lazy"/>
+    {tall&&<img className="ad-photo-bg" src={src} alt="" aria-hidden="true" loading="lazy"/>}
+    <img ref={img} className={`ad-photo-fg${tall?' is-tall':''}`} src={src} alt={alt} loading="lazy" onLoad={e=>check(e.currentTarget)}/>
   </>;
 }
 
@@ -51,7 +55,6 @@ export default function AdoptionView({items,saved,loading,cartCount,onOpen,onTog
   const showChips=chips.length>2;
   const savedCount=items.filter(i=>saved.includes(i.id)).length;
   const shown=items.filter(i=>(species==='All'||i.species===species)&&(!savedOnly||saved.includes(i.id)));
-  const onlyExamples=items.length>0&&items.every(i=>!i.published&&!i.local);
   const clear=()=>{setSpecies('All');setSavedOnly(false);};
 
   return <div className="ad">
@@ -75,7 +78,6 @@ export default function AdoptionView({items,saved,loading,cartCount,onOpen,onTog
       <button type="button" className={`ad-saved${savedOnly?' is-on':''}`} aria-pressed={savedOnly} onClick={()=>setSavedOnly(v=>!v)}><Heart size={16} fill={savedOnly?'currentColor':'none'} aria-hidden="true"/> Saved <b>{savedCount}</b></button>
     </div>
 
-    {onlyExamples&&<p className="ad-note" role="note"><PawPrint size={16} aria-hidden="true"/> These are example profiles. Real pets appear here once caregivers publish their listings.</p>}
     {loading&&<p className="ad-loading" role="status">Checking for new listings…</p>}
 
     {shown.length>0||!savedOnly&&species==='All'?<ul className="ad-grid" aria-label="Pets for adoption">

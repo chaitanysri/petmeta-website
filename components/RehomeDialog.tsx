@@ -32,13 +32,13 @@ export default function RehomeDialog({photo,message,onUpload,onClearPhoto,onSubm
     onCancel={e=>{e.preventDefault();onClose();}}
     onClick={e=>{if(e.target===dialog.current)onClose();}}>
     <form className="rh-card" onSubmit={onSubmit}>
-      <header className="rh-head">
+      <div className="rh-head">
         <div>
           <h2 id="rh-title">Rehome a pet</h2>
           <p>Tell adopters about them. It takes about two minutes.</p>
         </div>
         <button type="button" className="rh-close" aria-label="Close" onClick={onClose}><X size={20} aria-hidden="true"/></button>
-      </header>
+      </div>
 
       <div className="rh-body">
         <div className="rh-photo-wrap">
@@ -72,17 +72,17 @@ export default function RehomeDialog({photo,message,onUpload,onClearPhoto,onSubm
             <label>Breed<input name="breed" required maxLength={80} autoComplete="off" placeholder="e.g. Indian pariah"/></label>
             <label>Age<input name="age" required maxLength={30} autoComplete="off" placeholder="e.g. 1 year"/></label>
             <label>City<input name="city" required maxLength={80} autoComplete="address-level2"/></label>
-            <label>Contact email<input name="contact" type="email" required autoComplete="email" placeholder="adopters will email you here"/></label>
-            {kind==='Sale'&&<label className="rh-wide">Price (₹)<input name="price" type="number" min="0" max="1000000" defaultValue="0" required inputMode="numeric"/></label>}
+            {kind==='Sale'&&<label>Price (₹)<input name="price" type="number" min="0" max="1000000" defaultValue="0" required inputMode="numeric"/></label>}
+            <label className={kind==='Sale'?'rh-wide':''}>Contact email<input name="contact" type="email" required autoComplete="email" placeholder="adopters will email you here"/></label>
             <label className="rh-wide">About your pet
-              <textarea name="description" required minLength={15} maxLength={1500} rows={4} value={about} onChange={e=>setAbout(e.target.value)} placeholder="Personality, habits, health, why you’re rehoming…"/>
+              <textarea name="description" required minLength={15} maxLength={1500} rows={3} value={about} onChange={e=>setAbout(e.target.value)} placeholder="Personality, habits, health, why you’re rehoming…"/>
               <small>{about.length<15?`${15-about.length} more characters needed`:`${about.length}/1500`}</small>
             </label>
           </div>
         </div>
       </div>
 
-      <footer className="rh-foot">
+      <div className="rh-foot">
         {message&&<p className="rh-message" role="alert">{message}</p>}
         <label className="rh-consent"><input type="checkbox" required/><span>I own this pet or am allowed to rehome them, and the details are accurate.</span></label>
         <div className="rh-actions">
@@ -90,7 +90,7 @@ export default function RehomeDialog({photo,message,onUpload,onClearPhoto,onSubm
           <button type="submit" className="rh-save"><Check size={17} aria-hidden="true"/> Save listing draft</button>
         </div>
         <p className="rh-fine">Saved on this device first. You can publish it from the pet’s page once you’re signed in.</p>
-      </footer>
+      </div>
     </form>
   </dialog>;
 }
