@@ -1,7 +1,8 @@
 'use client';
 import '../../app/trainer.css';
 import {useEffect,useRef,useState,type FormEvent,type ReactNode} from 'react';
-import {onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,type User} from 'firebase/auth';
+import {useRouter} from 'next/navigation';
+import {onAuthStateChanged,signOut,type User} from 'firebase/auth';
 import {ArrowLeft,ArrowRight,BadgeCheck,CalendarDays,Check,CheckCircle2,Clock3,Hourglass,LogOut,Mail,MapPin,PawPrint,RefreshCw,ShieldAlert,Users} from 'lucide-react';
 import {auth} from '@/lib/firebase';
 import {Butterflies,Meadow,TrainerGarden} from './TrainerDog';
@@ -105,40 +106,6 @@ function Split({title,intro,children}:{title:string;intro:string;children:ReactN
   </div>;
 }
 
-function AuthCard({onBusy,onDone}:{onBusy:(b:boolean)=>void;onDone:()=>void}){
-  const [tab,setTab]=useState<'signin'|'register'>('signin');
-  const [email,setEmail]=useState('');const [password,setPassword]=useState('');
-  const [error,setError]=useState('');const [info,setInfo]=useState('');const [busy,setBusy]=useState(false);
-  async function signin(e:FormEvent){
-    e.preventDefault();setError('');setInfo('');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())){setError('Enter a valid email address.');return;}
-    setBusy(true);
-    try{await signInWithEmailAndPassword(auth,email.trim(),password);}catch(reason){setError(authErrorMessage(reason));}
-    setBusy(false);
-  }
-  async function reset(){
-    setError('');setInfo('');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())){setError('Enter your email above first.');return;}
-    try{await sendPasswordResetEmail(auth,email.trim());setInfo('Password reset email sent. Check your inbox.');}catch(reason){setError(authErrorMessage(reason));}
-  }
-  async function register(v:WizardValues){
-    onBusy(true);
-    try{const cred=await createUserWithEmailAndPassword(auth,v.email,v.password);await createTrainer(cred.user.uid,v.email,v.draft,v.images);onBusy(false);onDone();}
-    catch(reason){onBusy(false);throw reason;}
-  }
-  return <Split title={tab==='signin'?'Welcome back, trainer':'Grow your training practice'} intro={tab==='signin'?'Sign in to see new training requests and manage your sessions.':'Join PetMeta to meet pet parents who need a trainer like you.'}>
-    <section className="tr-card tr-auth" aria-label="Trainer account">
-      <div className="tr-tabs" role="tablist"><button type="button" role="tab" aria-selected={tab==='signin'} onClick={()=>{setTab('signin');setError('');}}>Sign in</button><button type="button" role="tab" aria-selected={tab==='register'} onClick={()=>{setTab('register');setError('');}}>Register</button></div>
-      {tab==='signin'?<form onSubmit={signin} noValidate>
-        <div className="tr-fields"><label className="tr-wide">Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email"/></label><label className="tr-wide">Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password"/></label></div>
-        {error&&<p className="tr-error" role="alert">{error}</p>}{info&&<p className="tr-info" role="status">{info}</p>}
-        <button type="submit" className="tr-cta" disabled={busy}>{busy?'Please wait…':'Sign in'} {!busy&&<ArrowRight size={17}/>}</button>
-        <button type="button" className="tr-textbtn" onClick={()=>void reset()}>Forgot password?</button>
-      </form>:<Wizard withAccount submitLabel="Create trainer account" onSubmit={register}/>}
-    </section>
-  </Split>;
-}
-
 function ProfileForm({title,intro,initial,submitLabel,existing=[],requireDocs,onSubmit}:{title:string;intro:string;initial:ProfileDraft;submitLabel:string;existing?:string[];requireDocs:boolean;onSubmit:(d:ProfileDraft,docs:DocImages)=>Promise<void>}){
   const [draft,setDraft]=useState(initial);const [docs,setDocs]=useState<DocFiles>({});const [error,setError]=useState('');const [busy,setBusy]=useState(false);const [done,setDone]=useState(false);
   async function submit(e:FormEvent){
@@ -197,7 +164,10 @@ export default function TrainerPortal(){
   const [profile,setProfile]=useState<TrainerProfile|null|undefined>(undefined);
   const [loadError,setLoadError]=useState('');const [reload,setReload]=useState(0);
   const registering=useRef(false);
+  const router=useRouter();
   useEffect(()=>onAuthStateChanged(auth,u=>{setUser(u);setReady(true);if(!u){setProfile(undefined);setLoadError('');}}),[]);
+  // Trainers sign in on the main login page (Trainer tab), also after signing out here.
+  useEffect(()=>{if(ready&&!user)router.replace('/login?role=trainer');},[ready,user,router]);
   useEffect(()=>{
     if(!user)return;let live=true;setLoadError('');
     getTrainer(user.uid).then(p=>{if(live&&!(p===null&&registering.current))setProfile(p);}).catch(e=>{if(live)setLoadError(firestoreMessage(e));});
@@ -205,7 +175,7 @@ export default function TrainerPortal(){
   },[user,reload]);
   let body:ReactNode;
   if(!ready) body=<p className="tr-loading">Loading…</p>;
-  else if(!user) body=<AuthCard onBusy={b=>{registering.current=b;}} onDone={()=>setReload(n=>n+1)}/>;
+  else if(!user) body=<p className="tr-loading">Taking you to the login page…</p>;
   else if(loadError) body=<Message icon={<ShieldAlert size={34}/>} title="We couldn’t open your trainer account"><p>{loadError}</p><button type="button" className="tr-cta" onClick={()=>setReload(n=>n+1)}><RefreshCw size={16}/> Try again</button></Message>;
   else if(profile===undefined) body=<p className="tr-loading">Loading your account…</p>;
   else if(profile===null) body=<Split title="Almost there" intro={`You’re signed in as ${user.email}. Add your training details to apply as a trainer.`}><section className="tr-card tr-auth" aria-label="Create trainer profile"><Wizard withAccount={false} submitLabel="Apply as a trainer" onSubmit={async v=>{setProfile(await createTrainer(user.uid,user.email||'',v.draft,v.images));}}/></section></Split>;

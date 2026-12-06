@@ -179,3 +179,10 @@ main.auth-center{padding:10px 0 28px;margin:0 auto;width:min(450px,calc(100% - 3
 
 .reactive-auth-card .social-note{margin:18px 0 0;font-size:12px;line-height:1.6;text-align:center;color:#d9d9ca}
 .reactive-auth-card .social-note a{color:#ffdc2a;text-decoration:underline}
+
+/* Pet parent / Trainer switch on the login and register cards */
+.reactive-auth-card .auth-role{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.reactive-auth-card .auth-role button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid #4c4a24;background:transparent;color:#d9d6b4;font-size:12px;font-weight:700;cursor:pointer}
+.reactive-auth-card .auth-role button.active{background:#ffdf42;border-color:#ffdf42;color:#1f2117}
+.reactive-auth-card .auth-role button:disabled{opacity:.6;cursor:default}
+.reactive-auth-card .auth-role button:focus-visible{outline:2px solid #ffdf42;outline-offset:2px}
