@@ -5,7 +5,7 @@ const {illustration} = require('./pet-illustration.cjs');
 
 const entities = [
   ['hospitals','hospital',2],['food','bowl',0],['accessories','collar',4],['grooming','brush',1],
-  ['adoption','heart',1],['training','paw',3],['acquire','house',2],['more','more',3],
+  ['adoption','heart',1],['training','paw',3],['more','more',3],
 ];
 
 async function main() {

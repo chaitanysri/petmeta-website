@@ -3,7 +3,7 @@ import catalogue from './home-discovery.json';
 export type TrainingProgram = typeof catalogue.training[number];
 export type TrainingMode = 'Home training' | 'Training centre' | 'Online guidance';
 export const trainingModes:TrainingMode[] = ['Home training','Training centre','Online guidance'];
-export const trainingProducts = catalogue.training.map(program=>({...program,category:'training',icon:'🎓',description:`${program.weeks}-week ${program.species.toLowerCase()} program · Sample service · Scheduling requires trainer confirmation`}));
+export const trainingProducts = catalogue.training.map(program=>({...program,category:'training',icon:'🎓',description:`${program.weeks}-week ${program.species.toLowerCase()} training program`}));
 export type TrainingRequest = {id:string;createdAt:string;programId:string;programName:string;species:string;price:number;pet:string;email:string;date:string;time:string;mode:TrainingMode;notes:string;status:'Draft — awaiting trainer confirmation'};
 type RequestInput = Pick<TrainingRequest,'pet'|'email'|'date'|'time'|'mode'|'notes'>;
 

@@ -10,7 +10,7 @@ const {illustration} = require('./pet-illustration.cjs');
 
 const entities = [
   ['hospitals','hospital'],['food','bowl'],['accessories','collar'],['grooming','brush'],
-  ['adoption','heart'],['training','paw'],['acquire','house'],['more','more'],
+  ['adoption','heart'],['training','paw'],['more','more'],
 ];
 
 // Crop the 160x160 canvas to the artwork (drawn in roughly x 36-124, y 44-130).
