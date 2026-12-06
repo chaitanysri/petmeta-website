@@ -2,63 +2,117 @@
 import '../../app/trainer.css';
 import {useEffect,useRef,useState,type FormEvent,type ReactNode} from 'react';
 import {onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,type User} from 'firebase/auth';
-import {ArrowRight,BadgeCheck,CalendarDays,CheckCircle2,Clock3,Hourglass,LogOut,Mail,MapPin,PawPrint,RefreshCw,ShieldAlert} from 'lucide-react';
+import {ArrowLeft,ArrowRight,BadgeCheck,CalendarDays,Check,CheckCircle2,Clock3,Hourglass,LogOut,Mail,MapPin,PawPrint,RefreshCw,ShieldAlert,Users} from 'lucide-react';
 import {auth} from '@/lib/firebase';
 import {authErrorMessage} from '@/lib/auth-errors';
-import {acceptRequest,compressImage,completeRequest,createTrainer,dateText,emptyDraft,firestoreMessage,getTrainer,releaseRequest,startsAt,trainerModes,trainerSpecies,updateTrainer,validateProfile,watchOpenRequests,watchTrainerRequests,type DocImages,type ProfileDraft,type RemoteRequest,type TrainerProfile} from '@/lib/trainer';
+import {acceptRequest,compressImage,completeRequest,createTrainer,dateText,emptyDraft,firestoreMessage,getTrainer,releaseRequest,startsAt,trainerModes,trainerSpecies,updateTrainer,validateAbout,validateProfile,validateVerification,watchOpenRequests,watchTrainerRequests,type DocImages,type ProfileDraft,type RemoteRequest,type TrainerProfile} from '@/lib/trainer';
 
 const draftOf=(p:TrainerProfile):ProfileDraft=>({name:p.name,phone:p.phone,city:p.city,experience:p.experience,bio:p.bio,certification:p.certification||'',profileLink:p.profileLink||'',species:p.species,modes:p.modes});
 type DocFiles={certificate?:File;idProof?:File};
 async function toImages(files:DocFiles):Promise<DocImages>{const out:DocImages={};if(files.certificate)out.certificate=await compressImage(files.certificate);if(files.idProof)out.idProof=await compressImage(files.idProof);return out;}
 const toggle=(list:string[],value:string)=>list.includes(value)?list.filter(v=>v!==value):[...list,value];
 
-function Shell({user,children}:{user:User|null;children:ReactNode}){
-  return <div className="tr-app">
-    <header className="tr-top"><div className="tr-brand"><img src="/branding/petmeta-logo-clean.png?v=5e19900cd6fb" alt="PetMeta" width="120" height="48"/><span>Trainer portal</span></div>
+function Shell({user,narrow,children}:{user:User|null;narrow:boolean;children:ReactNode}){
+  return <div className={`tr-app${narrow?' is-narrow':''}`}>
+    <header className="tr-top"><div className="tr-brand"><img src="/branding/petmeta-logo-clean.png?v=5e19900cd6fb" alt="PetMeta" width="150" height="60"/><span>Trainer portal</span></div>
       <div className="tr-top-actions"><a className="tr-link" href="/home">Back to PetMeta</a>{user&&<button type="button" className="tr-ghost" onClick={()=>void signOut(auth)}><LogOut size={16}/> Sign out</button>}</div></header>
     <main className="tr-main">{children}</main>
   </div>;
 }
 
-function Fields({draft,onChange,docs,onDocs,existing=[]}:{draft:ProfileDraft;onChange:(d:ProfileDraft)=>void;docs:DocFiles;onDocs:(d:DocFiles)=>void;existing?:string[]}){
+function AboutFields({draft,onChange}:{draft:ProfileDraft;onChange:(d:ProfileDraft)=>void}){
+  const set=(k:keyof ProfileDraft)=>(e:{target:{value:string}})=>onChange({...draft,[k]:e.target.value});
+  return <div className="tr-fields">
+    <label>Full name<input value={draft.name} onChange={set('name')} autoComplete="name" maxLength={80}/></label>
+    <label>Phone<input value={draft.phone} onChange={set('phone')} autoComplete="tel" inputMode="tel" maxLength={20}/></label>
+    <label>City<input value={draft.city} onChange={set('city')} maxLength={80}/></label>
+    <label>Years of experience<input value={draft.experience} onChange={set('experience')} inputMode="numeric" maxLength={2}/></label>
+    <fieldset className="tr-wide"><legend>Pets you train</legend><div className="tr-chips">{trainerSpecies.map(s=><button type="button" key={s} aria-pressed={draft.species.includes(s)} onClick={()=>onChange({...draft,species:toggle(draft.species,s)})}>{s}</button>)}</div></fieldset>
+    <fieldset className="tr-wide"><legend>Training types you offer</legend><div className="tr-chips">{trainerModes.map(m=><button type="button" key={m} aria-pressed={draft.modes.includes(m)} onClick={()=>onChange({...draft,modes:toggle(draft.modes,m)})}>{m}</button>)}</div></fieldset>
+  </div>;
+}
+
+function VerifyFields({draft,onChange,docs,onDocs,existing=[]}:{draft:ProfileDraft;onChange:(d:ProfileDraft)=>void;docs:DocFiles;onDocs:(d:DocFiles)=>void;existing?:string[]}){
   const set=(k:keyof ProfileDraft)=>(e:{target:{value:string}})=>onChange({...draft,[k]:e.target.value});
   const pick=(k:keyof DocFiles)=>(e:{target:{files:FileList|null}})=>onDocs({...docs,[k]:e.target.files?.[0]});
   return <div className="tr-fields">
-    <label>Full name<input value={draft.name} onChange={set('name')} autoComplete="name" maxLength={80} required/></label>
-    <label>Phone<input value={draft.phone} onChange={set('phone')} autoComplete="tel" inputMode="tel" maxLength={20} required/></label>
-    <label>City<input value={draft.city} onChange={set('city')} maxLength={80} required/></label>
-    <label>Years of experience<input value={draft.experience} onChange={set('experience')} inputMode="numeric" maxLength={2} required/></label>
-    <fieldset className="tr-wide"><legend>Pets you train</legend><div className="tr-chips">{trainerSpecies.map(s=><button type="button" key={s} aria-pressed={draft.species.includes(s)} onClick={()=>onChange({...draft,species:toggle(draft.species,s)})}>{s}</button>)}</div></fieldset>
-    <fieldset className="tr-wide"><legend>Training types you offer</legend><div className="tr-chips">{trainerModes.map(m=><button type="button" key={m} aria-pressed={draft.modes.includes(m)} onClick={()=>onChange({...draft,modes:toggle(draft.modes,m)})}>{m}</button>)}</div></fieldset>
-    <div className="tr-wide tr-verify"><b><BadgeCheck size={18}/> Verification</b><p>We check every trainer before they can receive requests. Customers see a “Verified trainer” badge once you’re approved.</p></div>
-    <label className="tr-wide">Certification or qualification<input value={draft.certification} onChange={set('certification')} maxLength={120} placeholder="e.g. Certified Dog Trainer, KCI / IAABC. Write “None” if you have no formal certificate." required/></label>
-    <label className="tr-wide">Website or social profile <small>(optional)</small><input value={draft.profileLink} onChange={set('profileLink')} inputMode="url" maxLength={200} placeholder="https://instagram.com/yourpage"/></label>
+    <div className="tr-wide tr-verify"><b><BadgeCheck size={18}/> Why we ask</b><p>We check every trainer before they can receive requests. Customers see a “Verified trainer” badge once you’re approved.</p></div>
+    <label className="tr-wide">Certification or qualification<input value={draft.certification} onChange={set('certification')} maxLength={120} placeholder="e.g. Certified Dog Trainer (KCI)"/><small>Write “None” if you have no formal certificate.</small></label>
     <label>Certificate photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={pick('certificate')}/><small>{docs.certificate?docs.certificate.name:existing.includes('certificate')?'Uploaded ✓ Choose a file to replace it.':'JPG, PNG or WebP'}</small></label>
-    <label>ID proof photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={pick('idProof')}/><small>{docs.idProof?docs.idProof.name:existing.includes('idProof')?'Uploaded ✓ Choose a file to replace it.':'Government ID, shown only to the PetMeta team'}</small></label>
+    <label>ID proof photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={pick('idProof')}/><small>{docs.idProof?docs.idProof.name:existing.includes('idProof')?'Uploaded ✓ Choose a file to replace it.':'Seen only by the PetMeta team'}</small></label>
     <p className="tr-wide tr-hint">Upload at least one document. Only the PetMeta team can see your documents.</p>
-    <label className="tr-wide">About you <small>(optional)</small><textarea value={draft.bio} onChange={set('bio')} rows={3} maxLength={600} placeholder="Your approach, qualifications and the pets you enjoy working with."/></label>
+    <label className="tr-wide">Website or social profile <small>(optional)</small><input value={draft.profileLink} onChange={set('profileLink')} inputMode="url" maxLength={200} placeholder="https://instagram.com/yourpage"/></label>
+    <label className="tr-wide">About you <small>(optional)</small><textarea value={draft.bio} onChange={set('bio')} rows={2} maxLength={600} placeholder="Your approach, qualifications and the pets you enjoy working with."/></label>
+  </div>;
+}
+
+/** All fields on one page, used when a trainer edits their profile. */
+function Fields(props:{draft:ProfileDraft;onChange:(d:ProfileDraft)=>void;docs:DocFiles;onDocs:(d:DocFiles)=>void;existing?:string[]}){
+  return <><AboutFields draft={props.draft} onChange={props.onChange}/><VerifyFields {...props}/></>;
+}
+
+function Stepper({labels,current}:{labels:string[];current:number}){
+  return <ol className="tr-steps" aria-label="Progress">{labels.map((label,i)=><li key={label} className={i<current?'is-done':i===current?'is-now':''} aria-current={i===current?'step':undefined}><span>{i<current?<Check size={14}/>:i+1}</span>{label}</li>)}</ol>;
+}
+
+type WizardValues={email:string;password:string;draft:ProfileDraft;images:DocImages};
+function Wizard({withAccount,submitLabel,onSubmit}:{withAccount:boolean;submitLabel:string;onSubmit:(v:WizardValues)=>Promise<void>}){
+  const labels=[...(withAccount?['Account']:[]),'About you','Verification'];
+  const [step,setStep]=useState(0);
+  const [email,setEmail]=useState('');const [password,setPassword]=useState('');
+  const [draft,setDraft]=useState<ProfileDraft>(emptyDraft);const [docs,setDocs]=useState<DocFiles>({});
+  const [error,setError]=useState('');const [busy,setBusy]=useState(false);
+  const key=labels[step];const last=step===labels.length-1;
+  function check():string|null{
+    if(key==='Account'){
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return 'Enter a valid email address.';
+      if(password.length<8) return 'Choose a password with at least 8 characters.';
+      return null;
+    }
+    if(key==='About you') return validateAbout(draft);
+    return validateVerification(draft)||(!docs.certificate&&!docs.idProof?'Upload a photo of your certificate or ID proof so we can verify you.':null);
+  }
+  async function submit(e:FormEvent){
+    e.preventDefault();setError('');
+    const problem=check();if(problem){setError(problem);return;}
+    if(!last){setStep(step+1);return;}
+    setBusy(true);
+    try{await onSubmit({email:email.trim(),password,draft,images:await toImages(docs)});}
+    catch(reason){const code=(reason as {code?:string})?.code;setError(code?.startsWith('auth/')?authErrorMessage(reason):code?firestoreMessage(reason):reason instanceof Error?reason.message:'Something went wrong. Please try again.');}
+    setBusy(false);
+  }
+  return <form onSubmit={submit} noValidate className="tr-wizard">
+    <Stepper labels={labels} current={step}/>
+    {key==='Account'&&<div className="tr-fields"><label className="tr-wide">Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email"/></label><label className="tr-wide">Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password"/><small>At least 8 characters.</small></label></div>}
+    {key==='About you'&&<AboutFields draft={draft} onChange={setDraft}/>}
+    {key==='Verification'&&<VerifyFields draft={draft} onChange={setDraft} docs={docs} onDocs={setDocs}/>}
+    {error&&<p className="tr-error" role="alert">{error}</p>}
+    <div className="tr-wizard-actions">
+      {step>0&&<button type="button" className="tr-ghost" onClick={()=>{setError('');setStep(step-1);}}><ArrowLeft size={16}/> Back</button>}
+      <button type="submit" className="tr-cta" disabled={busy}>{busy?'Please wait…':last?submitLabel:'Continue'} {!busy&&<ArrowRight size={17}/>}</button>
+    </div>
+  </form>;
+}
+
+function Split({title,intro,children}:{title:string;intro:string;children:ReactNode}){
+  const perks=['Requests from pet parents for the pets you train','A “Verified trainer” badge that builds trust','You choose which sessions to accept','Manage every session from one dashboard'];
+  return <div className="tr-split">
+    <aside className="tr-side"><span className="tr-kicker">FOR PET TRAINERS</span><h1>{title}</h1><p>{intro}</p>
+      <ul className="tr-perks">{perks.map(perk=><li key={perk}><CheckCircle2 size={18}/>{perk}</li>)}</ul>
+      <p className="tr-side-note"><Users size={16}/> Every trainer is reviewed by the PetMeta team.</p></aside>
+    <div>{children}</div>
   </div>;
 }
 
 function AuthCard({onBusy,onDone}:{onBusy:(b:boolean)=>void;onDone:()=>void}){
   const [tab,setTab]=useState<'signin'|'register'>('signin');
   const [email,setEmail]=useState('');const [password,setPassword]=useState('');
-  const [draft,setDraft]=useState<ProfileDraft>(emptyDraft);const [docs,setDocs]=useState<DocFiles>({});
   const [error,setError]=useState('');const [info,setInfo]=useState('');const [busy,setBusy]=useState(false);
-  async function submit(e:FormEvent){
+  async function signin(e:FormEvent){
     e.preventDefault();setError('');setInfo('');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())){setError('Enter a valid email address.');return;}
-    if(tab==='signin'){
-      setBusy(true);
-      try{await signInWithEmailAndPassword(auth,email.trim(),password);}catch(reason){setError(authErrorMessage(reason));}
-      setBusy(false);return;
-    }
-    if(password.length<8){setError('Choose a password with at least 8 characters.');return;}
-    const problem=validateProfile(draft);if(problem){setError(problem);return;}
-    if(!docs.certificate&&!docs.idProof){setError('Upload a photo of your certificate or ID proof so we can verify you.');return;}
-    setBusy(true);onBusy(true);
-    try{const images=await toImages(docs);const cred=await createUserWithEmailAndPassword(auth,email.trim(),password);await createTrainer(cred.user.uid,email,draft,images);onBusy(false);onDone();}
-    catch(reason){onBusy(false);const code=(reason as {code?:string})?.code;setError(code?.startsWith('auth/')?authErrorMessage(reason):code?firestoreMessage(reason):reason instanceof Error?reason.message:'Something went wrong. Please try again.');}
+    setBusy(true);
+    try{await signInWithEmailAndPassword(auth,email.trim(),password);}catch(reason){setError(authErrorMessage(reason));}
     setBusy(false);
   }
   async function reset(){
@@ -66,22 +120,22 @@ function AuthCard({onBusy,onDone}:{onBusy:(b:boolean)=>void;onDone:()=>void}){
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())){setError('Enter your email above first.');return;}
     try{await sendPasswordResetEmail(auth,email.trim());setInfo('Password reset email sent. Check your inbox.');}catch(reason){setError(authErrorMessage(reason));}
   }
-  return <section className="tr-card tr-auth" aria-labelledby="tr-auth-title">
-    <span className="tr-kicker">FOR PET TRAINERS</span>
-    <h1 id="tr-auth-title">{tab==='signin'?'Trainer sign in':'Join as a trainer'}</h1>
-    <p>{tab==='signin'?'Sign in to see new training requests and manage your sessions.':'Tell us about your training. Our team reviews every trainer before requests are shared.'}</p>
-    <div className="tr-tabs" role="tablist"><button type="button" role="tab" aria-selected={tab==='signin'} onClick={()=>{setTab('signin');setError('');}}>Sign in</button><button type="button" role="tab" aria-selected={tab==='register'} onClick={()=>{setTab('register');setError('');}}>Register</button></div>
-    <form onSubmit={submit} noValidate>
-      <div className="tr-fields">
-        <label className="tr-wide">Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required/></label>
-        <label className="tr-wide">Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete={tab==='signin'?'current-password':'new-password'} required/></label>
-      </div>
-      {tab==='register'&&<Fields draft={draft} onChange={setDraft} docs={docs} onDocs={setDocs}/>}
-      {error&&<p className="tr-error" role="alert">{error}</p>}{info&&<p className="tr-info" role="status">{info}</p>}
-      <button type="submit" className="tr-cta" disabled={busy}>{busy?'Please wait…':tab==='signin'?'Sign in':'Create trainer account'} {!busy&&<ArrowRight size={17}/>}</button>
-      {tab==='signin'&&<button type="button" className="tr-textbtn" onClick={()=>void reset()}>Forgot password?</button>}
-    </form>
-  </section>;
+  async function register(v:WizardValues){
+    onBusy(true);
+    try{const cred=await createUserWithEmailAndPassword(auth,v.email,v.password);await createTrainer(cred.user.uid,v.email,v.draft,v.images);onBusy(false);onDone();}
+    catch(reason){onBusy(false);throw reason;}
+  }
+  return <Split title={tab==='signin'?'Welcome back, trainer':'Grow your training practice'} intro={tab==='signin'?'Sign in to see new training requests and manage your sessions.':'Join PetMeta to meet pet parents who need a trainer like you.'}>
+    <section className="tr-card tr-auth" aria-label="Trainer account">
+      <div className="tr-tabs" role="tablist"><button type="button" role="tab" aria-selected={tab==='signin'} onClick={()=>{setTab('signin');setError('');}}>Sign in</button><button type="button" role="tab" aria-selected={tab==='register'} onClick={()=>{setTab('register');setError('');}}>Register</button></div>
+      {tab==='signin'?<form onSubmit={signin} noValidate>
+        <div className="tr-fields"><label className="tr-wide">Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email"/></label><label className="tr-wide">Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password"/></label></div>
+        {error&&<p className="tr-error" role="alert">{error}</p>}{info&&<p className="tr-info" role="status">{info}</p>}
+        <button type="submit" className="tr-cta" disabled={busy}>{busy?'Please wait…':'Sign in'} {!busy&&<ArrowRight size={17}/>}</button>
+        <button type="button" className="tr-textbtn" onClick={()=>void reset()}>Forgot password?</button>
+      </form>:<Wizard withAccount submitLabel="Create trainer account" onSubmit={register}/>}
+    </section>
+  </Split>;
 }
 
 function ProfileForm({title,intro,initial,submitLabel,existing=[],requireDocs,onSubmit}:{title:string;intro:string;initial:ProfileDraft;submitLabel:string;existing?:string[];requireDocs:boolean;onSubmit:(d:ProfileDraft,docs:DocImages)=>Promise<void>}){
@@ -153,9 +207,10 @@ export default function TrainerPortal(){
   else if(!user) body=<AuthCard onBusy={b=>{registering.current=b;}} onDone={()=>setReload(n=>n+1)}/>;
   else if(loadError) body=<Message icon={<ShieldAlert size={34}/>} title="We couldn’t open your trainer account"><p>{loadError}</p><button type="button" className="tr-cta" onClick={()=>setReload(n=>n+1)}><RefreshCw size={16}/> Try again</button></Message>;
   else if(profile===undefined) body=<p className="tr-loading">Loading your account…</p>;
-  else if(profile===null) body=<ProfileForm title="Create your trainer profile" intro={`You’re signed in as ${user.email}. Add your training details to apply as a trainer.`} initial={emptyDraft} submitLabel="Apply as a trainer" requireDocs onSubmit={async(d,docs)=>{setProfile(await createTrainer(user.uid,user.email||'',d,docs));}}/>;
+  else if(profile===null) body=<Split title="Almost there" intro={`You’re signed in as ${user.email}. Add your training details to apply as a trainer.`}><section className="tr-card tr-auth" aria-label="Create trainer profile"><Wizard withAccount={false} submitLabel="Apply as a trainer" onSubmit={async v=>{setProfile(await createTrainer(user.uid,user.email||'',v.draft,v.images));}}/></section></Split>;
   else if(profile.status==='pending') body=<Message icon={<Hourglass size={34}/>} title="Your application is being reviewed"><p>Thanks, {profile.name.split(' ')[0]}. The PetMeta team is checking your certificate and details. Once you’re approved, you’ll get a “Verified trainer” badge and new training requests will appear here automatically.</p><p className="tr-pill">Status: Under review</p><button type="button" className="tr-ghost" onClick={()=>setReload(n=>n+1)}><RefreshCw size={16}/> Check status</button></Message>;
   else if(profile.status==='suspended') body=<Message icon={<ShieldAlert size={34}/>} title="Your trainer account is paused"><p>Please contact PetMeta support to find out more.</p></Message>;
   else body=<Dashboard profile={profile} onProfile={setProfile}/>;
-  return <Shell user={user}>{body}</Shell>;
+  const narrow=ready&&(!user||profile===null||(!!profile&&profile.status!=='approved'));
+  return <Shell user={user} narrow={narrow}>{body}</Shell>;
 }
