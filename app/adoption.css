@@ -275,3 +275,32 @@ dialog.rh.rh-narrow{width:min(620px,calc(100vw - 32px))}
   .rh-narrow .rh-grid{grid-template-columns:1fr}
   .rh-drop{max-width:260px}
 }
+
+/* ---------- Adopt request dialog (glass, two panels) ---------- */
+dialog.rh.rh-adopt{width:min(920px,calc(100vw - 32px))}
+.rh-body.rh-single{display:block}
+.rh-adopt .rh-body:not(.rh-single){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,2.6vw,28px);align-items:start}
+.ar-pet{display:flex;flex-direction:column;gap:14px;padding:14px;border-radius:26px;background:#ffffff47;border:1px solid #ffffffb8;box-shadow:inset 0 1px 0 #ffffffd9;position:sticky;top:0}
+.ar-photo{--tint:#ffe2b0;position:relative;aspect-ratio:1/1;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--tint)}
+.ar-photo.ad-dog{--tint:#ffd9a8}.ar-photo.ad-cat{--tint:#ffcdb4}.ar-photo.ad-rabbit{--tint:#d9ecc4}.ar-photo.ad-tortoise{--tint:#cfe4d6}
+.ar-pet-copy{padding:0 4px}
+.ar-kicker{font-size:12px;font-weight:700;color:#6b3a1d}
+.ar-pet-copy h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:2px 0 4px}
+.ar-sub{font-size:13px;font-weight:600;color:#6b3a1d;text-transform:capitalize}
+.ar-next{list-style:none;display:grid;gap:8px;padding:12px 4px 0!important;border-top:1px solid #ffffffa6}
+.ar-next li{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.ar-next span{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ad-ink);color:var(--ad-sun);font-size:12px;font-weight:800}
+.ar-note{font-size:12px;font-weight:700;line-height:1.45;padding:10px 12px;border-radius:14px;background:#43130a;color:#ffe9b0}
+.ar-fields{display:grid;gap:12px}
+.ar-sec{margin:0;padding:14px 16px 16px;border-radius:22px;border:1px solid #ffffffb8;background:#ffffff3d;min-width:0}
+.ar-sec legend{padding:0 8px;font-size:13px;font-weight:800;color:var(--ad-ink)}
+.ar-sec legend small{font-weight:600;color:#6b3a1d}
+.ar-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:720px){
+  .rh-adopt .rh-body:not(.rh-single){grid-template-columns:1fr}
+  .ar-pet{position:static;flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px;padding:10px}
+  .ar-photo{width:72px;flex:none;border-radius:999px 999px 14px 14px}
+  .ar-pet-copy{flex:1;min-width:0}
+  .ar-next{display:none}
+  .ar-note{width:100%}
+}
