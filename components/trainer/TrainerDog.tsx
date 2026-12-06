@@ -83,12 +83,3 @@ export function TrainerGarden(){
     <div className="tr-grass" aria-hidden="true"><Grass/></div>
   </div>;
 }
-
-/** Soft paw prints that walk across the bottom of the page. Decorative only, off when motion is reduced. */
-export function PawTrail(){
-  return <div className="tr-paws" aria-hidden="true">
-    {Array.from({length:7},(_,i)=><svg key={i} viewBox="0 0 32 32" style={{['--i' as string]:i}}>
-      <ellipse cx="16" cy="21" rx="7.5" ry="6.2"/><ellipse cx="6.5" cy="13" rx="3.1" ry="4"/><ellipse cx="13" cy="7.5" rx="3.1" ry="4.2"/><ellipse cx="19.5" cy="7.5" rx="3.1" ry="4.2"/><ellipse cx="25.5" cy="13" rx="3.1" ry="4"/>
-    </svg>)}
-  </div>;
-}

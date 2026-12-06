@@ -4,7 +4,7 @@ import {useEffect,useRef,useState,type FormEvent,type ReactNode} from 'react';
 import {onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,type User} from 'firebase/auth';
 import {ArrowLeft,ArrowRight,BadgeCheck,CalendarDays,Check,CheckCircle2,Clock3,Hourglass,LogOut,Mail,MapPin,PawPrint,RefreshCw,ShieldAlert,Users} from 'lucide-react';
 import {auth} from '@/lib/firebase';
-import {PawTrail,TrainerGarden} from './TrainerDog';
+import {TrainerGarden} from './TrainerDog';
 import {authErrorMessage} from '@/lib/auth-errors';
 import {acceptRequest,compressImage,completeRequest,createTrainer,dateText,emptyDraft,firestoreMessage,getTrainer,releaseRequest,startsAt,trainerModes,trainerSpecies,updateTrainer,validateAbout,validateProfile,validateVerification,watchOpenRequests,watchTrainerRequests,type DocImages,type ProfileDraft,type RemoteRequest,type TrainerProfile} from '@/lib/trainer';
 
@@ -17,7 +17,7 @@ function Shell({user,narrow,children}:{user:User|null;narrow:boolean;children:Re
   return <div className={`tr-app${narrow?' is-narrow':''}`}>
     <header className="tr-top"><div className="tr-brand"><img src="/branding/petmeta-logo-clean.png?v=5e19900cd6fb" alt="PetMeta" width="200" height="161"/><span>Trainer portal</span></div>
       <div className="tr-top-actions"><a className="tr-link" href="/home">Back to PetMeta</a>{user&&<button type="button" className="tr-ghost" onClick={()=>void signOut(auth)}><LogOut size={16}/> Sign out</button>}</div></header>
-    <PawTrail/><main className="tr-main">{children}</main>
+    <main className="tr-main">{children}</main>
   </div>;
 }
 
