@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect,useRef,useState,type FormEvent} from 'react';
-import {ArrowLeft,ArrowRight,CalendarDays,Check,CheckCircle2,Clock3,GraduationCap,House,Info,MapPin,MonitorPlay,PawPrint,ShoppingBag,Trash2,UserRound} from 'lucide-react';
+import {ArrowLeft,ArrowRight,CalendarDays,Check,CheckCircle2,Clock3,BadgeCheck,GraduationCap,House,Info,MapPin,MonitorPlay,PawPrint,ShoppingBag,Trash2,UserRound} from 'lucide-react';
 import {auth} from '@/lib/firebase';
 import {addTrainingToCart,buildTrainingRequest,readTrainingRequests,saveTrainingRequest,trainingModes,trainingProducts,type TrainingMode,type TrainingProgram,type TrainingRequest} from '@/lib/training';
 import {onAuthStateChanged} from 'firebase/auth';
@@ -125,7 +125,7 @@ export function TrainingRequests({onBack,onProgram}:{onBack:()=>void;onProgram:(
       <div className="training-req-main">
         <div className="training-req-top"><span className="training-req-tag">{row.species} · {row.pet}</span><span className={`training-req-status${row.status==='confirmed'&&open?' is-ok':open?'':' is-past'}`}><i/>{label}</span></div>
         <h3>{row.programName}</h3>
-        <ul className="training-req-meta"><li><CalendarDays size={16}/>{remoteDate(row.date)}</li><li><Clock3 size={16}/>{row.time}</li><li><Icon size={16}/>{row.mode}</li>{row.status==='confirmed'&&row.trainerName&&<li><UserRound size={16}/>{row.trainerName}{row.trainerPhone?` · ${row.trainerPhone}`:''}</li>}</ul>
+        <ul className="training-req-meta"><li><CalendarDays size={16}/>{remoteDate(row.date)}</li><li><Clock3 size={16}/>{row.time}</li><li><Icon size={16}/>{row.mode}</li>{row.status==='confirmed'&&row.trainerName&&<li><UserRound size={16}/>{row.trainerName}{row.trainerPhone?` · ${row.trainerPhone}`:''}</li>}{(row.status==='confirmed'||row.status==='completed')&&row.trainerName&&<li className="training-verified"><BadgeCheck size={16}/>PetMeta-verified trainer</li>}</ul>
         <div className="training-req-foot"><b>{money(row.price)}</b><small>Request #{row.id.slice(0,8).toUpperCase()}</small></div>
       </div>
       <div className="training-req-actions">

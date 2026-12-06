@@ -76,3 +76,17 @@
   .tr-list{grid-template-columns:1fr}
   .tr-top-actions .tr-link{display:none}
 }
+.tr-verify{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid var(--line);display:grid;gap:4px}
+.tr-verify b{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800}
+.tr-verify svg{color:#2f8a1f}
+.tr-verify p{font-size:12px}
+.tr-hint{font-size:12px;font-weight:600}
+.tr-fields input[type=file]{padding:10px 12px;min-height:0;font-size:12px}
+.tr-verified{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 12px;border-radius:999px;background:#f1f8e8;border:1px solid #7fbf5a;font-size:12px;font-weight:800;color:#2f6b1f}
+.tr-cert{font-size:13px}
+.tr-cert a{color:var(--accent);word-break:break-all}
+.tr-warn{padding:8px 12px;border-radius:12px;background:#fff0ec;border:1px solid #f2b7a6;font-size:12px;font-weight:700;color:#a32a0b!important}
+.tr-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tr-docs figure{margin:0;display:grid;gap:4px}
+.tr-docs img{width:100%;max-height:340px;object-fit:contain;border-radius:12px;border:2px solid var(--line);background:#fff}
+.tr-docs figcaption{font-size:11px;font-weight:700;color:var(--ink2)}
