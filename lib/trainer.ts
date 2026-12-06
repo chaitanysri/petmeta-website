@@ -20,19 +20,23 @@ export function firestoreMessage(error:unknown):string{
   return 'Something went wrong. Please try again.';
 }
 
-export function validateProfile(d:ProfileDraft):string|null{
+export function validateAbout(d:ProfileDraft):string|null{
   if(d.name.trim().length<2||d.name.length>80) return 'Enter your full name.';
   if(!/^[0-9+()\-\s]{7,20}$/.test(d.phone.trim())) return 'Enter a valid phone number.';
   if(d.city.trim().length<2||d.city.length>80) return 'Enter the city you work in.';
   const years=Number(d.experience);
   if(!d.experience.trim()||!Number.isFinite(years)||years<0||years>60) return 'Enter your years of experience (0–60).';
-  if(d.certification.trim().length<2||d.certification.length>120) return 'Enter your certification or qualification. Write “None” if you don’t have a formal one.';
-  if(d.profileLink.trim()&&(!/^https?:\/\/[^\s]+$/i.test(d.profileLink.trim())||d.profileLink.length>200)) return 'Enter a full website or social link starting with https://';
   if(!d.species.length) return 'Choose at least one kind of pet you train.';
   if(!d.modes.length) return 'Choose at least one training type you offer.';
+  return null;
+}
+export function validateVerification(d:ProfileDraft):string|null{
+  if(d.certification.trim().length<2||d.certification.length>120) return 'Enter your certification or qualification. Write “None” if you don’t have a formal one.';
+  if(d.profileLink.trim()&&(!/^https?:\/\/[^\s]+$/i.test(d.profileLink.trim())||d.profileLink.length>200)) return 'Enter a full website or social link starting with https://';
   if(d.bio.length>600) return 'Keep your introduction under 600 characters.';
   return null;
 }
+export const validateProfile=(d:ProfileDraft):string|null=>validateAbout(d)||validateVerification(d);
 
 export async function getTrainer(uid:string):Promise<TrainerProfile|null>{
   const snap=await getDoc(doc(db,'trainers',uid));
