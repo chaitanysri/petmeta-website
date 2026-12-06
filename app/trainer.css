@@ -264,6 +264,7 @@
 }
 @media(prefers-reduced-motion:reduce){
   .tr-dog *,.tr-fl,.tr-dog-bubble.is-on{animation:none!important}
+  .tr-bfs{display:none}
 }
 /* ---- desktop: the garden stands on the bottom edge of the screen ---- */
 @media(min-width:861px){
@@ -276,3 +277,21 @@
   .tr-app.is-narrow .tr-grass{bottom:0}
   .tr-app.is-narrow{overflow-x:clip}
 }
+/* ---- meadow along the whole bottom edge, and small butterflies ---- */
+.tr-app.is-narrow{position:relative}
+.tr-meadow{position:absolute;left:0;right:0;bottom:0;height:calc(var(--h)*.8);z-index:0;pointer-events:none}
+.tr-meadow .tr-fl{bottom:calc(var(--h)*.02)}
+.tr-meadow-grass{position:absolute;left:-1%;right:-1%;bottom:0;height:calc(var(--h)*.2);z-index:3}
+.tr-meadow-grass svg{display:block;width:100%;height:100%}
+.tr-bfs{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.tr-bf{position:absolute;left:0;display:block;will-change:transform;animation:trFly1 30s linear infinite}
+.tr-bf-p2{animation-name:trFly2}.tr-bf-p3{animation-name:trFly3}
+.tr-bf-bob{display:block;animation:trBob 1.6s ease-in-out infinite}
+.tr-bf svg{display:block;width:100%;height:auto;overflow:visible}
+.tr-bf-wings{transform-box:fill-box;transform-origin:50% 50%;animation:trFlap .28s ease-in-out infinite alternate}
+@keyframes trFlap{from{transform:scaleX(1)}to{transform:scaleX(.28)}}
+@keyframes trBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+@keyframes trFly1{0%{transform:translate(-6vw,6vh)}25%{transform:translate(28vw,-7vh)}50%{transform:translate(55vw,5vh)}75%{transform:translate(80vw,-9vh)}100%{transform:translate(106vw,4vh)}}
+@keyframes trFly2{0%{transform:translate(106vw,-4vh)}30%{transform:translate(72vw,6vh)}60%{transform:translate(40vw,-8vh)}100%{transform:translate(-6vw,3vh)}}
+@keyframes trFly3{0%{transform:translate(-6vw,-5vh)}20%{transform:translate(18vw,5vh)}55%{transform:translate(50vw,-6vh)}80%{transform:translate(78vw,7vh)}100%{transform:translate(106vw,-3vh)}}
+@media(max-width:860px){.tr-meadow,.tr-bfs{display:none}}
