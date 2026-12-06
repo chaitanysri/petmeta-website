@@ -4,7 +4,7 @@ export type TrainingProgram = typeof catalogue.training[number];
 export type TrainingMode = 'Home training' | 'Training centre' | 'Online guidance';
 export const trainingModes:TrainingMode[] = ['Home training','Training centre','Online guidance'];
 export const trainingProducts = catalogue.training.map(program=>({...program,category:'training',icon:'🎓',description:`${program.weeks}-week ${program.species.toLowerCase()} training program`}));
-export type TrainingRequest = {id:string;createdAt:string;programId:string;programName:string;species:string;price:number;pet:string;email:string;date:string;time:string;mode:TrainingMode;notes:string;status:'Draft — awaiting trainer confirmation'};
+export type TrainingRequest = {id:string;createdAt:string;programId:string;programName:string;species:string;price:number;pet:string;email:string;date:string;time:string;mode:TrainingMode;notes:string;status:string};
 type RequestInput = Pick<TrainingRequest,'pet'|'email'|'date'|'time'|'mode'|'notes'>;
 
 export function validateTrainingRequest(input:RequestInput,now=new Date()):string|null {
@@ -24,10 +24,14 @@ export function readTrainingRequests(storage:Pick<Storage,'getItem'>,key:string)
   return value;
 }
 
-export function saveTrainingRequest(storage:Pick<Storage,'getItem'|'setItem'>,key:string,program:TrainingProgram,input:RequestInput,now=new Date()):TrainingRequest {
+export function buildTrainingRequest(program:TrainingProgram,input:RequestInput,now=new Date()):TrainingRequest {
   const error=validateTrainingRequest(input,now);
   if(error) throw new Error(error);
-  const request:TrainingRequest={...input,pet:input.pet.trim(),email:input.email.trim(),notes:input.notes.trim(),id:crypto.randomUUID(),createdAt:now.toISOString(),programId:program.id,programName:program.name,species:program.species,price:program.price,status:'Draft — awaiting trainer confirmation'};
+  return {...input,pet:input.pet.trim(),email:input.email.trim(),notes:input.notes.trim(),id:crypto.randomUUID(),createdAt:now.toISOString(),programId:program.id,programName:program.name,species:program.species,price:program.price,status:'pending'};
+}
+
+export function saveTrainingRequest(storage:Pick<Storage,'getItem'|'setItem'>,key:string,program:TrainingProgram,input:RequestInput,now=new Date()):TrainingRequest {
+  const request=buildTrainingRequest(program,input,now);
   const requests=readTrainingRequests(storage,key);
   if(requests.some(item=>item.programId===program.id&&item.pet.toLowerCase()===request.pet.toLowerCase()&&item.date===input.date&&item.time===input.time)) throw new Error('You already saved a request for this pet, program and time.');
   storage.setItem(key,JSON.stringify([request,...requests]));
