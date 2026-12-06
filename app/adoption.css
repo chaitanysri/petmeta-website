@@ -1,0 +1,95 @@
+/* Adoption page redesign. Everything is scoped under .ad so it cannot leak into other pages. */
+.ad{--ad-ink:#43130a;--ad-ink-soft:#7a4a2a;--ad-orange:#ff6a00;--ad-orange-deep:#d94f00;--ad-sun:#ffc914;--ad-cream:#fff6d6;--ad-card:#fffdf6;
+  font-family:'Montserrat Variable',Montserrat,Inter,system-ui,sans-serif;color:var(--ad-ink);padding-bottom:clamp(24px,4vw,56px)}
+.ad :is(h1,h2,h3,p,ul,ol){margin:0;padding:0}
+.ad :is(ul,ol){list-style:none}
+.ad button{font-family:inherit;cursor:pointer}
+.ad :is(button,a,summary):focus-visible{outline:3px solid var(--ad-ink);outline-offset:3px}
+
+/* ---------- Header ---------- */
+.ad-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:clamp(8px,2vw,20px) 0 clamp(20px,3vw,32px)}
+.ad-head-copy{max-width:640px}
+.ad .ad-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ad-ink);text-decoration:none;opacity:.8;margin-bottom:18px}
+.ad .ad-back:hover{opacity:1;text-decoration:underline}
+.ad .ad-title{font-size:clamp(34px,5.6vw,68px);font-weight:800;line-height:1.02;letter-spacing:-.03em;margin:0 0 16px}
+.ad .ad-lede{font-size:clamp(15px,1.4vw,18px);font-weight:500;line-height:1.55;max-width:52ch;color:var(--ad-ink-soft)}
+.ad-head-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ad .ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:700;border:2px solid var(--ad-ink);transition:background-color .15s,color .15s}
+.ad .ad-btn b{font-weight:800}
+.ad .ad-btn-primary{background:var(--ad-ink);color:var(--ad-sun)}
+.ad .ad-btn-primary:hover{background:#2c0c06}
+.ad .ad-btn-quiet{background:transparent;color:var(--ad-ink)}
+.ad .ad-btn-quiet:hover{background:#ffffff80}
+
+/* ---------- Filters ---------- */
+.ad-filters{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0 22px;border-top:2px solid var(--ad-ink)}
+.ad-chips{display:flex;gap:8px;flex-wrap:wrap}
+.ad .ad-chips button,.ad .ad-saved{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid transparent;background:#ffffffa6;color:var(--ad-ink);font-size:13px;font-weight:700;transition:background-color .15s,color .15s}
+.ad .ad-chips button small{font-size:11px;font-weight:700;opacity:.65}
+.ad .ad-chips button:hover,.ad .ad-saved:hover{background:#fff}
+.ad .ad-chips button.is-on,.ad .ad-saved.is-on{background:var(--ad-ink);color:var(--ad-sun)}
+.ad .ad-saved b{font-weight:800}
+.ad .ad-saved.is-on svg{color:var(--ad-orange)}
+
+.ad .ad-note,.ad .ad-loading{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;line-height:1.45;background:#fff6d6cc;border-radius:14px;padding:12px 16px;margin:0 0 22px;max-width:62ch}
+.ad .ad-note svg{flex:none;color:var(--ad-orange-deep)}
+
+/* ---------- Grid + card (arch = a doorway to a home) ---------- */
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(14px,2vw,26px)}
+.ad .ad-card{--tint:#ffe2b0;height:100%;display:flex;flex-direction:column;background:var(--ad-card);border-radius:30px;padding:12px 12px 20px;box-shadow:0 2px 0 #43130a1f,0 14px 30px -18px #43130a66}
+.ad .ad-dog{--tint:#ffd9a8}.ad .ad-cat{--tint:#ffcdb4}.ad .ad-rabbit{--tint:#d9ecc4}.ad .ad-tortoise{--tint:#cfe4d6}
+.ad-arch{position:relative;border-radius:999px 999px 20px 20px;overflow:hidden;background:var(--tint);aspect-ratio:4/5}
+.ad .ad-photo{display:grid;place-items:center;position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;color:var(--ad-ink)}
+.ad .ad-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;transition:transform .35s ease}
+.ad .ad-card:hover .ad-photo img{transform:scale(1.04)}
+.ad .ad-heart{position:absolute;top:16%;right:9%;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:0;background:#fffffff2;color:var(--ad-ink);box-shadow:0 4px 10px -4px #43130a66}
+.ad .ad-heart[aria-pressed='true']{color:var(--ad-orange)}
+.ad .ad-heart:hover{background:#fff}
+.ad .ad-badge{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;background:#fffffff2;color:var(--ad-ink);padding:5px 12px;border-radius:999px}
+.ad-body{display:flex;flex-direction:column;flex:1;padding:16px 10px 0;text-align:left}
+.ad .ad-species{font-size:12px;font-weight:600;color:var(--ad-ink-soft);text-transform:capitalize}
+.ad .ad-name{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:4px 0 6px}
+.ad .ad-where{font-size:13px;font-weight:500;color:var(--ad-ink-soft);margin-bottom:18px}
+.ad .ad-meet{margin-top:auto;min-height:44px;border-radius:999px;border:2px solid var(--ad-ink);background:transparent;color:var(--ad-ink);font-size:14px;font-weight:700;transition:background-color .15s,color .15s}
+.ad .ad-meet:hover{background:var(--ad-ink);color:var(--ad-sun)}
+
+/* ---------- Empty ---------- */
+.ad .ad-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:#ffffffb3;border-radius:30px;padding:clamp(32px,6vw,64px) 20px}
+.ad .ad-empty svg{color:var(--ad-orange-deep)}
+.ad .ad-empty h2{font-size:clamp(20px,2.4vw,28px);font-weight:800;letter-spacing:-.02em}
+.ad .ad-empty p{font-size:14px;font-weight:500;color:var(--ad-ink-soft);max-width:44ch}
+.ad-empty-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+
+/* ---------- How it works (a real sequence, so it is numbered) ---------- */
+.ad .ad-how{margin-top:clamp(36px,6vw,72px);background:var(--ad-ink);color:#fff3d1;border-radius:34px;padding:clamp(24px,4vw,52px)}
+.ad .ad-how>h2{font-size:clamp(24px,3vw,38px);font-weight:800;letter-spacing:-.02em;color:var(--ad-sun);margin-bottom:clamp(20px,3vw,34px)}
+.ad .ad-how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.ad .ad-how li{display:flex;gap:16px;align-items:flex-start}
+.ad .ad-step-no{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ad-sun);color:var(--ad-ink);font-weight:800;font-size:16px}
+.ad .ad-how h3{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;line-height:1.3;margin-bottom:8px;color:#fff}
+.ad .ad-how h3 svg{flex:none;color:var(--ad-sun)}
+.ad .ad-how li p{font-size:14px;font-weight:500;line-height:1.65;max-width:42ch;color:#ffe9b0}
+.ad .ad-faq{margin-top:clamp(22px,3vw,36px);padding-top:18px;border-top:1px solid #ffffff33}
+.ad .ad-faq summary{cursor:pointer;font-weight:700;font-size:15px;color:#fff}
+.ad .ad-faq p{margin-top:12px;font-size:14px;font-weight:500;line-height:1.7;max-width:70ch;color:#ffe9b0}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .ad .ad-how ol{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .ad-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ad .ad-card{border-radius:22px;padding:8px 8px 14px}
+  .ad-body{padding:12px 6px 0}
+  .ad .ad-name{font-size:19px}
+  .ad .ad-where{font-size:12px;margin-bottom:12px}
+  .ad .ad-heart{width:34px;height:34px}
+  .ad .ad-badge{font-size:10px;padding:4px 9px}
+  .ad .ad-meet{font-size:12px;min-height:40px;padding:0 6px}
+  .ad .ad-btn{flex:1}
+  .ad .ad-how{border-radius:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ad .ad-photo img{transition:none}
+  .ad .ad-card:hover .ad-photo img{transform:none}
+}
