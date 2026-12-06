@@ -23,7 +23,9 @@ const moodText: Record<CatMood, string> = {
   joyful: 'You’re part of the family!', anticipating: 'Ready when you are!', sleepy: 'Just resting my eyes…',
 };
 
-export default function AnimatedAuth({ register, onSuccess }: { register: boolean; onSuccess: () => void }) {
+export type AuthRole = 'parent' | 'trainer';
+
+export default function AnimatedAuth({ register, onSuccess, role = 'parent', onRole }: { register: boolean; onSuccess: () => void; role?: AuthRole; onRole?: (role: AuthRole) => void }) {
   const router = useRouter();
   const {setInteractive, redirectError, setRedirectError} = useAuthSession();
 
@@ -139,6 +141,8 @@ export default function AnimatedAuth({ register, onSuccess }: { register: boolea
   }
   const recoveryHref = email.trim() ? '/forgot-password?email=' + encodeURIComponent(email.trim()) : '/forgot-password';
   const disabled = busy || success;
+  const trainer = role === 'trainer';
+  const roleQuery = trainer ? '?role=trainer' : '';
   const authProblem = serviceError || (redirectError ? authErrorMessage(redirectError) : '');
   return <div className={`animated-auth ${register ? '' : 'is-signin'}`} onPointerMove={wake} onKeyDown={wake}>
     <header className="animated-auth-header auth-brand-bar"><PetMetaLogo/></header>
@@ -153,12 +157,13 @@ export default function AnimatedAuth({ register, onSuccess }: { register: boolea
         </div>
         <motion.section className={`auth-card reactive-auth-card ${invalid ? 'has-error' : ''}`} animate={{ x: invalid ? [0, -5, 5, -3, 3, 0] : 0 }} transition={{ duration: 0.4 }}>
           {success && <Confetti />}
+          {onRole && <div className="auth-role" role="group" aria-label="I am a"><button type="button" aria-pressed={!trainer} className={!trainer ? 'active' : ''} disabled={disabled} onClick={() => onRole('parent')}><PawPrint size={15} /> Pet parent</button><button type="button" aria-pressed={trainer} className={trainer ? 'active' : ''} disabled={disabled} onClick={() => onRole('trainer')}><UserRound size={15} /> Trainer</button></div>}
           <div className="auth-tabs" role="tablist" aria-label="Account access">
-            <button role="tab" aria-selected={register} className={register ? 'active' : ''} disabled={disabled} onClick={() => router.push('/register')}>Register</button>
-            <button role="tab" aria-selected={!register} className={!register ? 'active' : ''} disabled={disabled} onClick={() => router.push('/login')}>Sign In</button>
+            <button role="tab" aria-selected={register} className={register ? 'active' : ''} disabled={disabled} onClick={() => router.push('/register' + roleQuery)}>Register</button>
+            <button role="tab" aria-selected={!register} className={!register ? 'active' : ''} disabled={disabled} onClick={() => router.push('/login' + roleQuery)}>Sign In</button>
           </div>
-          <h2>{success ? 'Welcome to the family!' : register ? 'Create Account' : 'Welcome back'}</h2>
-          <p>{register ? 'Join us today & get access to your dashboard' : 'Your pet’s happy place is waiting for you.'}</p>
+          <h2>{success ? 'Welcome to the family!' : register ? (trainer ? 'Create Trainer Account' : 'Create Account') : (trainer ? 'Welcome back, trainer' : 'Welcome back')}</h2>
+          <p>{trainer ? (register ? 'Create your account, then add your training details for approval.' : 'Sign in to see new training requests and manage your sessions.') : register ? 'Join us today & get access to your dashboard' : 'Your pet’s happy place is waiting for you.'}</p>
           <form onSubmit={submit} noValidate>
             {register && <label htmlFor="auth-name">Full Name<div className={`input-wrap ${errors.name ? 'invalid' : ''}`}><UserRound size={18} /><input id="auth-name" aria-label="Full Name" autoComplete="name" placeholder="e.g. Usman Shams" value={name} disabled={disabled} onFocus={() => focus('name')} onBlur={() => validateField('name')} onChange={e => edit(e.target.value, 'name')} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined} /></div>{errors.name && <span className="field-error" id="name-error">{errors.name}</span>}</label>}
             <label htmlFor="auth-email">Email Address<div className={`input-wrap ${errors.email ? 'invalid' : validEmail ? 'valid' : ''}`}><Mail size={18} /><input id="auth-email" aria-label="Email Address" type="email" autoComplete="email" placeholder="usman@company.com" value={email} disabled={disabled} onFocus={() => focus('email')} onBlur={() => validateField('email')} onChange={e => edit(e.target.value, 'email')} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-error' : undefined} />{validEmail && <Check size={17} />}</div>{errors.email && <span className="field-error" id="email-error">{errors.email}</span>}</label>
@@ -170,7 +175,7 @@ export default function AnimatedAuth({ register, onSuccess }: { register: boolea
             <div className="or"><span />or continue with<span /></div>
             <div className="social-buttons"><button disabled={disabled} onClick={() => social('google')}><b aria-hidden="true">G</b> Sign in with Google</button><button disabled={disabled} onClick={() => social('apple')}>● Apple</button></div>
           </> : <p className="social-note">Google and Apple sign-in work on <a href={'https://' + SOCIAL_AUTH_HOME + (register ? '/register' : '/login')}>{SOCIAL_AUTH_HOME}</a>. On this preview address please use your email and password.</p>}
-          <p className="auth-footer">{register ? 'Already have an account?' : 'New to PetMeta?'} <Link href={register ? '/login' : '/register'}>{register ? 'Sign In' : 'Register'}</Link></p>
+          <p className="auth-footer">{register ? 'Already have an account?' : 'New to PetMeta?'} <Link href={(register ? '/login' : '/register') + roleQuery}>{register ? 'Sign In' : 'Register'}</Link></p>
           
           <small className="demo-hint">No account needed. Demo data stays on this device.</small>
         </motion.section>

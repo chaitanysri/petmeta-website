@@ -13,7 +13,7 @@ export default function ShopFooter({chrome=true}:{chrome?:boolean}) {
  const links:{heading:string;items:string[][]}[]=[
   {heading:'Shop',items:[['All pets','/pets'],['Pet food','/food'],['Accessories','/accessories'],['Toys','/toys'],['Offers','/offers','Sale']]},
   {heading:'Care services',items:[['Grooming','/grooming'],['Veterinary','/vet'],['Health & wellness','/health'],['My appointments','/home?open=appointments']]},
-  {heading:'Company and help',items:[['About PetMeta','/about'],['Become a partner','#partner','','Partner registration'],['Trainer login','/trainer'],['Contact and support','#support','','Contact & Support'],['FAQs','#faq','','FAQs']]}
+  {heading:'Company and help',items:[['About PetMeta','/about'],['Become a partner','#partner','','Partner registration'],['Trainer login','/login?role=trainer'],['Contact and support','#support','','Contact & Support'],['FAQs','#faq','','FAQs']]}
  ];
  const legal=[['Privacy policy','#privacy','Privacy Policy'],['Terms and conditions','#terms','Terms & Conditions'],['Disclaimer','#disclaimer','Disclaimer']];
  const socials:[typeof Instagram,string,string][]=[[Instagram,'Instagram',SOCIAL_LINKS.instagram],[Facebook,'Facebook',SOCIAL_LINKS.facebook],[Youtube,'YouTube',SOCIAL_LINKS.youtube],[MessageCircle,'Chat with us',SOCIAL_LINKS.chat]];

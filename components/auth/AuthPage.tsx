@@ -1,14 +1,19 @@
 'use client';
 
+import {useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
-import AnimatedAuth from './AnimatedAuth';
+import AnimatedAuth, {type AuthRole} from './AnimatedAuth';
 
 export default function AuthPage({register = false}: {register?: boolean}) {
   const router = useRouter();
-  // Optional ?next=/path (same-site paths only), e.g. the trainer login sends people back to /trainer.
+  const [role, setRole] = useState<AuthRole>('parent');
+  // ?role=trainer opens the page on the Trainer tab (used by the footer link and the trainer portal).
+  useEffect(() => { if (new URLSearchParams(window.location.search).get('role') === 'trainer') setRole('trainer'); }, []);
+  // Optional ?next=/path (same-site paths only). Trainers go to the trainer portal, everyone else to the usual page.
   function afterLogin(){
     const next=new URLSearchParams(window.location.search).get('next')||'';
-    router.replace(/^\/(?![\/\\])/.test(next)&&next.length<200?next:'/transition');
+    const safe=/^\/(?![\/\\])/.test(next)&&next.length<200;
+    router.replace(safe?next:role==='trainer'?'/trainer':'/transition');
   }
-  return <AnimatedAuth register={register} onSuccess={afterLogin}/>;
+  return <AnimatedAuth register={register} role={role} onRole={setRole} onSuccess={afterLogin}/>;
 }
