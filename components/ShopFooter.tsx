@@ -2,6 +2,8 @@
 import {useEffect,useState} from 'react';
 import {Instagram,Facebook,Youtube,MessageCircle,Mail,Phone,Clock,ShieldCheck,MapPin,Headphones,X} from 'lucide-react';
 import {SOCIAL_LINKS,CONTACT} from '@/lib/site-links';
+import {doc,setDoc,serverTimestamp} from 'firebase/firestore';
+import {db} from '@/lib/firebase';
 import PetMetaLogo from './PetMetaLogo';
 
 export default function ShopFooter({chrome=true}:{chrome?:boolean}) {
@@ -17,8 +19,8 @@ export default function ShopFooter({chrome=true}:{chrome?:boolean}) {
  ];
  const legal=[['Privacy policy','#privacy','Privacy Policy'],['Terms and conditions','#terms','Terms & Conditions'],['Disclaimer','#disclaimer','Disclaimer']];
  const socials:[typeof Instagram,string,string][]=[[Instagram,'Instagram',SOCIAL_LINKS.instagram],[Facebook,'Facebook',SOCIAL_LINKS.facebook],[Youtube,'YouTube',SOCIAL_LINKS.youtube],[MessageCircle,'Chat with us',SOCIAL_LINKS.chat]];
- const [nlEmail,setNlEmail]=useState(''),[nlMsg,setNlMsg]=useState('');
- function subscribe(e:React.FormEvent){e.preventDefault();try{localStorage.setItem('pm-newsletter-email',nlEmail)}catch{}setNlMsg('Thanks! Saved on this device. Newsletter emails haven’t started yet.');setNlEmail('')}
+ const [nlEmail,setNlEmail]=useState(''),[nlMsg,setNlMsg]=useState(''),[nlBusy,setNlBusy]=useState(false),[nlTone,setNlTone]=useState('');
+ async function subscribe(e:React.FormEvent){e.preventDefault();if(nlBusy)return;const email=nlEmail.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>160){setNlTone('err');setNlMsg('Please enter a valid email address.');return}setNlBusy(true);setNlTone('');setNlMsg('');try{await setDoc(doc(db,'newsletterSubscribers',email),{email,source:'footer',createdAt:serverTimestamp()});try{localStorage.setItem('pm-newsletter-email',email)}catch{}setNlTone('ok');setNlMsg('You’re subscribed. Thank you!');setNlEmail('')}catch(err){const code=(err as {code?:string})?.code;setNlTone('err');setNlMsg(code==='permission-denied'?'Sign-up isn’t available right now. Try again later.':'We couldn’t save your email. Please try again.')}finally{setNlBusy(false)}}
  function handleClick(href:string,label:string){if(href.startsWith('#')){setPanel(label);setMessage('')}else window.location.assign(href)}
  return <>
  {chrome&&<footer className="pm-footer2" id="petmeta-footer" aria-label="PetMeta website footer">
@@ -36,7 +38,7 @@ export default function ShopFooter({chrome=true}:{chrome?:boolean}) {
      </div>
     </div>
    </div>
-   <form className="pm-f2-news" onSubmit={subscribe} aria-label="Newsletter sign-up"><div><h3>Get pet care tips and offers</h3><p>Feeding guides, grooming advice and deals from local sellers. One email a week, no spam.</p></div><div className="pm-f2-news-form"><div><input type="email" required placeholder="Your email" aria-label="Your email" value={nlEmail} onChange={e=>setNlEmail(e.target.value)}/><button type="submit">Subscribe</button></div><small className="pm-f2-news-msg" role="status" aria-live="polite">{nlMsg}</small></div></form>
+   <form className="pm-f2-news" onSubmit={subscribe} aria-label="Newsletter sign-up"><div><h3>Get pet care tips and offers</h3><p>Feeding guides, grooming advice and deals from local sellers. One email a week, no spam.</p></div><div className="pm-f2-news-form"><div><input type="email" required placeholder="Your email" aria-label="Your email" value={nlEmail} onChange={e=>setNlEmail(e.target.value)}/><button type="submit" disabled={nlBusy}>{nlBusy?'Subscribing…':'Subscribe'}</button></div><small className={`pm-f2-news-msg ${nlTone}`} role="status" aria-live="polite">{nlMsg}</small></div></form>
    <div className="pm-f2-trust">
     <div><span aria-hidden="true"><ShieldCheck size={22}/></span><p><b>Verified sellers</b><small>Check seller details before you buy.</small></p></div>
     <div><span aria-hidden="true"><MapPin size={22}/></span><p><b>Local providers</b><small>Vets and groomers in your area.</small></p></div>
