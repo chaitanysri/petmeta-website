@@ -1,0 +1,13 @@
+/* Header location: allow two lines so the place name is readable without opening the dropdown. */
+.delivery-home .shop-location{max-width:430px}
+.delivery-home .shop-location-copy b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.25;overflow:hidden;text-overflow:ellipsis;overflow-wrap:anywhere}
+
+/* Footer email is a mailto link that keeps the footer's look. */
+.pm-f2-contact small a{color:inherit;text-decoration:none}
+.pm-f2-contact small a:hover,.pm-f2-contact small a:focus-visible{color:#c2410c;text-decoration:underline}
+
+/* Newsletter: the confirmation always has room, so the card never jumps or re-aligns. */
+.pm-f2-news{align-items:center}
+.pm-f2-news-form{flex:1 1 380px;max-width:480px;gap:10px}
+.pm-f2-news-form .pm-f2-news-msg{display:block;min-height:1.5em;margin:0;padding:0 8px 0 22px;font-size:13px;line-height:1.5;color:#5a3b10;font-weight:600}
+@media(max-width:640px){.pm-f2-news-form{flex-basis:100%;max-width:none}.pm-f2-news-form .pm-f2-news-msg{min-height:3em;padding-left:14px}}
