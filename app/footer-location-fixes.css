@@ -11,3 +11,8 @@
 .pm-f2-news-form{flex:1 1 380px;max-width:480px;gap:10px}
 .pm-f2-news-form .pm-f2-news-msg{display:block;min-height:1.5em;margin:0;padding:0 8px 0 22px;font-size:13px;line-height:1.5;color:#5a3b10;font-weight:600}
 @media(max-width:640px){.pm-f2-news-form{flex-basis:100%;max-width:none}.pm-f2-news-form .pm-f2-news-msg{min-height:3em;padding-left:14px}}
+
+/* Newsletter status colours */
+.pm-f2-news-form .pm-f2-news-msg.ok{color:#166534}
+.pm-f2-news-form .pm-f2-news-msg.err{color:#b91c1c}
+.pm-f2-news-form button:disabled{opacity:.7;cursor:wait}

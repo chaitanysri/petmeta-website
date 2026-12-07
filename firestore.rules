@@ -95,5 +95,17 @@ service cloud.firestore {
     }
 
     match /{document=**} { allow read,write: if false; }
+    // ---- Newsletter sign-ups: anyone can subscribe (one document per email); only the PetMeta team can read the list ----
+    match /newsletterSubscribers/{id} {
+      allow create, update: if request.resource.data.keys().hasOnly(['email','source','createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email == id
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && request.resource.data.source is string
+        && request.resource.data.source.size() <= 30
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if reviewer();
+    }
   }
 }
