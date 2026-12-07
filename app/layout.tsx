@@ -25,6 +25,7 @@ import './category-pages.css';
 import './category-listing.css';
 import './ui-polish.css';
 import './adoption.css';
+import './footer-location-fixes.css';
 import type { Metadata } from 'next';
 import Providers from '@/components/Providers';
 import CookieConsent from '@/components/CookieConsent';

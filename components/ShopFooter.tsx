@@ -18,7 +18,7 @@ export default function ShopFooter({chrome=true}:{chrome?:boolean}) {
  const legal=[['Privacy policy','#privacy','Privacy Policy'],['Terms and conditions','#terms','Terms & Conditions'],['Disclaimer','#disclaimer','Disclaimer']];
  const socials:[typeof Instagram,string,string][]=[[Instagram,'Instagram',SOCIAL_LINKS.instagram],[Facebook,'Facebook',SOCIAL_LINKS.facebook],[Youtube,'YouTube',SOCIAL_LINKS.youtube],[MessageCircle,'Chat with us',SOCIAL_LINKS.chat]];
  const [nlEmail,setNlEmail]=useState(''),[nlMsg,setNlMsg]=useState('');
- function subscribe(e:React.FormEvent){e.preventDefault();try{localStorage.setItem('pm-newsletter-email',nlEmail)}catch{}setNlMsg('Thanks! Your email is saved on this device. Newsletter sign-up is not live yet.');setNlEmail('')}
+ function subscribe(e:React.FormEvent){e.preventDefault();try{localStorage.setItem('pm-newsletter-email',nlEmail)}catch{}setNlMsg('Thanks! Saved on this device. Newsletter emails haven’t started yet.');setNlEmail('')}
  function handleClick(href:string,label:string){if(href.startsWith('#')){setPanel(label);setMessage('')}else window.location.assign(href)}
  return <>
  {chrome&&<footer className="pm-footer2" id="petmeta-footer" aria-label="PetMeta website footer">
@@ -30,13 +30,13 @@ export default function ShopFooter({chrome=true}:{chrome?:boolean}) {
     <div className="pm-f2-right">
      <div className="pm-f2-cols">{links.map(group=><nav className="pm-f2-col" key={group.heading} aria-label={group.heading}><h3>{group.heading}</h3>{group.items.map(([label,href,tag,panelName])=><button type="button" key={label} onClick={()=>handleClick(href,panelName||label)}>{label}{tag&&<em>{tag}</em>}</button>)}</nav>)}</div>
      <div className="pm-f2-contact">
-      <div><span aria-hidden="true"><Mail size={19}/></span><p><b>Email us</b><small>{CONTACT.email}</small></p></div>
+      <div><span aria-hidden="true"><Mail size={19}/></span><p><b>Email us</b><small><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></small></p></div>
       <div><span aria-hidden="true"><Phone size={19}/></span><p><b>Call us</b><small>{CONTACT.phone}</small></p></div>
       <div><span aria-hidden="true"><Clock size={19}/></span><p><b>Support hours</b><small>{CONTACT.hours}</small></p></div>
      </div>
     </div>
    </div>
-   <form className="pm-f2-news" onSubmit={subscribe} aria-label="Newsletter sign-up"><div><h3>Get pet care tips and offers</h3><p>Feeding guides, grooming advice and deals from local sellers. One email a week, no spam.</p></div><div className="pm-f2-news-form"><div><input type="email" required placeholder="Your email" aria-label="Your email" value={nlEmail} onChange={e=>setNlEmail(e.target.value)}/><button type="submit">Subscribe</button></div>{nlMsg&&<small role="status">{nlMsg}</small>}</div></form>
+   <form className="pm-f2-news" onSubmit={subscribe} aria-label="Newsletter sign-up"><div><h3>Get pet care tips and offers</h3><p>Feeding guides, grooming advice and deals from local sellers. One email a week, no spam.</p></div><div className="pm-f2-news-form"><div><input type="email" required placeholder="Your email" aria-label="Your email" value={nlEmail} onChange={e=>setNlEmail(e.target.value)}/><button type="submit">Subscribe</button></div><small className="pm-f2-news-msg" role="status" aria-live="polite">{nlMsg}</small></div></form>
    <div className="pm-f2-trust">
     <div><span aria-hidden="true"><ShieldCheck size={22}/></span><p><b>Verified sellers</b><small>Check seller details before you buy.</small></p></div>
     <div><span aria-hidden="true"><MapPin size={22}/></span><p><b>Local providers</b><small>Vets and groomers in your area.</small></p></div>
