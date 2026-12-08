@@ -71,7 +71,7 @@ export default function HomeDiscovery() {
   },[]);
   return <div className="home-discovery">
     <section className="discovery-section" id="pet-zone" aria-labelledby="pet-zone-title">
-      <div className="discovery-heading"><div><span>EVERY LITTLE NEED, IN ONE PLACE</span><h2 id="pet-zone-title">Pet <b>Zone</b></h2><p>Explore our wide range of pet care services</p></div><Link href="/pet-zone" aria-label="Browse all Pet Zone services">Explore services <ArrowRight size={19}/></Link></div>
+      <div className="discovery-heading"><div><span>EVERY LITTLE NEED, IN ONE PLACE</span><h2 id="pet-zone-title">Pet <b>Zone</b></h2><p>Explore our wide range of pet care services</p></div></div>
       <div id="pet-zone-services"><PetZoneTiles group="petzone" onTraining={()=>{setProgram(null);setRequests(false);setTraining(true);}}/></div>
     </section>
     <section className="discovery-section" id="pets-discovery" aria-labelledby="pets-discovery-title">
