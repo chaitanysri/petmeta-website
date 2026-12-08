@@ -48,7 +48,7 @@
 .ad .ad-photo-fg.is-tall,.add .ad-photo-fg.is-tall{object-fit:contain;object-position:center}
 .ad .ad-card:hover .ad-photo-fg:not(.is-tall){transform:scale(1.03)}
 .ad .ad-photo-empty,.add .ad-photo-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--ad-ink)}
-.ad .ad-heart{position:absolute;top:16%;right:9%;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:0;background:#fffffff2;color:var(--ad-ink);box-shadow:0 4px 10px -4px #43130a66}
+.ad .ad-heart{position:absolute;top:16%;left:9%;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:0;background:#fffffff2;color:var(--ad-ink);box-shadow:0 4px 10px -4px #43130a66}
 .ad .ad-heart[aria-pressed='true']{color:var(--ad-orange)}
 .ad .ad-heart:hover{background:#fff}
 .ad .ad-badge,.add .ad-badge{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;background:#fffffff2;color:var(--ad-ink);padding:5px 12px;border-radius:999px}

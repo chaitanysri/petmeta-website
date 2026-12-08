@@ -2,7 +2,7 @@
 
 import {useEffect,useMemo,useRef,useState} from 'react';
 import Link from 'next/link';
-import {ArrowLeft,ArrowRight,ClipboardCheck,Heart,Home,MessagesSquare,PawPrint,Plus,ShoppingBag} from 'lucide-react';
+import {ArrowRight,ClipboardCheck,Heart,Home,MessagesSquare,PawPrint,Plus,ShoppingBag} from 'lucide-react';
 import type {ProductDetailItem} from './ProductDetails';
 
 type Item=ProductDetailItem;
@@ -60,7 +60,7 @@ export default function AdoptionView({items,saved,loading,cartCount,onOpen,onTog
   return <div className="ad">
     <header className="ad-head">
       <div className="ad-head-copy">
-        <Link className="ad-back" href="/pets"><ArrowLeft size={15} aria-hidden="true"/> Back to pets</Link>
+        
         <h1 className="ad-title">Find a friend.<br/>Give them a home.</h1>
         <p className="ad-lede">Meet pets looking for a family. Message their caregiver, visit in person and decide when it feels right.</p>
       </div>
