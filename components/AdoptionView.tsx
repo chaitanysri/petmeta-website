@@ -61,6 +61,7 @@ export default function AdoptionView({items,saved,loading,cartCount,onOpen,onTog
     <header className="ad-head">
       <div className="ad-head-copy">
         
+        <nav className="ad-crumbs" aria-label="Breadcrumb"><Link href="/home">Home</Link><span aria-hidden="true">›</span><span aria-current="page">Adoption</span></nav>
         <h1 className="ad-title">Find a friend.<br/>Give them a home.</h1>
         <p className="ad-lede">Meet pets looking for a family. Message their caregiver, visit in person and decide when it feels right.</p>
       </div>
