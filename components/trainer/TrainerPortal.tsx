@@ -16,7 +16,7 @@ const toggle=(list:string[],value:string)=>list.includes(value)?list.filter(v=>v
 
 function Shell({user,narrow,children}:{user:User|null;narrow:boolean;children:ReactNode}){
   return <div className={`tr-app${narrow?' is-narrow':''}`}>
-    <header className="tr-top"><div className="tr-brand"><img src="/branding/petmeta-logo-clean.png?v=5e19900cd6fb" alt="PetMeta" width="200" height="161"/><span>Trainer portal</span></div>
+    <header className="tr-top"><div className="tr-brand"><img src="/branding/petmeta-logo-clean.webp?v=5e19900cd6fb" alt="PetMeta" width="200" height="161"/><span>Trainer portal</span></div>
       <div className="tr-top-actions"><a className="tr-link" href="/home">Back to PetMeta</a>{user&&<button type="button" className="tr-ghost" onClick={()=>void signOut(auth)}><LogOut size={16}/> Sign out</button>}</div></header>
     {narrow&&<Meadow/>}<main className="tr-main">{children}</main>{narrow&&<Butterflies/>}
   </div>;

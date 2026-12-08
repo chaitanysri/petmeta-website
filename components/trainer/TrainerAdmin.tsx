@@ -22,7 +22,7 @@ export default function TrainerAdmin(){
   async function change(uid:string,status:TrainerStatus){setError('');try{await setTrainerStatus(uid,status);}catch(e){setError(firestoreMessage(e));}}
   const order={pending:0,approved:1,suspended:2};
   const sorted=[...rows].sort((a,b)=>order[a.status]-order[b.status]||a.name.localeCompare(b.name));
-  return <div className="tr-app"><header className="tr-top"><div className="tr-brand"><img src="/branding/petmeta-logo-clean.png?v=5e19900cd6fb" alt="PetMeta" width="200" height="161"/><span>Trainer approvals</span></div><a className="tr-link" href="/admin">Partner review</a></header>
+  return <div className="tr-app"><header className="tr-top"><div className="tr-brand"><img src="/branding/petmeta-logo-clean.webp?v=5e19900cd6fb" alt="PetMeta" width="200" height="161"/><span>Trainer approvals</span></div><a className="tr-link" href="/admin">Partner review</a></header>
     <main className="tr-main">
       {!ready&&<p className="tr-loading">Loading…</p>}
       {ready&&!user&&<section className="tr-card tr-message"><h2>Sign in first</h2><p>Sign in at <a href="/home">petmeta</a> with your PetMeta admin account, then return to this page.</p></section>}

@@ -55,7 +55,7 @@ const fragmentShader = `
 `;
 
 function PhotoPuppet({ mood, reduced, onReady }: { mood: CatMood; reduced: boolean; onReady?: () => void }) {
-  const texture = useTexture('/cat-moods.png');
+  const texture = useTexture('/cat-moods.webp');
   const { camera, size } = useThree();
   useEffect(() => { (camera as THREE.OrthographicCamera).zoom = Math.min(size.width, size.height) / 3.8; camera.updateProjectionMatrix(); }, [camera, size]);
   const mesh = useRef<THREE.Mesh>(null);

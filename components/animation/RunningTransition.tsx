@@ -27,7 +27,7 @@ export default function RunningTransition({ onDone, name }: { onDone: () => void
   return <section className="welcome-moment" data-testid="running-transition" aria-label="Welcome to PetMeta" data-ready={catReady} style={{ ['--welcome-ms' as string]: `${SHOW_MS}ms` }}>
     <button className="welcome-skip" onClick={finish}>Skip <ArrowRight size={16} /></button>
     <div className="welcome-body">
-      <img className="welcome-logo" src="/branding/petmeta-orange-transparent.png" alt="PetMeta" />
+      <img className="welcome-logo" src="/branding/petmeta-orange-transparent.webp" alt="PetMeta" />
       <div className="welcome-cat" data-ready={catReady}>
         <AnimatedKitten mood="joyful" onReady={loaded} />
         <div className="cat-sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
