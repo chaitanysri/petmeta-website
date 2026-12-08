@@ -20,8 +20,8 @@ import RehomeDialog from './RehomeDialog';
 import AdoptRequestDialog from './AdoptRequestDialog';
 type Item=ProductDetailItem;
 const examples:Item[]=[
-{id:'sample-cat',name:'Meet Amber',category:'pets',species:'Cat',price:0,image:'/realistic-cat-hero.png',description:'Illustrative profile with a generated image. This is not a real pet offered for sale.',breed:'Long-haired cat',age:'Example profile',city:'Not listed',kind:'Adoption'},
-{id:'sample-dog',name:'Meet Sunny',category:'pets',species:'Dog',price:0,image:'/realistic-dog.png',description:'Illustrative profile with a generated image. Add your own listing with a real pet photo and contact details.',breed:'Golden retriever',age:'Example profile',city:'Not listed',kind:'Sale'},
+{id:'sample-cat',name:'Meet Amber',category:'pets',species:'Cat',price:0,image:'/pet-cat-amber.webp',description:'Illustrative profile with a generated image. This is not a real pet offered for sale.',breed:'Long-haired cat',age:'Example profile',city:'Not listed',kind:'Adoption'},
+{id:'sample-dog',name:'Meet Sunny',category:'pets',species:'Dog',price:0,image:'/pet-dog-sunny.webp',description:'Illustrative profile with a generated image. Add your own listing with a real pet photo and contact details.',breed:'Golden retriever',age:'Example profile',city:'Not listed',kind:'Sale'},
 {id:'food-dog',name:'Chicken & rice dog food',category:'food',species:'Dog',price:799,icon:'🥣',description:'Sample product · Adult recipe · 2 kg'},
 {id:'food-cat',name:'Salmon recipe cat food',category:'food',species:'Cat',price:599,icon:'🐟',description:'Sample product · Adult recipe · 1 kg'},
 {id:'toy',name:'Everyday play bundle',category:'accessories',species:'Dog',price:249,icon:'🎾',description:'Sample product · Ball and rope toy set'},

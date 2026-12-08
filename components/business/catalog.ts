@@ -28,7 +28,7 @@ export const pets = [
 export const products = [
  {name:'Adult dry dog food',brand:'Royal Canin',size:'3 kg',price:2490,stock:24,status:'Published',species:'Dog',image:'/business-assets/product-dog.jpg'},
  {name:'Ocean fish cat food',brand:'Whiskas',size:'1.2 kg',price:420,stock:5,status:'Published',species:'Cat',image:'/business-assets/product-cat.jpg'},
- {name:'Everyday walking harness',brand:'PetMeta',size:'Medium',price:899,stock:12,status:'Draft',species:'Dog',image:'/business-assets/product-harness.png'},
+ {name:'Everyday walking harness',brand:'PetMeta',size:'Medium',price:899,stock:12,status:'Draft',species:'Dog',image:'/business-assets/product-harness.webp'},
 ];
 export const orders = [
  {ref:'PM-1042',name:'Ananya Reddy',items:'Royal Canin adult • 3 kg × 1',amount:2490,method:'Store pickup',time:'10:42 AM',status:'New'},

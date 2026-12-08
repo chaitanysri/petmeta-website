@@ -44,7 +44,7 @@ export default function ProductDetails({product:p,price,coupon,onCouponChange,sa
 
   function photo(className='') {
     const current=p.images?.[activeImage]||p.image;
-    return current ? <img className={className} src={current} alt={p.name} width="800" height="800" style={{objectFit:'contain'}} onError={event=>{event.currentTarget.style.display='none'}}/> : p.tile!=null ? <div className={`pd-atlas ${className}`} role="img" aria-label={p.name} style={{backgroundImage:`url('${pet?'/breed-poses-v2.png':'/product-atlas.png'}')`,backgroundPosition:`${p.tile%4*100/3}% ${Math.floor(p.tile/4)*100/3}%`}}/> : <div className={`pd-placeholder ${className}`} role="img" aria-label={p.name}>{p.icon||<PawPrint size={90}/>}</div>;
+    return current ? <img className={className} src={current} alt={p.name} width="800" height="800" style={{objectFit:'contain'}} onError={event=>{event.currentTarget.style.display='none'}}/> : p.tile!=null ? <div className={`pd-atlas ${className}`} role="img" aria-label={p.name} style={{backgroundImage:`url('${pet?'/breed-poses-v2.webp':'/product-atlas.webp'}')`,backgroundPosition:`${p.tile%4*100/3}% ${Math.floor(p.tile/4)*100/3}%`}}/> : <div className={`pd-placeholder ${className}`} role="img" aria-label={p.name}>{p.icon||<PawPrint size={90}/>}</div>;
   }
 
   type View={url?:string;z?:number;fx?:number;fy?:number};
@@ -60,15 +60,15 @@ export default function ProductDetails({product:p,price,coupon,onCouponChange,sa
   }
   function viewEl(v:View|undefined,className=''){
     if(!v)return <div className={`pd-placeholder ${className}`} role="img" aria-label={p.name}>{p.icon||<PawPrint size={90}/>}</div>;
-    if(v.z==null)return v.url?<img className={className} src={v.url} alt={p.name} width="800" height="800" style={{objectFit:'contain'}}/>:<div className={`pd-atlas ${className}`} role="img" aria-label={p.name} style={{backgroundImage:"url('/product-atlas.png')",backgroundPosition:`${(p.tile||0)%4*100/3}% ${Math.floor((p.tile||0)/4)*100/3}%`}}/>;
+    if(v.z==null)return v.url?<img className={className} src={v.url} alt={p.name} width="800" height="800" style={{objectFit:'contain'}}/>:<div className={`pd-atlas ${className}`} role="img" aria-label={p.name} style={{backgroundImage:"url('/product-atlas.webp')",backgroundPosition:`${(p.tile||0)%4*100/3}% ${Math.floor((p.tile||0)/4)*100/3}%`}}/>;
     const z=v.z,fx=v.fx??.5,fy=v.fy??.5;
     if(v.url)return <div className={`pd-atlas ${className}`} role="img" aria-label={`${p.name} close-up`} style={{backgroundImage:`url('${v.url}')`,backgroundRepeat:'no-repeat',backgroundSize:`${z*100}%`,backgroundPosition:`${(z*fx-.5)/(z-1)*100}% ${(z*fy-.5)/(z-1)*100}%`}}/>;
     const col=(p.tile||0)%4,row=Math.floor((p.tile||0)/4);
-    return <div className={`pd-atlas ${className}`} role="img" aria-label={`${p.name} close-up`} style={{backgroundImage:"url('/product-atlas.png')",backgroundRepeat:'no-repeat',backgroundSize:`${400*z}% ${400*z}%`,backgroundPosition:`${(z*(col+fx)-.5)/(4*z-1)*100}% ${(z*(row+fy)-.5)/(4*z-1)*100}%`}}/>;
+    return <div className={`pd-atlas ${className}`} role="img" aria-label={`${p.name} close-up`} style={{backgroundImage:"url('/product-atlas.webp')",backgroundRepeat:'no-repeat',backgroundSize:`${400*z}% ${400*z}%`,backgroundPosition:`${(z*(col+fx)-.5)/(4*z-1)*100}% ${(z*(row+fy)-.5)/(4*z-1)*100}%`}}/>;
   }
 
   function thumb(item:ProductDetailItem){
-    return item.image ? <img src={item.image} alt={item.name} loading="lazy"/> : item.tile!=null ? <div className="pd-atlas" role="img" aria-label={item.name} style={{backgroundImage:"url('/product-atlas.png')",backgroundPosition:`${item.tile%4*100/3}% ${Math.floor(item.tile/4)*100/3}%`}}/> : <div className="pd-placeholder" style={{fontSize:56,height:'100%'}}>{item.icon||<PawPrint size={48}/>}</div>;
+    return item.image ? <img src={item.image} alt={item.name} loading="lazy"/> : item.tile!=null ? <div className="pd-atlas" role="img" aria-label={item.name} style={{backgroundImage:"url('/product-atlas.webp')",backgroundPosition:`${item.tile%4*100/3}% ${Math.floor(item.tile/4)*100/3}%`}}/> : <div className="pd-placeholder" style={{fontSize:56,height:'100%'}}>{item.icon||<PawPrint size={48}/>}</div>;
   }
   function scrollRail(ref:React.RefObject<HTMLDivElement>,dir:number){ref.current?.scrollBy({left:dir*440,behavior:'smooth'});}
   function relatedRow(items:ProductDetailItem[],ref:React.RefObject<HTMLDivElement>,title:string,sub:string){

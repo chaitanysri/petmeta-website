@@ -73,7 +73,7 @@ export default function AdoptionDetail({item,others,saved,message,publishing,own
         <div className="add-info">
           <p className="add-kicker">{item.species}{item.breed?`, ${item.breed.toLowerCase()}`:''}</p>
           <h2 className="add-name">{name}</h2>
-          <p className={`add-status${example?' is-example':''}`}><span aria-hidden="true"/>{example?'Example profile, not a real listing':'Looking for a home'}</p>
+          {!example&&<p className="add-status"><span aria-hidden="true"/>Looking for a home</p>}
 
           {facts.length>0&&<dl className="add-facts">{facts.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{k==='Location'&&<MapPin size={14} aria-hidden="true"/>}{v}</dd></div>)}</dl>}
 

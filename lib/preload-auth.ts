@@ -14,6 +14,6 @@ export function preloadAuthAssets(prefetchRoute?: (href: string) => void) {
   void logo.decode?.().catch(() => undefined);
   const img = new Image();
   img.decoding = 'async';
-  img.src = '/cat-moods.png';
+  img.src = '/cat-moods.webp';
   void img.decode?.().catch(() => undefined);
 }

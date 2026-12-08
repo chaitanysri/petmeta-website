@@ -9,12 +9,12 @@ type Message = { role: 'user' | 'assistant'; content: string };
 type DogMood = 'idle' | 'listening' | 'thinking' | 'speaking' | 'happy' | 'error';
 
 const dogPhotos: Record<DogMood, string> = {
-  idle: '/assistant/petmeta-dog.png',
-  listening: '/assistant/petmeta-dog.png',
-  thinking: '/assistant/petmeta-dog-thinking.png',
-  speaking: '/assistant/petmeta-dog-speaking.png',
-  happy: '/assistant/petmeta-dog-happy.png',
-  error: '/assistant/petmeta-dog-thinking.png',
+  idle: '/assistant/petmeta-dog.webp',
+  listening: '/assistant/petmeta-dog.webp',
+  thinking: '/assistant/petmeta-dog-thinking.webp',
+  speaking: '/assistant/petmeta-dog-speaking.webp',
+  happy: '/assistant/petmeta-dog-happy.webp',
+  error: '/assistant/petmeta-dog-thinking.webp',
 };
 
 function DogPortrait({ mood, compact = false }: { mood: DogMood; compact?: boolean }) {
