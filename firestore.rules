@@ -94,6 +94,22 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ---- Buy now requests: anyone can send one; only the PetMeta team can read them ----
+    match /buyRequests/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['petId','petName','species','breed','price','ageLabel','gender','name','phone','email','city','message','pageUrl','status','createdAt'])
+        && request.resource.data.petId is string && request.resource.data.petId.size() <= 80
+        && request.resource.data.petName is string && request.resource.data.petName.size() <= 120
+        && request.resource.data.price is number
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.email is string && request.resource.data.email.size() <= 160
+        && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && request.resource.data.city is string && request.resource.data.city.size() <= 80
+        && request.resource.data.message is string && request.resource.data.message.size() <= 600
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if reviewer();
+    }
     match /{document=**} { allow read,write: if false; }
     // ---- Newsletter sign-ups: anyone can subscribe (one document per email); only the PetMeta team can read the list ----
     match /newsletterSubscribers/{id} {
