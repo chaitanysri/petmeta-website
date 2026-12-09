@@ -340,3 +340,4 @@ dialog.add:not([open]){display:none}
 .ad .ad-crumbs a{color:inherit;text-decoration:none}
 .ad .ad-crumbs a:hover{color:var(--ad-ink);text-decoration:underline}
 .ad .ad-crumbs [aria-current]{color:var(--ad-ink);font-weight:800}
+dialog.rh.rh-buy{width:min(560px,calc(100vw - 32px))}

@@ -151,3 +151,10 @@
 .pdp-main[data-profile-species="Bird"] .pdp-photo{aspect-ratio:4/3 !important}
 .pdp-main[data-profile-species="Bird"] .pdp-more-photo{aspect-ratio:4/3 !important}
 .pdp-main[data-profile-species="Cat"] .pdp-photo{aspect-ratio:1/1 !important}
+
+/* Buy now button on the pet detail page */
+.pdp-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pdp-buynow{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--pdp-orange);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+.pdp-buynow:hover{filter:brightness(.93);transform:translateY(-1px)}
+.pdp-buynow:focus-visible{outline:3px solid var(--pdp-ink);outline-offset:3px}
+@media(max-width:640px){.pdp-actions{flex-direction:column;align-items:stretch;width:100%}.pdp-buynow{width:100%}}
