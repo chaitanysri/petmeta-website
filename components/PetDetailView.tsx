@@ -2,7 +2,7 @@ import Link from 'next/link';
 import {ArrowLeft,Cake,HeartPulse,Hourglass,Info,PawPrint,Ruler,Smile,Syringe,Tag,Users} from 'lucide-react';
 import type {PetProfile} from '@/lib/pet-catalog';
 import PetPortrait from './PetPortrait';
-import {PetSave,PetZoom} from './PetDetailActions';
+import {PetBuyNow,PetSave,PetZoom} from './PetDetailActions';
 
 type Related={id:string;name:string;category:string;price:number;mrp:number;brand:string;description:string};
 type More={id:string;name:string;image:string;price:number;ageLabel:string;gender:string};
@@ -54,7 +54,7 @@ export default function PetDetailView({pet,plural,related,more}:{pet:PetProfile;
 
           <div className="pdp-buy">
             <p className="pdp-price"><span>Illustrative price</span><strong>{rupees(pet.price)}</strong></p>
-            <PetSave id={pet.id}/>
+            <div className="pdp-actions"><PetBuyNow pet={{id:pet.id,name:pet.name,species:pet.species,breed:pet.breed,price:pet.price,ageLabel:pet.ageLabel,gender:pet.gender}}/><PetSave id={pet.id}/></div>
           </div>
 
           <dl className="pdp-glance">
