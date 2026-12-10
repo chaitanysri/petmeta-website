@@ -16,3 +16,9 @@
 .pm-f2-news-form .pm-f2-news-msg.ok{color:#166534}
 .pm-f2-news-form .pm-f2-news-msg.err{color:#b91c1c}
 .pm-f2-news-form button:disabled{opacity:.7;cursor:wait}
+/* Pets menu picture: no white outline, gentle entrance, slow float, soft zoom on hover */
+.delivery-home .shop-mega-pair{border:0;animation:pm-pair-in .6s cubic-bezier(.2,.8,.2,1) backwards,pm-pair-float 5s ease-in-out .6s infinite;transition:scale .35s ease,filter .35s ease}
+.delivery-home .shop-mega-pair:hover{scale:1.05;filter:saturate(1.08)}
+@keyframes pm-pair-in{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes pm-pair-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.delivery-home .shop-mega-pair{animation:none;transition:none}.delivery-home .shop-mega-pair:hover{scale:1}}
