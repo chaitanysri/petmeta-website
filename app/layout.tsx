@@ -26,6 +26,7 @@ import './category-listing.css';
 import './ui-polish.css';
 import './adoption.css';
 import './footer-location-fixes.css';
+import './love-meet.css';
 import type { Metadata } from 'next';
 import Providers from '@/components/Providers';
 import CookieConsent from '@/components/CookieConsent';
