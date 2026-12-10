@@ -110,6 +110,48 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow read, update, delete: if reviewer();
     }
+    // ---- Love Meet: pet profiles are public only after the PetMeta team approves them ----
+    match /loveMeetPets/{id} {
+      allow read: if resource.data.status == 'approved' || reviewer();
+      allow create: if request.resource.data.keys().hasOnly(['name','species','breed','gender','age','city','about','photo','status','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+        && request.resource.data.species in ['Dog','Cat','Rabbit','Bird','Tortoise']
+        && request.resource.data.breed is string && request.resource.data.breed.size() <= 60
+        && request.resource.data.gender in ['Male','Female']
+        && request.resource.data.age is string && request.resource.data.age.size() <= 30
+        && request.resource.data.city is string && request.resource.data.city.size() <= 80
+        && request.resource.data.about is string && request.resource.data.about.size() <= 600
+        && request.resource.data.photo is string && request.resource.data.photo.size() > 100 && request.resource.data.photo.size() <= 250000
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if reviewer();
+    }
+    // Owner contact details: private, readable only by the PetMeta team.
+    match /loveMeetOwners/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['petName','ownerName','phone','email','createdAt'])
+        && request.resource.data.petName is string && request.resource.data.petName.size() <= 60
+        && request.resource.data.ownerName is string && request.resource.data.ownerName.size() > 0 && request.resource.data.ownerName.size() <= 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.email is string && request.resource.data.email.size() <= 160
+        && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if reviewer();
+    }
+    // "Say hello" requests: private, readable only by the PetMeta team.
+    match /loveMeetHellos/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['petId','petName','name','phone','email','city','message','status','createdAt'])
+        && request.resource.data.petId is string && request.resource.data.petId.size() <= 80
+        && request.resource.data.petName is string && request.resource.data.petName.size() <= 60
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.email is string && request.resource.data.email.size() <= 160
+        && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && request.resource.data.city is string && request.resource.data.city.size() <= 80
+        && request.resource.data.message is string && request.resource.data.message.size() <= 600
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if reviewer();
+    }
     match /{document=**} { allow read,write: if false; }
     // ---- Newsletter sign-ups: anyone can subscribe (one document per email); only the PetMeta team can read the list ----
     match /newsletterSubscribers/{id} {
